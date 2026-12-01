@@ -33,7 +33,7 @@ function entityById(id) {
 }
 
 test('OWASP LLM registry has one complete current catalog and a one-to-one legacy migration', () => {
-    assert.equal(frameworkMigrations.registryVersion, '2026-10-30');
+    assert.equal(frameworkMigrations.registryVersion, '2026-12-01');
     assert.equal(catalog.activeEdition, '2026');
     assert.equal(catalog.activeLabel, 'OWASP LLM Top 10 2026');
     assert.equal(catalog.sourceArtifact.fileName, 'OWASP-GenAI-LLM-Top-10-2026-v1.0.pdf');
@@ -307,7 +307,7 @@ test('WebMCP query planning preserves generic lookup and prioritizes canonical m
 
 test('every active framework entity uses only canonical OWASP LLM 2026 items', () => {
     const entities = allEntities();
-    assert.equal(entities.length, 369);
+    assert.equal(entities.length, 371);
 
     for (const entity of entities) {
         const current = entity.defendsAgainst.filter(
@@ -492,7 +492,7 @@ test('generated migration JSON and browser consumers use the authored registry',
     assert.deepEqual(generated, frameworkMigrations);
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    assert.match(indexHtml, /import \{ frameworkMigrations \} from '\.\/framework-migrations\.js'/);
+    assert.match(indexHtml, /import \{ frameworkMigrations, resolveAtlasReference \} from '\.\/framework-migrations\.js'/);
     assert.match(indexHtml, /owaspLlmCatalog\.activeItems\.map/);
 
     const webMcp = fs.readFileSync(path.join(ROOT, 'webmcp-tools.js'), 'utf8');

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261115",
-  "data_version": "2026.11.15",
-  "git_tag": "v1.20261115",
-  "generated_at": "2026-11-15T02:32:37.661+08:00",
-  "source_data_json_sha256": "sha256:024892cdf3da4ee105b51c3facbf809fb9a6e4ba023bb1f9c5a6469c9f33f49e",
+  "aidefend_version": "1.20261201",
+  "data_version": "2026.12.01",
+  "git_tag": "v1.20261201",
+  "generated_at": "2026-12-01T09:33:55.636+08:00",
+  "source_data_json_sha256": "sha256:665fb4d7951275830822339c025468e0d1fc46aacb68a7243127692b2eb032bc",
   "first_consumer": "precogly",
   "layout": {
     "controls": "controls.json",
@@ -14,19 +14,19 @@
   "counts": {
     "tactics": 7,
     "parent_families": 58,
-    "actionable_controls": 311,
+    "actionable_controls": 313,
     "standalone_techniques": 35,
-    "leaf_subtechniques": 276,
-    "threat_join_records": 216,
-    "threat_control_pairs": 2479
+    "leaf_subtechniques": 278,
+    "threat_join_records": 224,
+    "threat_control_pairs": 2465
   },
   "frameworks_published": [
     {
       "framework_key": "mitre-atlas",
       "source_framework_label": "MITRE ATLAS",
       "catalog_path": "threat-catalogs/mitre-atlas.json",
-      "items": 221,
-      "referenced_items": 186
+      "items": 235,
+      "referenced_items": 194
     },
     {
       "framework_key": "owasp-llm-top-10-2026",
@@ -80,32 +80,32 @@
   "files": [
     {
       "path": "controls.json",
-      "sha256": "sha256:c74ff1e10569d9c7f3d252ba5643c45e797efd5b03fd226f2dc3cb20ddd8abdf",
-      "bytes": 827660
+      "sha256": "sha256:ee1248c79081f6ee866f6e98cddc3c894a687d3c7020a9850b097cd2e72e48a6",
+      "bytes": 847737
     },
     {
       "path": "threat-control-joins.json",
-      "sha256": "sha256:53a6e0a7a397fcc73d919d603bf82604b7af75f93ec8759507d9dbb57ed027bc",
-      "bytes": 569853
+      "sha256": "sha256:526f4272b0979d67779d247cb16ac86a3140ac0bf93c2cafaec969912da76964",
+      "bytes": 620802
     },
     {
       "path": "threat-catalogs/mitre-atlas.json",
-      "sha256": "sha256:a929a27934425d3238a1018ad7429de3bd26d0eeba6dfc2b93f147b4635dcaf4",
-      "bytes": 80440
+      "sha256": "sha256:e4a5a32fe7ba38cf3572f5ed19f8dc8781354504847885cb355322db750fd1a9",
+      "bytes": 85781
     },
     {
       "path": "threat-catalogs/owasp-llm-top-10-2026.json",
-      "sha256": "sha256:6042d3f7b992117de225a894d2d4559e537c4c09c8d4f8ab95e6574f9fb34479",
+      "sha256": "sha256:2e468ffad4c6b2a4b8c3ac444a2635f941f2c184695212354b67ac106bb4c143",
       "bytes": 3280
     },
     {
       "path": "threat-catalogs/owasp-ml-top-10-2023.json",
-      "sha256": "sha256:6f68364dac25a56ee8fb0cd81586be5ca4c5b45ed9a036f631f8657d6860f937",
+      "sha256": "sha256:30912b05ad5d3b4dc1ad19c3421416c22c719e7531af71146d0523b409fbb5fe",
       "bytes": 3094
     },
     {
       "path": "threat-catalogs/owasp-agentic-top-10-2026.json",
-      "sha256": "sha256:a1d7821c93b61274324a0f94ed78962d0195a62109d993b446041a808613dea3",
+      "sha256": "sha256:408a601f24db09d3fab762afb0b36f034ebc32a7d43cdc5110524c91ff98c89c",
       "bytes": 3456
     }
   ],

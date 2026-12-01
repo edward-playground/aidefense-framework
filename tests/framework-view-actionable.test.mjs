@@ -41,6 +41,15 @@ test('ATLAS reverse lookup rejects parent navigation unions and unrelated siblin
  const sibling={id:'child-other',defendsAgainst:[{framework:'MITRE ATLAS',items:['N/A']}]};
  assert.deepEqual(prepare([parent,matching,sibling],configs).atlasDefenseMap['AML.T0051'].map(c=>c.id),['child-match']);
 });
+test('ATLAS defense cards match the exported control IDs for each threat',()=>{
+ const joins=JSON.parse(fs.readFileSync(new URL('../data/integration/threat-control-joins.json',import.meta.url),'utf8')).joins;
+ const atlasJoins=joins.filter(item=>item.framework_key==='mitre-atlas');
+ assert.deepEqual(Object.keys(result.atlasDefenseMap).sort(),atlasJoins.map(row=>row.external_id).sort());
+ for(const row of atlasJoins){
+  const actual=result.atlasDefenseMap[row.external_id].map(card=>card.id).sort();
+  assert.deepEqual(actual,row.controls.map(control=>control.id).sort(),row.external_id);
+ }
+});
 test('frameworks keep family taxonomy available without treating it as an actionable result',()=>{
  assert.ok(parents.size>0);
  assert.equal(all.length,parents.size+leaves.length);

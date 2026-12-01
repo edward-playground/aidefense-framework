@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261115",
+  "aidefend_version": "1.20261201",
   "framework_key": "owasp-llm-top-10-2026",
   "source_framework_label": "OWASP LLM Top 10 2026",
   "display_name": "OWASP LLM Top 10 2026",
@@ -42,7 +42,7 @@
       "rank": 3,
       "name": "Excessive Agency",
       "referenced": true,
-      "control_count": 66
+      "control_count": 67
     },
     {
       "item_locator": "LLM04:2026 Supply Chain",

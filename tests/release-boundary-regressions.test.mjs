@@ -80,6 +80,177 @@ function assertJavaScriptParses(source, label) {
   }
 }
 
+test('the LoRA worker attaches only tensors from the verified local safetensors file', () => {
+  const howTo = guidance('AID-H-003.007', 'AID-H-003.007-G002').howTo;
+  const loader = codeBlocks(howTo, 'python').find(code => code.includes('def attach_verified_lora'));
+  assert.ok(loader);
+  assertPythonDriver(loader, String.raw`
+import ast, sys
+from pathlib import Path
+from types import SimpleNamespace
+tree = ast.parse(sys.stdin.read())
+function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "attach_verified_lora")
+calls = []
+root = Path("enrolled-adapter")
+tensor = SimpleNamespace(shape=(3, 2), dtype="float32")
+expected = {"proj.lora_A.weight": tensor}
+torch = SimpleNamespace(float32="float32", float16="float16", bfloat16="bfloat16")
+model = SimpleNamespace(peft_config={"enrolled": SimpleNamespace(target_modules={"proj"})})
+def verify(*args, **kwargs):
+    calls.append("verify")
+    if not verified:
+        raise PermissionError("unapproved fixture")
+    return {"target_modules": ["proj"]}
+def load_file(path, device):
+    assert Path(path) == root / "adapter_model.safetensors" and device == "cpu"
+    calls.append("parse")
+    return weights
+def install(model, state, adapter_name):
+    assert adapter_name == "enrolled" and state is weights
+    calls.append("attach")
+    return SimpleNamespace(unexpected_keys=[])
+peft = SimpleNamespace(get_peft_model_state_dict=lambda *a, **k: expected, set_peft_model_state_dict=install)
+exec(compile(ast.Module(body=[function], type_ignores=[]), "authored", "exec"))
+for verified, weights, expected_calls in [
+    (False, expected, ["verify"]),
+    (True, {}, ["verify", "parse"]),
+    (True, {**expected, "extra":tensor}, ["verify", "parse"]),
+    (True, {"proj.lora_A.weight":SimpleNamespace(shape=(9,),dtype="float32")}, ["verify","parse"]),
+    (True, {"proj.lora_A.weight":SimpleNamespace(shape=(3,2),dtype="int64")}, ["verify","parse"]),
+    (True, {"proj.lora_A.weight":SimpleNamespace(shape=(3,2),dtype="float16")}, ["verify","parse","attach"]),
+    (True, expected, ["verify", "parse", "attach"]),
+]:
+    calls.clear()
+    try:
+        attach_verified_lora(model, root, "manifest", "signature", adapter_name="enrolled")
+    except (PermissionError, ValueError):
+        assert "attach" not in expected_calls
+    assert calls == expected_calls, calls
+calls.clear()
+model.peft_config["enrolled"].target_modules = {"different"}
+try:
+    attach_verified_lora(model, root, "manifest", "signature", adapter_name="enrolled")
+except PermissionError:
+    pass
+else:
+    raise AssertionError("accepted a different prepared target")
+assert calls == ["verify"]
+`, 'LoRA load ordering and authorized tensor set');
+});
+
+test('adapter signing fixes the manifest path collation in CI', () => {
+  const howTo = guidance('AID-H-003.007', 'AID-H-003.007-G001').howTo;
+  assert.match(howTo, /\| LC_ALL=C sort -z\n/);
+});
+
+test('one signed compatibility approval admits only tested original adapter manifests on the pinned upgraded worker', () => {
+  const howTo = guidance('AID-H-003.007', 'AID-H-003.007-G002').howTo;
+  const verifier = codeBlocks(howTo, 'python').find(code => code.startsWith('# File: runtime/verify_adapter_binding.py\n'));
+  assert.ok(verifier);
+  assertPythonDriver(verifier, String.raw`
+import hashlib
+import hmac
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+check = unittest.TestCase()
+sys.modules["peft"] = SimpleNamespace(__version__="fixture-peft-current")
+sys.modules["transformers"] = SimpleNamespace(__version__="fixture-transformers-current")
+os.environ["VERIFIED_H003_ADAPTER_MANIFEST_VERIFY_TIMEOUT_SECONDS"] = "5"
+os.environ["ADAPTER_MANIFEST_VERIFY_KEY"] = "fixture-release.pub"
+scope = {}
+exec(compile(sys.stdin.read(), "published-adapter-binding.py", "exec"), scope)
+
+def signature(raw):
+    return hmac.digest(b"fixture signing key", raw, "sha256")
+
+def verify_fixture_signature(command, **opts):
+    assert command[:4] == ["cosign", "verify-blob", "--key", "fixture-release.pub"] and opts["check"]
+    if not hmac.compare_digest(signature(Path(command[-1]).read_bytes()), Path(command[-2]).read_bytes()):
+        raise subprocess.CalledProcessError(1, command)
+
+now = datetime.now(timezone.utc)
+expiry = (now + timedelta(days=1)).isoformat()
+expired = (now - timedelta(days=1)).isoformat()
+base, tokenizer, image = "b"*64, "c"*64, "d"*64
+runtime = dict(base_model_sha256=base, tokenizer_sha256=tokenizer, architecture="Fixture",
+               available_target_modules={"proj"})
+
+with tempfile.TemporaryDirectory() as temp, patch.object(subprocess, "run", side_effect=verify_fixture_signature):
+    root = Path(temp)
+
+    def signed(name, document):
+        path = root / (name + ".json")
+        bundle = root / (name + ".bundle")
+        raw = json.dumps(document, sort_keys=True).encode()
+        path.write_bytes(raw)
+        bundle.write_bytes(signature(raw))
+        return path, bundle
+
+    def adapter(name, **changes):
+        contents = root / name
+        contents.mkdir()
+        (contents / "adapter_model.safetensors").write_bytes(name.encode())
+        document = dict(schema_version="aidefend.adapter-compatibility.v1", adapter_id=name, adapter_version="1",
+                        adapter_format="safetensors", artifact_tree_sha256=scope["tree_digest"](contents),
+                        base_model_sha256=base, tokenizer_sha256=tokenizer, architecture="Fixture",
+                        target_modules=["proj"], peft_version="fixture-peft-old",
+                        transformers_version="fixture-transformers-old", training_data_sha256="a"*64,
+                        trust_remote_code=False, not_after=expiry)
+        return contents, *signed(name, dict(document, **changes))
+
+    enrolled = [adapter("first"), adapter("second")]
+    original = [fixture[1].read_bytes() for fixture in enrolled]
+    legacy = adapter("legacy-current", peft_version="fixture-peft-current",
+                     transformers_version="fixture-transformers-current")
+    assert scope["verify"](*legacy, **runtime)["adapter_id"] == "legacy-current"
+    with check.assertRaises(PermissionError): scope["verify"](*enrolled[0], **runtime)
+
+    profile = dict(schema_version="aidefend.adapter-runtime-upgrade.v1", runtime_image_sha256=image,
+                   peft_version="fixture-peft-current", transformers_version="fixture-transformers-current",
+                   approved_manifest_sha256=[hashlib.sha256(raw).hexdigest() for raw in original], not_after=expiry)
+
+    def approve(data=profile):
+        return signed("upgrade", data)
+
+    def verify(candidate, approval, **binding):
+        args = dict(runtime, runtime_image_sha256=image, runtime_upgrade_approval=approval)
+        return scope["verify"](*candidate, **dict(args, **binding))
+
+    approved = approve()
+    assert [verify(fixture, approved)["adapter_id"] for fixture in enrolled] == ["first", "second"]
+    assert [fixture[1].read_bytes() for fixture in enrolled] == original
+    with check.assertRaises(PermissionError): verify(adapter("unlisted"), approved)
+    with check.assertRaises(PermissionError): verify(enrolled[0], approved, runtime_image_sha256="e"*64)
+    with check.assertRaises(PermissionError): verify(enrolled[0], approved, runtime_image_sha256=None)
+    with check.assertRaises(PermissionError): verify(enrolled[0], approved, tokenizer_sha256="e"*64)
+    with check.assertRaises(PermissionError): verify(enrolled[0], approved, available_target_modules={"other"})
+
+    for changes in ({"peft_version":"different"}, {"transformers_version":"different"}, {"not_after":expired}):
+        with check.assertRaises(PermissionError): verify(enrolled[0], approve(dict(profile, **changes)))
+    with check.assertRaises(ValueError):
+        verify(enrolled[0], approve(dict(profile, approved_manifest_sha256=profile["approved_manifest_sha256"]*2)))
+
+    stale = adapter("stale", not_after=expired)
+    with check.assertRaises(PermissionError):
+        verify(stale, approve(dict(profile, approved_manifest_sha256=[hashlib.sha256(stale[1].read_bytes()).hexdigest()])))
+    approved = approve()
+    approved[0].write_bytes(approved[0].read_bytes() + b" ")
+    with check.assertRaises(subprocess.CalledProcessError): verify(enrolled[0], approved)
+    approved = approve()
+    (enrolled[0][0] / "adapter_model.safetensors").write_bytes(b"changed adapter")
+    with check.assertRaises(PermissionError): verify(enrolled[0], approved)
+`, 'signed runtime upgrade approvals');
+});
+
 test('supply-chain examples use installable delivery claims and consumer-bound provenance verification', () => {
   const workspace = control('AID-H-021.005').toolsOpenSource.find(
     item => item.includes('Workspace Guard'),
@@ -323,6 +494,9 @@ test('registry telemetry and adjacent control seams have explicit primary owners
   assert.ok(relatedIds('AID-D-011.002').has('AID-D-005.006'));
 
   for (const [left, right] of [
+    ['AID-D-001.005', 'AID-D-014.001'],
+    ['AID-H-009.001', 'AID-H-003.004'],
+    ['AID-D-001.002', 'AID-M-003.005'],
     ['AID-H-004.005', 'AID-H-012.004'],
     ['AID-H-011.003', 'AID-H-015'],
     ['AID-H-021.005', 'AID-H-018.007'],

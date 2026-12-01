@@ -2,7 +2,7 @@
 
 [![Code License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg?style=for-the-badge)](LICENSE)
 [![Content License: CC BY 4.0](https://img.shields.io/badge/content-CC_BY_4.0-lightgrey.svg?style=for-the-badge)](LICENSE-CONTENT)
-[![Version](https://img.shields.io/badge/version-1.20261115-0ea5e9.svg?style=for-the-badge)](aidefend-intro.js)
+[![Version](https://img.shields.io/badge/version-1.20261201-0ea5e9.svg?style=for-the-badge)](aidefend-intro.js)
 [![Live Demo](https://img.shields.io/badge/live-aidefend.net-brightgreen.svg?style=for-the-badge)](https://aidefend.net)
 
 AIDEFEND is an open, implementation-oriented knowledge base of defensive controls for AI, machine-learning, LLM, multimodal, RAG, and agentic systems. It organizes defenses by security function, protected component, lifecycle phase, and the external security references they address.
@@ -12,9 +12,9 @@ AIDEFEND is an open, implementation-oriented knowledge base of defensive control
 
 ## Current source version
 
-Version `1.20261115` provides:
+Version `1.20261201` provides:
 
-- **311 actionable defensive controls**: 35 standalone techniques and 276 leaf sub-techniques
+- **313 actionable defensive controls**: 35 standalone techniques and 278 leaf sub-techniques
 - implementation guidance, production-oriented examples, verification guidance, and explicit scope boundaries
 - assessment against nine external AI security frameworks and risk catalogs
 - four exploration views: Tactics, Pillars, Phases, and Frameworks
@@ -23,13 +23,26 @@ Version `1.20261115` provides:
 
 Parent families are not implementation controls and do not receive independent control credit. Implementation-guidance entries are methods within their owning actionable control, not additional controls.
 
+### Choosing controls for a deployment
+
+Start with the asset and the outcome your team needs. The following examples show where one implementation can support two decisions and where each decision needs its own evidence.
+
+| What your team needs | Where to start and what to verify |
+| --- | --- |
+| Scan persistent memory or retrieved RAG content | [Recalled memory](https://aidefend.net/techniques/AID-D-001.005/) follows the tenant and record version. [RAG scanning](https://aidefend.net/techniques/AID-D-014.001/) follows every chunk returned for the query. When both paths scan identical input for the same tenant and operation under the same detector revision and policy, link the result to both. Count the shared protection once and verify coverage for each path. |
+| Verify provenance on a media release | In [digital watermarking and signed provenance](https://aidefend.net/techniques/AID-H-013.001/), declare which claims the release requires. Test watermark recovery with its detector and signed C2PA provenance with a trusted manifest bound to the asset. A release that requires both needs both results. |
+| Choose a boundary for untrusted code | [MicroVM and low-level sandboxing](https://aidefend.net/techniques/AID-I-001.002/) distinguishes a hardware-backed VM, a userspace kernel, a capability-limited WebAssembly module and host OS restrictions. Select the boundary the workload requires and verify which runtime actually executed it. |
+| Stop an unapproved boot component or refuse a node admission | [Secure Boot](https://aidefend.net/techniques/AID-H-009.001/) requires local rejection before the component executes. [Cluster admission](https://aidefend.net/techniques/AID-H-003.004/) can use fresh measurements to refuse a running node or withhold credentials. A boot measurement alone establishes neither decision. |
+| Protect a RAG index or restrict retrieved context | [RAG Index Integrity & Retrieval Security](https://aidefend.net/techniques/AID-H-020/) leads to chunk integrity, source reputation, [document and chunk entitlements](https://aidefend.net/techniques/AID-H-020.003/) and [context policy and freshness](https://aidefend.net/techniques/AID-H-020.004/). |
+| Use reconstruction error for media forensics | Start with the [clean reference build](https://aidefend.net/techniques/AID-M-003.005/#AID-M-003.005-G001), then [score incoming media](https://aidefend.net/techniques/AID-D-001.002/#AID-D-001.002-G005). Image artifact, liveness, speech and audio-visual checks can run independently of this reference. |
+
 The optional WebMCP module loads the self-contained `@mcp-b/global@4.0.0` IIFE from `unpkg.com` with a pinned SHA-384 Subresource Integrity value, then registers tools only when `document.modelContext.registerTool` is available. A compatible native browser implementation bypasses the polyfill. Core framework browsing and the public datasets do not depend on WebMCP; when the runtime or API is unavailable, no WebMCP tools are registered.
 
 ## Framework coverage
 
 Every actionable AIDEFEND control is assessed against the following external reference set. Each assessment contains one or more canonical relationships or an explicit `N/A` when no defensible direct relationship applies.
 
-1. MITRE ATLAS
+1. MITRE ATLAS 2026.11
 2. MAESTRO
 3. OWASP LLM Top 10 2026
 4. OWASP ML Top 10 2023
@@ -42,6 +55,16 @@ Every actionable AIDEFEND control is assessed against the following external ref
 A mapping indicates a defensible relationship between a threat or risk and an AIDEFEND control. It is not a certification claim, an implementation attestation, or evidence that a specific deployment is secure.
 
 Mapping relevance is reviewed at the actionable standalone-technique or leaf-sub-technique level. A non-actionable parent family's mapping list is the de-duplicated union of its reviewed child mappings for navigation and reverse lookup only; it must not be used as implementation evidence or control credit.
+
+The Frameworks view lists all 235 techniques and sub-techniques in MITRE ATLAS 2026.11 across 16 tactics. Select an ATLAS entry to see its controls. For example, a training job can reject a dataset that changed after approval by verifying the input against a protected digest. Harmful records present at approval still require data or behavior checks. For GPU memory disclosure, the applicable defense depends on whether another tenant shares a live GPU or receives it after reassignment. The hardware Trojan development and activation entries have no direct mappings in this edition. [MITRE release and change log](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11)
+
+Three deployment examples illustrate the November update.
+
+- An assistant can check the exact command shown to a user before its own Copy button writes to the clipboard. Manual selection and commands typed into a terminal follow separate paths. [Assistant output controls](https://aidefend.net/techniques/AID-H-006.002/#AID-H-006.002-G001)
+- A self-hosted inference service can select approved extensions before workers start, then verify the required extensions on the workers receiving traffic. [Inference startup and operation authorization](https://aidefend.net/techniques/AID-H-038.002/#AID-H-038.002-G001)
+- A classifier can change what an application allows or holds even when its weights stay identical. Record the deployed input processor and label map, then replay independently labeled inputs through the service's final decision before promotion. [Release composition](https://aidefend.net/techniques/AID-M-001.002/#AID-M-001.002-G004) · [Classifier release checks](https://aidefend.net/techniques/AID-H-007.006/#AID-H-007.006-G002)
+
+For saved references, the October identifier `AML.T0018.000` covered both direct weight edits and poisoning during training. An edition-qualified October lookup asks the caller to select the applicable mechanism. A bare `AML.T0018.000` resolves to the current stored-weight technique. The retired `AML.T0018.002` now points to `AML.T0148` for executable payloads in AI artifacts.
 
 ## Explore the framework
 
@@ -56,17 +79,17 @@ Mapping relevance is reviewed at the actionable standalone-technique or leaf-sub
 
 The generated dataset is available at [`data/data.json`](data/data.json). A compact navigation index is available at [`data/tactics-index.json`](data/tactics-index.json). The additive [`data/framework-migrations.json`](data/framework-migrations.json) registry identifies the current framework edition and semantic successors for superseded identifiers; it does not carry AIDEFEND mappings forward without a target-edition review.
 
-The tool-neutral integration export in [`data/integration/`](data/integration/) repackages the same release for downstream converters (first consumer: the Precogly AI security library pack). `manifest.json` locks the AIDEFEND version, release tag, `data.json` checksum and per-file checksums; `controls.json` lists the 311 actionable controls with plain-text descriptions, scope boundaries and site links, plus the 58 navigation-only families flagged `actionable: false`; `threat-control-joins.json` inverts `defendsAgainst` into one record per external threat item with the AIDEFEND controls and per-pair rationales; and `threat-catalogs/<framework_key>.json` carries upstream identifiers, names and structure only, never third-party descriptions. This release exports MITRE ATLAS, OWASP LLM Top 10 2026, OWASP ML Top 10 2023 and OWASP Top 10 for Agentic Applications 2026; the other five mapped frameworks are listed as deferred in the manifest. Every file carries `schema_version` and `aidefend_version`, the layout only gains fields within a schema version, and the folder is regenerated and verified with every release. A threat-to-control mapping says a control is relevant to a threat; it does not say the threat is mitigated, that a system is secure, or that any standard is satisfied.
+The tool-neutral integration export in [`data/integration/`](data/integration/) repackages the same release for downstream converters (first consumer: the Precogly AI security library pack). `manifest.json` locks the AIDEFEND version, release tag, `data.json` checksum and per-file checksums; `controls.json` lists the 313 actionable controls with plain-text descriptions, scope boundaries and site links, plus the 58 navigation-only families flagged `actionable: false`; `threat-control-joins.json` inverts `defendsAgainst` into one record per external threat item with the AIDEFEND controls and per-pair rationales; and `threat-catalogs/<framework_key>.json` carries upstream identifiers, names and structure only, never third-party descriptions. This release exports MITRE ATLAS, OWASP LLM Top 10 2026, OWASP ML Top 10 2023 and OWASP Top 10 for Agentic Applications 2026; the other five mapped frameworks are listed as deferred in the manifest. Every file carries `schema_version` and `aidefend_version`, the layout only gains fields within a schema version, and the folder is regenerated and verified with every release. A threat-to-control mapping says a control is relevant to a threat; it does not say the threat is mitigated, that a system is secure, or that any standard is satisfied.
 
 The source of truth for AIDEFEND-authored framework content is `tactics/*.js`. Do not edit generated JSON files directly.
 
 Generation intentionally strips source-only `howTo` detail, warnings, and other authoring fields according to the dataset-generation rules. Consumers must not assume that generated JSON is a complete mirror of the tracked tactic source.
 
-The public dataset uses additive schema 2.3. `version.dataVersion` is derived from the AIDEFEND source version, and `version.generatedAt` records the UTC generation time. The compact tactics index carries its own schema version and the same generation timestamp.
+The public dataset uses additive schema 2.3. `version.dataVersion` comes from the AIDEFEND source version. `version.generatedAt` records the generation instant in ISO 8601 format with the Asia/Taipei offset (`+08:00`). The compact tactics index carries its own schema version and the same generation timestamp.
 
 `scopeBoundary` is optional structured boundary metadata. `implementationGuidanceIds` align one-to-one with the lightweight guidance strings; a guidance ID such as `AID-H-002.004-G004` identifies an implementation method inside its owning control and is not a separate control or assessment result. Consumers of older data should treat a missing `toolsSourceAvailable` field as an empty array and ignore unknown additive fields.
 
-Tool recommendations use three licensing and delivery categories: `toolsOpenSource` is limited to OSI-licensed software; `toolsSourceAvailable` covers non-OSI tooling and ends each entry with `(<exact license>; source-available)` or `(<exact license>; open-weight)`; and `toolsCommercial` covers proprietary or vendor-hosted offerings. Standards, datasets, specifications, documentation, methodologies, and papers are not classified as tools.
+Tool recommendations classify the specific edition and delivery mode. `toolsOpenSource` covers OSI-licensed software. Entries in `toolsSourceAvailable` end with `(<exact license>; source-available)` or `(<exact license>; open-weight)`. `toolsCommercial` covers proprietary software or a named managed offering. Standards, specifications, documentation, methodologies and papers serve as references. Datasets, benchmarks and evaluation frameworks can qualify as tools when teams can use them to implement or test the control.
 
 ## Local use
 
@@ -108,7 +131,7 @@ npm run generate -- --check
 
 `npm run generate` regenerates the public dataset from the tracked tactic source and validates the public keyword lock and technique hierarchy. `npm run generate -- --check` performs the same validation without rewriting tracked outputs. These public commands do not run the maintainer-only source-freshness, mapping, semantic-boundary, or external-reference review workflow.
 
-Run `npm test` with Node.js and Python 3 available. The core public regression tests use the Python standard library. The optional reconstruction numerical test runs when Torch, NumPy and Pillow are installed; otherwise that case is explicitly skipped.
+Run `npm test` with Node.js and Python 3 available. The core public regression tests use the Python standard library. The optional reconstruction test uses Torch, NumPy and Pillow.
 
 ## Repository structure
 

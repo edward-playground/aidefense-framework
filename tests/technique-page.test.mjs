@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { aidefendData } from '../main.js';
 import { techniquePath, readSiteRoute } from '../js/technique-page.js';
+import { readableHtml } from '../scripts/build-site.mjs';
 
 test('source-preview links load the application root with the control and guidance', () => {
     const id = 'AID-I-003.002';
@@ -30,5 +31,36 @@ test('every control and guidance round-trips through source and generated-page l
                 }
             }
         }
+    }
+});
+
+test('the reconstruction detector links directly to both baseline methods in source and static readers', () => {
+    const leaves = aidefendData.tactics.flatMap(t => t.techniques.flatMap(entry => entry.subTechniques || [entry]));
+    const reference = leaves.find(entry => entry.id === 'AID-M-003.005');
+    const detector = leaves.find(entry => entry.id === 'AID-D-001.002')
+        .implementationGuidance.find(method => method.id === 'AID-D-001.002-G005');
+    const rawLinks = [...detector.howTo.matchAll(/<a href="(#t=[^"]+)"/g)].map(match => match[1]);
+    const rendered = readableHtml(detector.howTo);
+    for (const guidanceId of ['AID-M-003.005-G001', 'AID-M-003.005-G002']) {
+        assert.ok(reference.implementationGuidance.some(method => method.id === guidanceId));
+        const route = { techniqueId: reference.id, guidanceId };
+        assert.ok(rawLinks.some(hash => {
+            const source = readSiteRoute(new URL(hash.replaceAll('&amp;', '&'), 'https://example.org/preview/'));
+            return source.techniqueId === route.techniqueId && source.guidanceId === route.guidanceId;
+        }), guidanceId);
+        const path = techniquePath(reference.id, guidanceId);
+        assert.ok(rendered.includes('<a href="' + path + '">'), guidanceId);
+        assert.deepEqual(readSiteRoute(new URL(path, 'https://example.org')), route);
+    }
+});
+
+test('static readers leave malformed framework links inert', () => {
+    for (const target of [
+        '#t=unknown',
+        '#t=AID-M-003.005&amp;g=AID-D-001.002-G005',
+        '#t=AID-M-003.005&amp;g=unknown',
+        '#t=AID-M-003.005&amp;extra=unexpected',
+    ]) {
+        assert.equal(readableHtml('<a href="' + target + '">reference</a>'), '<a>reference</a>');
     }
 });

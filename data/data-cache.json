@@ -1,6 +1,6 @@
 {
   "AID-M-001": {
-    "contentHash": "fb06f3f2bb068677",
+    "contentHash": "82df5adc8577eb89",
     "keywords": [
       "ai asset inventory",
       "ml component cataloging",
@@ -15,7 +15,8 @@
       "aibom",
       "third-party api cataloging",
       "ai supply chain visibility",
-      "model attribution"
+      "model attribution",
+      "deployed model interface inventory"
     ]
   },
   "AID-M-001.001": {
@@ -38,7 +39,7 @@
     ]
   },
   "AID-M-001.002": {
-    "contentHash": "c4b2191b1f2e6860",
+    "contentHash": "e1ab80f4f1487cb9",
     "keywords": [
       "ai bom generation",
       "deployed release bundle",
@@ -49,9 +50,9 @@
       "system prompt policy inventory",
       "tool catalog inventory",
       "sbom dependency mapping",
-      "signed release manifest",
+      "processor and label map inventory",
       "replica population reconciliation",
-      "independent release readback",
+      "effective interface file readback",
       "model interface tuple",
       "tool reasoning parser configuration",
       "runtime selector readback"
@@ -94,7 +95,7 @@
     ]
   },
   "AID-M-001.005": {
-    "contentHash": "bfba5565f07e56bb",
+    "contentHash": "bd065843e775a4d1",
     "keywords": [
       "external attack surface management",
       "public AI endpoint discovery",
@@ -113,7 +114,7 @@
     ]
   },
   "AID-M-001.006": {
-    "contentHash": "6ce52e40d2881e23",
+    "contentHash": "de536f62a6d0096d",
     "keywords": [
       "internal ai endpoint discovery",
       "agent service inventory",
@@ -133,7 +134,7 @@
     ]
   },
   "AID-M-002": {
-    "contentHash": "f6c3c6227b93700b",
+    "contentHash": "6a8df0d60e355029",
     "keywords": [
       "data provenance",
       "data lineage tracking",
@@ -171,7 +172,7 @@
     ]
   },
   "AID-M-002.002": {
-    "contentHash": "dd8bf8aae7a43ba7",
+    "contentHash": "d8b1cef46f6071b1",
     "keywords": [
       "cryptographic integrity verification",
       "whole-artifact hashing",
@@ -187,11 +188,11 @@
       "artifact signer identity",
       "integrity evidence handoff",
       "manifest member verification",
-      "canonical load gate"
+      "training input hash verification"
     ]
   },
   "AID-M-002.003": {
-    "contentHash": "252029ca367efd5c",
+    "contentHash": "e3437c7b5c5ab7eb",
     "keywords": [
       "external dataset content risk",
       "complete input manifest",
@@ -210,7 +211,7 @@
     ]
   },
   "AID-M-002.004": {
-    "contentHash": "e497c766e3ad4c2d",
+    "contentHash": "2f2583a3b8373a9b",
     "keywords": [
       "trust-tiered namespace",
       "write-gate admission",
@@ -229,7 +230,7 @@
     ]
   },
   "AID-M-002.005": {
-    "contentHash": "62469f51a80aa406",
+    "contentHash": "8476778b43e24df1",
     "keywords": [
       "hybrid signature provenance",
       "post-quantum artifact integrity",
@@ -246,7 +247,7 @@
     ]
   },
   "AID-M-003": {
-    "contentHash": "afd25b2d1dd10270",
+    "contentHash": "d0f59bcd53e234ae",
     "keywords": [
       "model behavior baseline",
       "model cards",
@@ -337,7 +338,7 @@
     ]
   },
   "AID-M-003.005": {
-    "contentHash": "61639819c84c40b5",
+    "contentHash": "78914c083517b95c",
     "keywords": [
       "reconstruction error baselining",
       "clean holdout evaluation",
@@ -469,7 +470,7 @@
     ]
   },
   "AID-M-006": {
-    "contentHash": "317ea7341ec3413e",
+    "contentHash": "058c153395e7dd9a",
     "keywords": [
       "human-in-the-loop mapping",
       "hitl control points",
@@ -526,7 +527,7 @@
     ]
   },
   "AID-M-006.003": {
-    "contentHash": "8bb7df5f35c8960e",
+    "contentHash": "1f1f02c00d3c2adf",
     "keywords": [
       "hitl escalation topology",
       "event-before-action release",
@@ -545,7 +546,7 @@
     ]
   },
   "AID-M-007": {
-    "contentHash": "e12e32efb4728e84",
+    "contentHash": "c2c1e7fafa9a0b16",
     "keywords": [
       "machine-readable safety boundary",
       "signed use-case policy",
@@ -581,7 +582,7 @@
     ]
   },
   "AID-M-007.002": {
-    "contentHash": "5496adcdb324051c",
+    "contentHash": "e4f7d8d7717a1406",
     "keywords": [
       "release conformance gate",
       "signed deterministic test suite",
@@ -598,7 +599,7 @@
     ]
   },
   "AID-M-007.003": {
-    "contentHash": "6d2d0e1d631031c8",
+    "contentHash": "c1f41cf3397c2d37",
     "keywords": [
       "fairness release evaluation",
       "protected-group population completeness",
@@ -615,7 +616,7 @@
     ]
   },
   "AID-M-008": {
-    "contentHash": "fca4075717e4e46e",
+    "contentHash": "34f5b177d24c0eea",
     "keywords": [
       "continuous agentic security benchmarking",
       "version-pinned attack suites",
@@ -635,7 +636,7 @@
     ]
   },
   "AID-M-009": {
-    "contentHash": "2984ac6108570c71",
+    "contentHash": "cdda2b76a31fc109",
     "keywords": [
       "agent autonomy governance",
       "lethal trifecta risk",
@@ -692,7 +693,7 @@
     ]
   },
   "AID-M-009.003": {
-    "contentHash": "418ff476bbd81dab",
+    "contentHash": "1fdd872a3857f3e6",
     "keywords": [
       "agent runtime identity",
       "delegation lineage tracking",
@@ -745,7 +746,7 @@
     ]
   },
   "AID-M-009.006": {
-    "contentHash": "d50d908ccc0a52ec",
+    "contentHash": "2c1922c9ebd6f2ff",
     "keywords": [
       "capability tier binding",
       "control profile matrix",
@@ -764,7 +765,7 @@
     ]
   },
   "AID-M-010": {
-    "contentHash": "3fce832d31116c24",
+    "contentHash": "484effc01b46d86b",
     "keywords": [
       "asset retirement governance",
       "end-of-life procedures",
@@ -783,7 +784,7 @@
     ]
   },
   "AID-M-010.001": {
-    "contentHash": "ebcf3b923a68d028",
+    "contentHash": "e5552c98d5db6a9b",
     "keywords": [
       "cryptographic erasure",
       "crypto-shredding",
@@ -802,7 +803,7 @@
     ]
   },
   "AID-M-010.002": {
-    "contentHash": "bdeb82de667d7f3f",
+    "contentHash": "f25032d010a5be3e",
     "keywords": [
       "secure asset transfer protocol",
       "ownership handoff governance",
@@ -821,7 +822,7 @@
     ]
   },
   "AID-M-010.003": {
-    "contentHash": "e5ec47858c32750b",
+    "contentHash": "f910aa68faaf5ced",
     "keywords": [
       "logical asset retirement",
       "signed retirement tombstone",
@@ -857,7 +858,7 @@
     ]
   },
   "AID-H-002": {
-    "contentHash": "62bf742500dbc515",
+    "contentHash": "ec1ddd9ff127c46d",
     "keywords": [
       "input sanitization",
       "prompt hardening",
@@ -877,7 +878,7 @@
     ]
   },
   "AID-H-002.001": {
-    "contentHash": "b620d5f28d54f59c",
+    "contentHash": "92f8513827afc556",
     "keywords": [
       "training data sanitization",
       "poisoned sample removal",
@@ -896,7 +897,7 @@
     ]
   },
   "AID-H-002.002": {
-    "contentHash": "c5a4f94853220cbe",
+    "contentHash": "bb5b41c2c5dcaa3e",
     "keywords": [
       "prompt gate",
       "inference-time validation",
@@ -916,7 +917,7 @@
     ]
   },
   "AID-H-002.003": {
-    "contentHash": "c967b1c421e3736f",
+    "contentHash": "296c825efdc4e293",
     "keywords": [
       "batch multimodal sanitization",
       "artifact-level media gate",
@@ -936,7 +937,7 @@
     ]
   },
   "AID-H-002.004": {
-    "contentHash": "289c359432cf0eb8",
+    "contentHash": "c7f244c494d25803",
     "keywords": [
       "feature pipeline integrity",
       "training-serving skew detection",
@@ -955,7 +956,7 @@
     ]
   },
   "AID-H-002.005": {
-    "contentHash": "8daa4472d1e2dcda",
+    "contentHash": "5e0f52133807567a",
     "keywords": [
       "label provenance",
       "label flipping detection",
@@ -974,7 +975,7 @@
     ]
   },
   "AID-H-002.006": {
-    "contentHash": "6d2905fdc0f8eef4",
+    "contentHash": "d6498805366c3e1b",
     "keywords": [
       "dataset split integrity",
       "deterministic splitting",
@@ -1029,7 +1030,7 @@
     ]
   },
   "AID-H-003": {
-    "contentHash": "75101ea552d6f155",
+    "contentHash": "fe0116e99b4f6c9d",
     "keywords": [
       "ml supply chain security",
       "software admission controls",
@@ -1048,7 +1049,7 @@
     ]
   },
   "AID-H-003.001": {
-    "contentHash": "edcbe5626f3f2fb7",
+    "contentHash": "2133b82082eb37ef",
     "keywords": [
       "third-party dependency admission",
       "exact package digest",
@@ -1065,7 +1066,7 @@
     ]
   },
   "AID-H-003.002": {
-    "contentHash": "665ca33fbf0acc91",
+    "contentHash": "2a4e5dd3cf0f7f6e",
     "keywords": [
       "final release admission",
       "opened artifact descriptor",
@@ -1082,7 +1083,7 @@
     ]
   },
   "AID-H-003.003": {
-    "contentHash": "28040e78a342de35",
+    "contentHash": "de743889fe8739f0",
     "keywords": [
       "external dataset provenance admission",
       "source identity verification",
@@ -1101,7 +1102,7 @@
     ]
   },
   "AID-H-003.004": {
-    "contentHash": "3b10b1930960fecb",
+    "contentHash": "a611d5e4e2860f67",
     "keywords": [
       "hardware firmware attestation",
       "cluster node admission",
@@ -1116,11 +1117,12 @@
       "attestation evidence binding",
       "fail closed cluster admission",
       "workload identity attestation",
-      "secure boot evidence"
+      "secure boot evidence",
+      "GPU ECC admission check"
     ]
   },
   "AID-H-003.005": {
-    "contentHash": "1841435668dabd14",
+    "contentHash": "6f045d829416a5da",
     "keywords": [
       "iac scanning",
       "shift-left security",
@@ -1139,7 +1141,7 @@
     ]
   },
   "AID-H-003.006": {
-    "contentHash": "99e1095002df2d16",
+    "contentHash": "5770176557965ebe",
     "keywords": [
       "model software bill of materials",
       "signed model composition",
@@ -1157,7 +1159,7 @@
     ]
   },
   "AID-H-003.007": {
-    "contentHash": "c6904795737fc73d",
+    "contentHash": "f7043c4284c6a0aa",
     "keywords": [
       "peft verification",
       "lora attestation",
@@ -1172,7 +1174,8 @@
       "adapter revocation",
       "trojan adapter detection",
       "provenance for adapters",
-      "hot-swap verification"
+      "hot-swap verification",
+      "data-only LoRA loading"
     ]
   },
   "AID-H-003.008": {
@@ -1195,7 +1198,7 @@
     ]
   },
   "AID-H-003.009": {
-    "contentHash": "a9ef503c7a0b8b6d",
+    "contentHash": "a64f8dc562ad4d94",
     "keywords": [
       "model artifact scanning",
       "unsafe deserialization detection",
@@ -1210,11 +1213,12 @@
       "custom loader detection",
       "model format allowlist",
       "static scanner evidence",
-      "pre-load artifact inspection"
+      "pre-load artifact inspection",
+      "loader-specific scan coverage"
     ]
   },
   "AID-H-004": {
-    "contentHash": "61e8c1d604716468",
+    "contentHash": "8eed3c0b797f7785",
     "keywords": [
       "identity access management",
       "trusted AI communication",
@@ -1234,7 +1238,7 @@
     ]
   },
   "AID-H-004.001": {
-    "contentHash": "16851dbc12d918fa",
+    "contentHash": "ff8d29115c087eed",
     "keywords": [
       "user access management",
       "multi-factor authentication",
@@ -1249,11 +1253,12 @@
       "beyondtrust",
       "role-based permissions",
       "mfa enforcement",
-      "privilege audit"
+      "privilege audit",
+      "hosted ai control plane authorization"
     ]
   },
   "AID-H-004.002": {
-    "contentHash": "1d1925bf03698ac6",
+    "contentHash": "b97b80562eb22167",
     "keywords": [
       "service authentication",
       "mtls",
@@ -1268,11 +1273,12 @@
       "workload identity",
       "api key rotation",
       "machine-to-machine auth",
-      "secrets manager"
+      "secrets manager",
+      "browser origin validation"
     ]
   },
   "AID-H-004.003": {
-    "contentHash": "4640f003ee8d5096",
+    "contentHash": "4df4073a3e2a4fc2",
     "keywords": [
       "secure agent communication",
       "a2a task authorization",
@@ -1291,7 +1297,7 @@
     ]
   },
   "AID-H-004.004": {
-    "contentHash": "d934ce6d3f236ad8",
+    "contentHash": "ad848a36439f9295",
     "keywords": [
       "verified agent discovery",
       "agent card provenance",
@@ -1311,7 +1317,7 @@
     ]
   },
   "AID-H-005": {
-    "contentHash": "f7440ead705d2c48",
+    "contentHash": "3cc9ac14ba57289c",
     "keywords": [
       "privacy-preserving ml",
       "differential privacy",
@@ -1423,7 +1429,7 @@
     ]
   },
   "AID-H-006": {
-    "contentHash": "0247a443b3a51150",
+    "contentHash": "b7a6e6883f11e614",
     "keywords": [
       "output sanitization",
       "output hardening",
@@ -1438,11 +1444,12 @@
       "safe output rendering",
       "downstream injection prevention",
       "output-level dlp",
-      "llm response sanitization"
+      "llm response sanitization",
+      "assistant clipboard protection"
     ]
   },
   "AID-H-006.001": {
-    "contentHash": "83132ab14cf7cbd8",
+    "contentHash": "22e3469d7395be98",
     "keywords": [
       "structured output enforcement",
       "json schema validation",
@@ -1462,7 +1469,7 @@
     ]
   },
   "AID-H-006.002": {
-    "contentHash": "6db2b8abb39a4e57",
+    "contentHash": "af47e5ba6b46be95",
     "keywords": [
       "output content sanitization",
       "remote subresource blocking",
@@ -1471,13 +1478,13 @@
       "browser egress verification",
       "automatic link preview disabling",
       "credential-free media proxy",
-      "streaming output holdback",
-      "fail closed output release",
+      "streaming output holdback and SSE padding",
+      "full-response buffering",
       "sink specific encoding",
       "output dlp redaction",
       "html escaping",
       "url safety validation",
-      "content security policy",
+      "assistant command clipboard guard",
       "renderer network isolation"
     ]
   },
@@ -1518,7 +1525,7 @@
     ]
   },
   "AID-H-007": {
-    "contentHash": "2b73bedf8f87d6da",
+    "contentHash": "78affc179d3070ec",
     "keywords": [
       "secure training process",
       "training environment hardening",
@@ -1537,7 +1544,7 @@
     ]
   },
   "AID-H-007.001": {
-    "contentHash": "22c1e339ad2c4ade",
+    "contentHash": "bdfcef7a7f2219d3",
     "keywords": [
       "isolated training environment",
       "least privilege iam",
@@ -1556,7 +1563,7 @@
     ]
   },
   "AID-H-007.002": {
-    "contentHash": "ae9f5662db0c9f81",
+    "contentHash": "87537b8fb9e7f0f2",
     "keywords": [
       "training job monitoring",
       "loss anomaly detection",
@@ -1575,7 +1582,7 @@
     ]
   },
   "AID-H-007.003": {
-    "contentHash": "80b4b56980b533a9",
+    "contentHash": "2be4cb66f3773a50",
     "keywords": [
       "deterministic training pipelines",
       "seed control enforcement",
@@ -1594,7 +1601,7 @@
     ]
   },
   "AID-H-007.004": {
-    "contentHash": "2077bb7a39b9deb9",
+    "contentHash": "0734ff4ac4211cdb",
     "keywords": [
       "evaluation integrity",
       "holdout hashing",
@@ -1613,7 +1620,7 @@
     ]
   },
   "AID-H-007.005": {
-    "contentHash": "5101e85b438490a3",
+    "contentHash": "e5fcae48be9f6a5b",
     "keywords": [
       "fine-tuning safety gate",
       "safety alignment preservation",
@@ -1630,7 +1637,7 @@
     ]
   },
   "AID-H-007.006": {
-    "contentHash": "68e10af58fe1ef2e",
+    "contentHash": "170aa9a840c9cf61",
     "keywords": [
       "post-training transformation safety",
       "model quantization security regression",
@@ -1643,11 +1650,14 @@
       "speculative decoding safety",
       "source model lineage",
       "transformed artifact attestation",
-      "model interface pairing"
+      "model interface pairing",
+      "classifier label mapping regression",
+      "known-answer decision replay",
+      "input preprocessing regression"
     ]
   },
   "AID-H-007.007": {
-    "contentHash": "7d0215f1c0211e47",
+    "contentHash": "5113ae2174731848",
     "keywords": [
       "evaluator mechanism integrity",
       "judge model digest binding",
@@ -1664,7 +1674,7 @@
     ]
   },
   "AID-H-008": {
-    "contentHash": "b3d3c283da634d9a",
+    "contentHash": "81206908166b8c15",
     "keywords": [
       "robust federated aggregation",
       "secure aggregation",
@@ -1702,7 +1712,7 @@
     ]
   },
   "AID-H-008.002": {
-    "contentHash": "a782c5c7dea9727f",
+    "contentHash": "980fa1032a0d36c6",
     "keywords": [
       "byzantine-robust aggregation",
       "krum aggregation rule",
@@ -1721,7 +1731,7 @@
     ]
   },
   "AID-H-008.003": {
-    "contentHash": "490eece1e95f942f",
+    "contentHash": "37abe2e404c5a8b8",
     "keywords": [
       "federated participant admission",
       "participant workload attestation",
@@ -1738,7 +1748,7 @@
     ]
   },
   "AID-H-009": {
-    "contentHash": "22d9928872d86aac",
+    "contentHash": "18596144c3cee122",
     "keywords": [
       "accelerator integrity",
       "gpu hardware security",
@@ -1748,7 +1758,7 @@
       "confidential computing",
       "tamper-evident hardware",
       "fault injection defense",
-      "hardware trojan detection",
+      "shared accelerator memory clearing",
       "vram isolation",
       "co-tenancy hardening",
       "firmware integrity",
@@ -1757,7 +1767,7 @@
     ]
   },
   "AID-H-009.001": {
-    "contentHash": "cdfda8e4c852759c",
+    "contentHash": "df8cafd8f2e87385",
     "keywords": [
       "hardware root of trust",
       "local secure boot enforcement",
@@ -1772,11 +1782,12 @@
       "local boot policy binding",
       "host identity binding",
       "boot measurement evidence",
-      "unauthorized startup denial"
+      "unauthorized startup denial",
+      "fpga bitstream authentication"
     ]
   },
   "AID-H-009.002": {
-    "contentHash": "5ff0e5de30800013",
+    "contentHash": "ffd3d1a1f355ee88",
     "keywords": [
       "firmware patch management",
       "gpu driver updates",
@@ -1791,7 +1802,8 @@
       "tenable nessus",
       "ipmi management",
       "openvas scanning",
-      "driver cve patching"
+      "driver cve patching",
+      "GPU process isolation readback"
     ]
   },
   "AID-H-009.003": {
@@ -1814,11 +1826,11 @@
     ]
   },
   "AID-H-009.004": {
-    "contentHash": "478c2e9821f7ecb4",
+    "contentHash": "d20d41f392f4c64a",
     "keywords": [
       "accelerator trust-zone isolation",
       "device lifecycle reset",
-      "disposable worker replacement",
+      "memory-domain sanitization",
       "device-bound reset receipt",
       "cross-tenant gpu isolation",
       "exclusive accelerator ownership",
@@ -1828,12 +1840,12 @@
       "cross-zone reassignment gate",
       "gpu residue risk reduction",
       "nvidia mig isolation",
-      "independent device verification",
+      "physical GPU allocation reconciliation",
       "allocator cleanup non-evidence"
     ]
   },
   "AID-H-009.005": {
-    "contentHash": "7d5e955a792ecac5",
+    "contentHash": "afd209c2ccb841d5",
     "keywords": [
       "confidential inference",
       "multi-gpu confidential computing",
@@ -1872,7 +1884,7 @@
     ]
   },
   "AID-H-011": {
-    "contentHash": "4f140f892991ed83",
+    "contentHash": "7dd27a2d5fb71411",
     "keywords": [
       "gnn poisoning defense",
       "graph neural network hardening",
@@ -1891,7 +1903,7 @@
     ]
   },
   "AID-H-011.001": {
-    "contentHash": "a157880744bc6194",
+    "contentHash": "0c96f0b5b31db654",
     "keywords": [
       "graph data sanitization",
       "graph provenance tracking",
@@ -1910,7 +1922,7 @@
     ]
   },
   "AID-H-011.002": {
-    "contentHash": "02eaf0ed82cd8eb0",
+    "contentHash": "5bdacd324c4a0f31",
     "keywords": [
       "robust gnn training",
       "outlier-resistant graph aggregation",
@@ -1948,7 +1960,7 @@
     ]
   },
   "AID-H-012": {
-    "contentHash": "85716d0309a820f6",
+    "contentHash": "62f07cc74b4b7f3b",
     "keywords": [
       "reward hacking prevention",
       "rlhf reward gaming",
@@ -1988,7 +2000,7 @@
     ]
   },
   "AID-H-012.002": {
-    "contentHash": "61ff92f40d7a2cac",
+    "contentHash": "e9c4541fbde5464c",
     "keywords": [
       "preference reward signal integrity",
       "demonstration reward signal",
@@ -2027,7 +2039,7 @@
     ]
   },
   "AID-H-012.004": {
-    "contentHash": "a31125a4accaa18d",
+    "contentHash": "5477ec9cf048652c",
     "keywords": [
       "reward channel integrity",
       "mutual tls reward transport",
@@ -2065,7 +2077,7 @@
     ]
   },
   "AID-H-013": {
-    "contentHash": "ca948581f24607fa",
+    "contentHash": "fe70508a735375c2",
     "keywords": [
       "governed provenance signals",
       "digital content watermarking",
@@ -2085,7 +2097,7 @@
     ]
   },
   "AID-H-013.001": {
-    "contentHash": "43013d8ea85eab96",
+    "contentHash": "17f7ac0ef325cc89",
     "keywords": [
       "digital content watermarking",
       "videoseal image watermarking",
@@ -2123,7 +2135,7 @@
     ]
   },
   "AID-H-013.003": {
-    "contentHash": "ec0b458e60cd1143",
+    "contentHash": "c65da5f42c722930",
     "keywords": [
       "black-box behavioral fingerprinting",
       "secret ownership challenge set",
@@ -2180,7 +2192,7 @@
     ]
   },
   "AID-H-016": {
-    "contentHash": "0052ba409c87d19b",
+    "contentHash": "dd3e5dfc4fa03c41",
     "keywords": [
       "instruction hierarchy defense",
       "model-level injection alignment",
@@ -2199,7 +2211,7 @@
     ]
   },
   "AID-H-016.001": {
-    "contentHash": "37af4491a3bad224",
+    "contentHash": "9f78c0438fa1156d",
     "keywords": [
       "system prompt hardening",
       "instruction data separation",
@@ -2238,7 +2250,7 @@
     ]
   },
   "AID-H-017": {
-    "contentHash": "85988d77f5a71b35",
+    "contentHash": "fdacc52940b9e18c",
     "keywords": [
       "secure agent architecture",
       "agent hardening",
@@ -2295,7 +2307,7 @@
     ]
   },
   "AID-H-017.003": {
-    "contentHash": "c6c090e740186471",
+    "contentHash": "d485a41cc72d02c4",
     "keywords": [
       "decoupled plan then execute",
       "side-effect-free planning",
@@ -2369,7 +2381,7 @@
     ]
   },
   "AID-H-017.007": {
-    "contentHash": "8141306b3e258f71",
+    "contentHash": "d982c332fa3cb058",
     "keywords": [
       "dual llm isolation",
       "privileged quarantined split",
@@ -2388,7 +2400,7 @@
     ]
   },
   "AID-H-018": {
-    "contentHash": "c894d9df48d0a0ed",
+    "contentHash": "a439091fadad027d",
     "keywords": [
       "tool authorization",
       "lethal trifecta mitigation",
@@ -2447,7 +2459,7 @@
     ]
   },
   "AID-H-018.003": {
-    "contentHash": "7bb694c64405e12f",
+    "contentHash": "649fb68cf9739cfe",
     "keywords": [
       "high impact action gate",
       "canonical action plan",
@@ -2467,7 +2479,7 @@
     ]
   },
   "AID-H-018.004": {
-    "contentHash": "3033221aae7fdfed",
+    "contentHash": "54d1269674d49cae",
     "keywords": [
       "intent-based capability scoping",
       "dynamic per-request authorization",
@@ -2487,7 +2499,7 @@
     ]
   },
   "AID-H-018.005": {
-    "contentHash": "80ae0b65e6595e32",
+    "contentHash": "a517e3d041734d0b",
     "keywords": [
       "value level capability metadata",
       "runtime data flow enforcement",
@@ -2524,7 +2536,7 @@
     ]
   },
   "AID-H-018.007": {
-    "contentHash": "67775c6f09bc19af",
+    "contentHash": "0ba804e2bd2954aa",
     "keywords": [
       "skill permission manifest",
       "skill-level authorization",
@@ -2561,7 +2573,7 @@
     ]
   },
   "AID-H-019": {
-    "contentHash": "e75f889ed13b5413",
+    "contentHash": "c7c93cbddf3c397b",
     "keywords": [
       "safe fetch wrapper",
       "browser sandbox",
@@ -2579,7 +2591,7 @@
     ]
   },
   "AID-H-019.001": {
-    "contentHash": "3e96d1e408035d64",
+    "contentHash": "3bdf7b351a2fb75e",
     "keywords": [
       "pinned safe fetch",
       "exact url verification",
@@ -2618,7 +2630,7 @@
     ]
   },
   "AID-H-019.003": {
-    "contentHash": "e5f0f3528af29a6c",
+    "contentHash": "def219a4bab7e3c2",
     "keywords": [
       "browser runtime sandbox",
       "external egress boundary",
@@ -2638,7 +2650,7 @@
     ]
   },
   "AID-H-020": {
-    "contentHash": "4bfff291c8db8082",
+    "contentHash": "88c0bf7a54d6ebd6",
     "keywords": [
       "rag index integrity",
       "retrieval authorization",
@@ -2651,11 +2663,13 @@
       "vector index governance",
       "chunk level access control",
       "retrieval permission filtering",
-      "rag poisoning prevention"
+      "rag poisoning prevention",
+      "context source freshness",
+      "retrieval security"
     ]
   },
   "AID-H-020.001": {
-    "contentHash": "c4a7863beb0d4ce7",
+    "contentHash": "ad4b62f1d26eb116",
     "keywords": [
       "chunk-level integrity signing",
       "canonical chunk digest",
@@ -2675,7 +2689,7 @@
     ]
   },
   "AID-H-020.002": {
-    "contentHash": "71340f9c31938af4",
+    "contentHash": "4d9807cd23b876fb",
     "keywords": [
       "source reputation weighting",
       "trust score retrieval",
@@ -2694,7 +2708,7 @@
     ]
   },
   "AID-H-020.003": {
-    "contentHash": "30540e6219760c1e",
+    "contentHash": "5ffe57408d58b747",
     "keywords": [
       "document level authorization",
       "chunk level retrieval authorization",
@@ -2711,7 +2725,7 @@
     ]
   },
   "AID-H-020.004": {
-    "contentHash": "e6f10f8cefe44d9a",
+    "contentHash": "8d39aeb3240a9ef4",
     "keywords": [
       "retrieval-time context policy enforcement",
       "context governance release verification",
@@ -2728,7 +2742,7 @@
     ]
   },
   "AID-H-021": {
-    "contentHash": "d004d6b239de9f8c",
+    "contentHash": "2ed1c93a9f206375",
     "keywords": [
       "configuration integrity",
       "signed configurations",
@@ -2748,7 +2762,7 @@
     ]
   },
   "AID-H-021.001": {
-    "contentHash": "f21018c6e3324efa",
+    "contentHash": "9e12531d722b46e5",
     "keywords": [
       "client-side configuration enforcement",
       "pre-commit hooks",
@@ -2762,7 +2776,8 @@
       "branch protection",
       "code-owner approval",
       "osquery policy",
-      "insecure config detection"
+      "insecure config detection",
+      "coding agent managed settings"
     ]
   },
   "AID-H-021.002": {
@@ -2786,7 +2801,7 @@
     ]
   },
   "AID-H-021.003": {
-    "contentHash": "338fafb960819b02",
+    "contentHash": "328c552d96275004",
     "keywords": [
       "context corpus governance",
       "retrieval-time integrity gate",
@@ -2883,7 +2898,7 @@
     ]
   },
   "AID-H-023": {
-    "contentHash": "c472e008fb540ff8",
+    "contentHash": "de5f7d1bde6725d2",
     "keywords": [
       "protected publisher identity",
       "registry namespace security",
@@ -2896,11 +2911,12 @@
       "release workflow identity",
       "oidc publication",
       "publisher credential protection",
-      "post-publication verification"
+      "post-publication verification",
+      "dataset publishing identity"
     ]
   },
   "AID-H-024": {
-    "contentHash": "d8085de3626b3d70",
+    "contentHash": "d72bdb78d269681b",
     "keywords": [
       "tool resolution integrity",
       "mcp endpoint verification",
@@ -2919,7 +2935,7 @@
     ]
   },
   "AID-H-024.001": {
-    "contentHash": "6cc9b451650300ea",
+    "contentHash": "43d019f9fde5f4e6",
     "keywords": [
       "fully qualified tool identifier",
       "version pinning",
@@ -2938,7 +2954,7 @@
     ]
   },
   "AID-H-024.002": {
-    "contentHash": "5ae35d542a84578e",
+    "contentHash": "7bb5b0daf9fa12ed",
     "keywords": [
       "descriptor hash binding",
       "content hash pinning",
@@ -2957,7 +2973,7 @@
     ]
   },
   "AID-H-024.003": {
-    "contentHash": "86fca4de1b6fdaab",
+    "contentHash": "659c6b6e73657035",
     "keywords": [
       "fail-closed tool resolution",
       "ambiguous identifier blocking",
@@ -2976,7 +2992,7 @@
     ]
   },
   "AID-H-024.004": {
-    "contentHash": "8e80838a17b36341",
+    "contentHash": "725a258da85a8b0f",
     "keywords": [
       "tool contract semantic invariants",
       "normalized tool contract profile",
@@ -2995,7 +3011,7 @@
     ]
   },
   "AID-H-025": {
-    "contentHash": "127177c2c54f7899",
+    "contentHash": "8a11a5db6e6817f5",
     "keywords": [
       "unsafe code execution prevention",
       "rce prevention",
@@ -3014,7 +3030,7 @@
     ]
   },
   "AID-H-025.001": {
-    "contentHash": "32ae62cb765ee1cb",
+    "contentHash": "7a74179c64d4f80c",
     "keywords": [
       "pre execution static analysis",
       "ast admission gate",
@@ -3053,7 +3069,7 @@
     ]
   },
   "AID-H-026": {
-    "contentHash": "ba5ba280d6cee985",
+    "contentHash": "9694e0470820e0c3",
     "keywords": [
       "closed-loop detector hardening",
       "retrainable detector lifecycle",
@@ -3072,7 +3088,7 @@
     ]
   },
   "AID-H-026.001": {
-    "contentHash": "e6dbed4c5107e9e3",
+    "contentHash": "c6031e93790c8bb9",
     "keywords": [
       "detector error mining",
       "hard sample training",
@@ -3085,11 +3101,12 @@
       "category regression gate",
       "effective replica readback",
       "signed promotion decision",
-      "deployment rollback"
+      "deployment rollback",
+      "detector training feedback admission"
     ]
   },
   "AID-H-026.002": {
-    "contentHash": "914290c3cdc58864",
+    "contentHash": "804d6a7921c4322d",
     "keywords": [
       "adversarial prompt fuzzing",
       "prompt injection corpus expansion",
@@ -3106,7 +3123,7 @@
     ]
   },
   "AID-H-026.003": {
-    "contentHash": "7fe2e48ca9e990bd",
+    "contentHash": "33216567e3dd8383",
     "keywords": [
       "sealed taxonomy holdout",
       "independent benchmark evidence",
@@ -3123,7 +3140,7 @@
     ]
   },
   "AID-H-027": {
-    "contentHash": "bfb01fae01d7f02e",
+    "contentHash": "e9bb4fda1869f803",
     "keywords": [
       "inference cache isolation",
       "kv cache partitioning",
@@ -3143,7 +3160,7 @@
     ]
   },
   "AID-H-028": {
-    "contentHash": "fd6343ea5dca1820",
+    "contentHash": "f8c18c80bd35dbcc",
     "keywords": [
       "mcp client hardening",
       "stateless mcp client",
@@ -3162,7 +3179,7 @@
     ]
   },
   "AID-H-028.001": {
-    "contentHash": "a43aa4a6a556c46e",
+    "contentHash": "003beafa0e56eeb3",
     "keywords": [
       "server authenticity validation",
       "connection pinning",
@@ -3181,7 +3198,7 @@
     ]
   },
   "AID-H-028.002": {
-    "contentHash": "e343730a42a7824e",
+    "contentHash": "26b94a285238d319",
     "keywords": [
       "secure credential storage",
       "os keychain storage",
@@ -3196,7 +3213,8 @@
       "vault-backed secrets",
       "hashicorp vault",
       "keyring storage",
-      "refresh token hygiene"
+      "refresh token hygiene",
+      "issuer-bound stored credentials"
     ]
   },
   "AID-H-028.003": {
@@ -3219,7 +3237,7 @@
     ]
   },
   "AID-H-028.004": {
-    "contentHash": "d18f3c8761c575ae",
+    "contentHash": "0d1c9403930dc41f",
     "keywords": [
       "mcp client response hardening",
       "strict message schema validation",
@@ -3310,7 +3328,7 @@
     ]
   },
   "AID-H-029": {
-    "contentHash": "8233b35cca12bbef",
+    "contentHash": "73455fcdca0ad191",
     "keywords": [
       "purpose-bound authorization",
       "lifecycle-stage boundary enforcement",
@@ -3348,7 +3366,7 @@
     ]
   },
   "AID-H-029.002": {
-    "contentHash": "f6f27961c42e624a",
+    "contentHash": "2cabb4ec41faa892",
     "keywords": [
       "lifecycle stage authorization gate",
       "fail-closed stage gate",
@@ -3387,7 +3405,7 @@
     ]
   },
   "AID-H-030": {
-    "contentHash": "04a4b005cbc6f1fa",
+    "contentHash": "da98b4879c128db6",
     "keywords": [
       "skill admission pipeline",
       "multi-stage security analysis",
@@ -3426,7 +3444,7 @@
     ]
   },
   "AID-H-030.002": {
-    "contentHash": "e109b7a2d4ce80a6",
+    "contentHash": "2b672b25ec001af4",
     "keywords": [
       "instruction layer semantic analysis",
       "skill intent classification",
@@ -3464,7 +3482,7 @@
     ]
   },
   "AID-H-030.004": {
-    "contentHash": "3b10282313c9497e",
+    "contentHash": "8e3656d256cf9a53",
     "keywords": [
       "safe skill parsing",
       "loader hardening",
@@ -3483,7 +3501,7 @@
     ]
   },
   "AID-H-030.005": {
-    "contentHash": "1a0760f59e0c750d",
+    "contentHash": "75704168cbacc21e",
     "keywords": [
       "admission policy orchestration",
       "continuous rescan governance",
@@ -3498,11 +3516,12 @@
       "block review allow policy",
       "governance re-evaluation",
       "skill trust lifecycle",
-      "admission telemetry"
+      "admission telemetry",
+      "mcp-served skill admission"
     ]
   },
   "AID-H-031": {
-    "contentHash": "7585dd24665e511b",
+    "contentHash": "2324325f93b0781c",
     "keywords": [
       "ai-generated code admission control",
       "safe promotion control plane",
@@ -3540,7 +3559,7 @@
     ]
   },
   "AID-H-031.002": {
-    "contentHash": "3d93c4d42b77e1bf",
+    "contentHash": "98d74bcb6edb7a96",
     "keywords": [
       "static admission gate",
       "ai coding-agent sabotage",
@@ -3555,7 +3574,8 @@
       "generated artifact classification",
       "fail-closed merge gate",
       "semgrep sabotage rules",
-      "security review escalation"
+      "security review escalation",
+      "secret push protection"
     ]
   },
   "AID-H-031.003": {
@@ -3597,7 +3617,7 @@
     ]
   },
   "AID-H-032": {
-    "contentHash": "2991391a811d60d3",
+    "contentHash": "06dc39ab6944256d",
     "keywords": [
       "multi-tenant inference isolation",
       "cross-tenant leakage prevention",
@@ -3617,7 +3637,7 @@
     ]
   },
   "AID-H-032.001": {
-    "contentHash": "3b507e5b4caa7255",
+    "contentHash": "4111ea3bc22f1769",
     "keywords": [
       "dedicated inference capacity",
       "reserved serving pool",
@@ -3627,7 +3647,7 @@
       "dedicated endpoint enforcement",
       "workload sensitivity classification",
       "no shared pool policy",
-      "confidentiality assumption",
+      "verified physical GPU exclusivity",
       "bedrock provisioned throughput",
       "kserve dedicated serving",
       "vllm dedicated deployment",
@@ -3636,7 +3656,7 @@
     ]
   },
   "AID-H-032.002": {
-    "contentHash": "d5943219ab29c4e8",
+    "contentHash": "f6a6882aba47cf52",
     "keywords": [
       "cross-tenant serving isolation",
       "serving-state partitioning",
@@ -3656,7 +3676,7 @@
     ]
   },
   "AID-H-032.003": {
-    "contentHash": "b75da2694809d93f",
+    "contentHash": "21386f9628d3b00a",
     "keywords": [
       "inference telemetry restriction",
       "debug surface restriction",
@@ -3675,7 +3695,7 @@
     ]
   },
   "AID-H-032.004": {
-    "contentHash": "b4289bce2ddb88cb",
+    "contentHash": "281508bcc13a8b30",
     "keywords": [
       "confidential inference attestation",
       "gpu confidential computing",
@@ -3694,7 +3714,7 @@
     ]
   },
   "AID-H-033": {
-    "contentHash": "c777a5697216b74a",
+    "contentHash": "2de3daeff04d3402",
     "keywords": [
       "ai gateway routing integrity",
       "policy-preserving failover",
@@ -3750,7 +3770,7 @@
     ]
   },
   "AID-H-033.003": {
-    "contentHash": "3399c029d9985ea0",
+    "contentHash": "e2b2e5d1aec4b6aa",
     "keywords": [
       "residency-constrained routing",
       "data zone routing",
@@ -3765,7 +3785,8 @@
       "routing-time endpoint selection",
       "compliance routing gate",
       "data handling policy binding",
-      "regional endpoint allowlist"
+      "regional endpoint allowlist",
+      "provider-stored submission routing"
     ]
   },
   "AID-H-033.004": {
@@ -3805,7 +3826,7 @@
     ]
   },
   "AID-H-033.006": {
-    "contentHash": "e8da736cff0947a8",
+    "contentHash": "b8414595a23162cb",
     "keywords": [
       "effective invocation configuration",
       "logit bias policy",
@@ -3818,7 +3839,8 @@
       "logprobs control",
       "configuration reconciliation",
       "response body readback",
-      "immutable policy bundle"
+      "immutable policy bundle",
+      "provider-side storage flag"
     ]
   },
   "AID-H-034": {
@@ -4047,7 +4069,7 @@
     ]
   },
   "AID-H-037": {
-    "contentHash": "001d9abc2af3d1d6",
+    "contentHash": "00a1a6c1d1e08c98",
     "keywords": [
       "reasoning state security",
       "reasoning compute controls",
@@ -4097,7 +4119,7 @@
     ]
   },
   "AID-H-037.003": {
-    "contentHash": "92338a988bb99b04",
+    "contentHash": "59a7a3649e3fba00",
     "keywords": [
       "reasoning-block round-trip integrity",
       "provider-authored opaque fields",
@@ -4115,7 +4137,7 @@
     ]
   },
   "AID-D-001": {
-    "contentHash": "3064f34fd9ad9018",
+    "contentHash": "d6b506cd99657dea",
     "keywords": [
       "adversarial input detection",
       "prompt injection detection",
@@ -4134,7 +4156,7 @@
     ]
   },
   "AID-D-001.001": {
-    "contentHash": "54be683ac5c8658d",
+    "contentHash": "dcd5d2012f682b14",
     "keywords": [
       "per prompt scanning",
       "content intent analysis",
@@ -4153,7 +4175,7 @@
     ]
   },
   "AID-D-001.002": {
-    "contentHash": "078389d94fa23d2d",
+    "contentHash": "faf6c80d022561b5",
     "keywords": [
       "deepfake detection",
       "synthetic media forensics",
@@ -4164,7 +4186,7 @@
       "audio-visual mismatch detection",
       "liveness detection",
       "lip-sync anomaly detection",
-      "hidden payload scanning",
+      "reconstruction-error reference",
       "facial landmark analysis",
       "acoustic artifact detection",
       "media authenticity triage",
@@ -4213,7 +4235,7 @@
     ]
   },
   "AID-D-001.005": {
-    "contentHash": "f1d1c73425f58f5a",
+    "contentHash": "89b5c93e24cd3528",
     "keywords": [
       "recall path scanning",
       "memory rehydration gate",
@@ -4251,7 +4273,7 @@
     ]
   },
   "AID-D-002": {
-    "contentHash": "ddb899af6e6bedcb",
+    "contentHash": "45634cb80c59b69d",
     "keywords": [
       "model drift detection",
       "performance drift monitoring",
@@ -4271,7 +4293,7 @@
     ]
   },
   "AID-D-002.001": {
-    "contentHash": "57104e2ab9436ac6",
+    "contentHash": "bf66219c3c232564",
     "keywords": [
       "input distribution drift",
       "output distribution drift",
@@ -4290,7 +4312,7 @@
     ]
   },
   "AID-D-002.002": {
-    "contentHash": "c549f5264d94c702",
+    "contentHash": "c46041af25f92722",
     "keywords": [
       "labeled performance tracking",
       "ground truth feedback loop",
@@ -4309,7 +4331,7 @@
     ]
   },
   "AID-D-002.003": {
-    "contentHash": "2a4b61bd20ec34ff",
+    "contentHash": "c11a1e30743c767e",
     "keywords": [
       "white-box telemetry",
       "attention entropy analysis",
@@ -4328,7 +4350,7 @@
     ]
   },
   "AID-D-002.004": {
-    "contentHash": "0ef93440cc924c01",
+    "contentHash": "b470f39c7ab87144",
     "keywords": [
       "reasoning trace telemetry",
       "field presence bitmap",
@@ -4348,7 +4370,7 @@
     ]
   },
   "AID-D-003": {
-    "contentHash": "6bec9b769c4473af",
+    "contentHash": "6737ad63d9616ed1",
     "keywords": [
       "output monitoring",
       "policy enforcement",
@@ -4367,7 +4389,7 @@
     ]
   },
   "AID-D-003.001": {
-    "contentHash": "38ce7983eb7c8573",
+    "contentHash": "a84561a3b1bb6166",
     "keywords": [
       "harmful content filtering",
       "output moderation",
@@ -4387,7 +4409,7 @@
     ]
   },
   "AID-D-003.002": {
-    "contentHash": "53cffe428876be49",
+    "contentHash": "1e9c656c9388a02c",
     "keywords": [
       "pii leakage detection",
       "secret pattern matching",
@@ -4405,7 +4427,7 @@
     ]
   },
   "AID-D-003.003": {
-    "contentHash": "fd3eb5f36216ebea",
+    "contentHash": "7393db65dbbfb41a",
     "keywords": [
       "agent tool-use monitoring",
       "tool invocation telemetry",
@@ -4443,7 +4465,7 @@
     ]
   },
   "AID-D-003.005": {
-    "contentHash": "f70171b21db87cbd",
+    "contentHash": "bc1b54d92436e0bc",
     "keywords": [
       "stateful session monitoring",
       "intent drift detection",
@@ -4480,7 +4502,7 @@
     ]
   },
   "AID-D-003.007": {
-    "contentHash": "a7d5070640b0e7e0",
+    "contentHash": "e46895b2946afd70",
     "keywords": [
       "attribute inference detection",
       "sensitive attribute inference",
@@ -4499,7 +4521,7 @@
     ]
   },
   "AID-D-003.008": {
-    "contentHash": "efa63e129b704baa",
+    "contentHash": "206236a4c5c3d0ae",
     "keywords": [
       "generated media detection",
       "binary output policy detection",
@@ -4516,7 +4538,7 @@
     ]
   },
   "AID-D-004": {
-    "contentHash": "5f1215cbbdf5832d",
+    "contentHash": "f0fdac6bc34bad9d",
     "keywords": [
       "AI runtime integrity monitoring",
       "artifact digest verification",
@@ -4535,7 +4557,7 @@
     ]
   },
   "AID-D-004.001": {
-    "contentHash": "8b8d72a93ad808bd",
+    "contentHash": "5773a9901760e03a",
     "keywords": [
       "static artifact drift",
       "signed manifest reconciliation",
@@ -4552,7 +4574,7 @@
     ]
   },
   "AID-D-004.002": {
-    "contentHash": "7be13a2ecb6639e1",
+    "contentHash": "ef0fb829c1197561",
     "keywords": [
       "fresh runtime attestation",
       "nonce-bound attestation result",
@@ -4571,7 +4593,7 @@
     ]
   },
   "AID-D-004.003": {
-    "contentHash": "c7059d0ba7ec9190",
+    "contentHash": "3a724ea12888a5f6",
     "keywords": [
       "runtime configuration drift detection",
       "policy bundle drift monitoring",
@@ -4586,11 +4608,12 @@
       "control-plane mutation monitoring",
       "runtime hardening state verification",
       "model interface drift",
-      "parser configuration drift"
+      "parser configuration drift",
+      "hosted ai admin setting drift"
     ]
   },
   "AID-D-004.004": {
-    "contentHash": "6bed40b20b2d375a",
+    "contentHash": "0e154355a7ba3cea",
     "keywords": [
       "model source drift detection",
       "namespace ownership monitoring",
@@ -4629,7 +4652,7 @@
     ]
   },
   "AID-D-004.006": {
-    "contentHash": "fbde7fe45e3b1df0",
+    "contentHash": "35969c49fe31ce9b",
     "keywords": [
       "effective route monitoring",
       "independent route observation",
@@ -4664,7 +4687,7 @@
     ]
   },
   "AID-D-004.008": {
-    "contentHash": "f4c73c26bb076bd0",
+    "contentHash": "74c99be52f987f57",
     "keywords": [
       "runtime code and module integrity",
       "executable mapping monitoring",
@@ -4682,7 +4705,7 @@
     ]
   },
   "AID-D-005": {
-    "contentHash": "efa187db206353dd",
+    "contentHash": "5e09effd294024a7",
     "keywords": [
       "audit logging",
       "ai activity monitoring",
@@ -4720,7 +4743,7 @@
     ]
   },
   "AID-D-005.002": {
-    "contentHash": "daac93e34723c418",
+    "contentHash": "d46617443d82ef70",
     "keywords": [
       "siem alerting",
       "sigma correlation rules",
@@ -4730,7 +4753,7 @@
       "rug-pull drift detection",
       "query diversity monitoring",
       "response-label coverage analysis",
-      "security monitoring",
+      "vendor-maintained detection rules",
       "real-time alerting",
       "splunk correlation",
       "sentinel analytics",
@@ -4757,7 +4780,7 @@
     ]
   },
   "AID-D-005.004": {
-    "contentHash": "591a0231e2635a57",
+    "contentHash": "83bdb0dc331fe315",
     "keywords": [
       "privacy-preserving agent telemetry",
       "approved goal digest",
@@ -4774,7 +4797,7 @@
     ]
   },
   "AID-D-005.005": {
-    "contentHash": "44c0d316b5cde027",
+    "contentHash": "2a3338ffbf15d86a",
     "keywords": [
       "gpu telemetry monitoring",
       "accelerator anomaly detection",
@@ -4784,16 +4807,17 @@
       "tpu telemetry monitoring",
       "accelerator fingerprint baseline",
       "hardware counter anomaly",
-      "side-channel telemetry",
+      "GPU ECC error counters",
       "power consumption anomaly",
       "gpu workload drift",
       "prometheus gpu metrics",
       "accelerator performance baseline",
-      "device-level telemetry"
+      "device-level telemetry",
+      "GPU memory reliability events"
     ]
   },
   "AID-D-005.006": {
-    "contentHash": "f6685bd8cffe765f",
+    "contentHash": "8c49045efb64d96a",
     "keywords": [
       "ans registry telemetry",
       "agent name service audit",
@@ -4869,7 +4893,7 @@
     ]
   },
   "AID-D-005.010": {
-    "contentHash": "0cb409fb6e6032bc",
+    "contentHash": "d5fe59ff083e2c45",
     "keywords": [
       "telemetry pipeline health",
       "collector heartbeat monitoring",
@@ -4905,6 +4929,25 @@
       "volatile population reconciliation"
     ]
   },
+  "AID-D-005.012": {
+    "contentHash": "a72b47e26ce94c44",
+    "keywords": [
+      "ai host process lineage",
+      "child process detection",
+      "parent process attribution",
+      "ide extension child process",
+      "mcp server process start",
+      "persistence write detection",
+      "startup location monitoring",
+      "authorized_keys write",
+      "scheduled task creation",
+      "sysmon process creation",
+      "edr custom detection",
+      "sigma rule",
+      "coding agent endpoint telemetry",
+      "malicious extension behavior"
+    ]
+  },
   "AID-D-006": {
     "contentHash": "c368cbbe4bdd9ae8",
     "keywords": [
@@ -4925,7 +4968,7 @@
     ]
   },
   "AID-D-007": {
-    "contentHash": "f4c111dbe4890ac7",
+    "contentHash": "76d77956bfd5d45a",
     "keywords": [
       "multimodal inconsistency detection",
       "batch versus realtime split",
@@ -4940,7 +4983,7 @@
     ]
   },
   "AID-D-007.001": {
-    "contentHash": "75d1ee4056070fdc",
+    "contentHash": "14891eae2104d1ca",
     "keywords": [
       "batch cross-modal consistency",
       "artifact anomaly detection",
@@ -4995,7 +5038,7 @@
     ]
   },
   "AID-D-009": {
-    "contentHash": "aa3f1c0d847dcfd6",
+    "contentHash": "feaf8b7eef5ae021",
     "keywords": [
       "cross-agent fact consensus checks",
       "hallucination cascade detection",
@@ -5014,7 +5057,7 @@
     ]
   },
   "AID-D-009.001": {
-    "contentHash": "abc473bad2042660",
+    "contentHash": "434c4d877163f006",
     "keywords": [
       "source-grounded claim verification",
       "authoritative source checking",
@@ -5027,11 +5070,13 @@
       "evidence-derived verification state",
       "source independence validation",
       "claim triage evidence",
-      "unsupported claim finding"
+      "unsupported claim finding",
+      "tool action reconciliation",
+      "omitted assistant actions"
     ]
   },
   "AID-D-009.002": {
-    "contentHash": "39a691ce156a0530",
+    "contentHash": "abbb0e1dad6f6ea3",
     "keywords": [
       "exact canonical claim lineage",
       "externally signed claim state",
@@ -5067,7 +5112,7 @@
     ]
   },
   "AID-D-011": {
-    "contentHash": "5cfbadcc5612b286",
+    "contentHash": "0230ab2080a2cac1",
     "keywords": [
       "agent behavioral attestation",
       "rogue agent detection",
@@ -5121,7 +5166,7 @@
     ]
   },
   "AID-D-011.003": {
-    "contentHash": "1a7b69b88b33e1eb",
+    "contentHash": "b46ffb2ec92d4af6",
     "keywords": [
       "registered agent population drift",
       "approved registry baseline",
@@ -5140,7 +5185,7 @@
     ]
   },
   "AID-D-011.004": {
-    "contentHash": "d2f2a1366033cc5e",
+    "contentHash": "13e90655c2c813ba",
     "keywords": [
       "non-human identity abuse",
       "hosted AI credential misuse",
@@ -5157,7 +5202,7 @@
     ]
   },
   "AID-D-012": {
-    "contentHash": "7a602fc20a965571",
+    "contentHash": "339b5aa56bb7442a",
     "keywords": [
       "gnn trigger-response testing",
       "calibrated graph anomaly detection",
@@ -5176,7 +5221,7 @@
     ]
   },
   "AID-D-012.001": {
-    "contentHash": "1d0fd81e0bf8d234",
+    "contentHash": "7c4baf860b0a4504",
     "keywords": [
       "controlled gnn trigger testing",
       "paired clean perturbation cases",
@@ -5234,7 +5279,7 @@
     ]
   },
   "AID-D-013": {
-    "contentHash": "aa1b280091467d2d",
+    "contentHash": "1e902ca175a1d65b",
     "keywords": [
       "rlhf reward gaming detection",
       "rlvr verifier gaming monitoring",
@@ -5273,7 +5318,7 @@
     ]
   },
   "AID-D-014.001": {
-    "contentHash": "e786eb5cf683dc06",
+    "contentHash": "2cb4bc0d369e795d",
     "keywords": [
       "post-retrieval content scanning",
       "retrieved prompt injection detection",
@@ -5313,7 +5358,7 @@
     ]
   },
   "AID-D-014.003": {
-    "contentHash": "aa3937f749caf275",
+    "contentHash": "fb4f16e44ca157a4",
     "keywords": [
       "source concentration monitoring",
       "retrieval source diversity",
@@ -5353,7 +5398,7 @@
     ]
   },
   "AID-D-016": {
-    "contentHash": "58f7d380392bfbde",
+    "contentHash": "a32f218fd21d1ea9",
     "keywords": [
       "rogue agent discovery",
       "reputation scoring",
@@ -5373,7 +5418,7 @@
     ]
   },
   "AID-D-016.001": {
-    "contentHash": "0c52eb9317be39a7",
+    "contentHash": "8a51d74490a55a74",
     "keywords": [
       "signed agent graph baseline",
       "new agent discovery",
@@ -5452,7 +5497,7 @@
     ]
   },
   "AID-I-001": {
-    "contentHash": "b2559604d90fd3da",
+    "contentHash": "d43a76fd7081a0c4",
     "keywords": [
       "ai execution sandboxing",
       "runtime isolation",
@@ -5492,7 +5537,7 @@
     ]
   },
   "AID-I-001.002": {
-    "contentHash": "c31264989b0aa5bb",
+    "contentHash": "898322d8ee5ef47b",
     "keywords": [
       "microvm isolation",
       "hardware-virtualized sandbox",
@@ -5552,7 +5597,7 @@
     ]
   },
   "AID-I-001.005": {
-    "contentHash": "7b499b9ec8319364",
+    "contentHash": "f30a45204e7b4e3e",
     "keywords": [
       "ephemeral artifact detonation",
       "raw behavior observation",
@@ -5630,7 +5675,7 @@
     ]
   },
   "AID-I-003": {
-    "contentHash": "9a02e21f9557cf5e",
+    "contentHash": "a310a3fa1b1dc759",
     "keywords": [
       "ai interaction quarantine",
       "response-time containment",
@@ -5715,7 +5760,7 @@
     ]
   },
   "AID-I-004": {
-    "contentHash": "c34c1e388f1d5ae3",
+    "contentHash": "810fa848b71d33f6",
     "keywords": [
       "agent memory isolation",
       "state isolation",
@@ -5850,7 +5895,7 @@
     ]
   },
   "AID-I-004.007": {
-    "contentHash": "8623e5861eeb4d6e",
+    "contentHash": "742f89dbed238c03",
     "keywords": [
       "task-bounded context segmentation",
       "secret demotion",
@@ -5927,7 +5972,7 @@
     ]
   },
   "AID-I-006": {
-    "contentHash": "8afdb14e7873b2fa",
+    "contentHash": "268cbd2160a35955",
     "keywords": [
       "federated client quarantine",
       "federated participant exclusion",
@@ -5947,7 +5992,7 @@
     ]
   },
   "AID-I-007": {
-    "contentHash": "674154c355015dac",
+    "contentHash": "c2d7329f44712268",
     "keywords": [
       "client-side sandboxing",
       "web worker isolation",
@@ -5962,11 +6007,12 @@
       "postmessage ipc",
       "mobile app sandbox",
       "electron isolation",
-      "dom state isolation"
+      "dom state isolation",
+      "generated artifact preview isolation"
     ]
   },
   "AID-I-008": {
-    "contentHash": "c3b08cb0706fe5ce",
+    "contentHash": "44002d683977990a",
     "keywords": [
       "browser session isolation",
       "computer-use workspace isolation",
@@ -6003,7 +6049,7 @@
     ]
   },
   "AID-I-008.002": {
-    "contentHash": "f4753ca3d5a9b345",
+    "contentHash": "9fb952fcaa349b06",
     "keywords": [
       "cross origin segmentation",
       "browser action suspension",
@@ -6042,7 +6088,7 @@
     ]
   },
   "AID-I-008.004": {
-    "contentHash": "654ff8628875da92",
+    "contentHash": "9bcd2fd96446474a",
     "keywords": [
       "disposable desktop workspace",
       "logged-out task profile",
@@ -6061,7 +6107,7 @@
     ]
   },
   "AID-I-008.005": {
-    "contentHash": "8527f22ff4de7940",
+    "contentHash": "b3b2c7cd493e4985",
     "keywords": [
       "authentication-bearing navigation isolation",
       "magic-link broker",
@@ -6100,7 +6146,7 @@
     ]
   },
   "AID-DV-002": {
-    "contentHash": "328eef7206b04518",
+    "contentHash": "be760db6285de6cc",
     "keywords": [
       "canary credential placement",
       "decoy dataset seeding",
@@ -6214,7 +6260,7 @@
     ]
   },
   "AID-E-001": {
-    "contentHash": "33468d9e189c8a27",
+    "contentHash": "a7973d8241df62d9",
     "keywords": [
       "incident authority eviction",
       "credential object eviction",
@@ -6233,7 +6279,7 @@
     ]
   },
   "AID-E-001.001": {
-    "contentHash": "aefa0e3101a1ca77",
+    "contentHash": "bd96ef764d19102f",
     "keywords": [
       "root credential eviction",
       "long-lived secret invalidation",
@@ -6252,7 +6298,7 @@
     ]
   },
   "AID-E-001.002": {
-    "contentHash": "02304c494390c4ef",
+    "contentHash": "9667a01af8ee06ef",
     "keywords": [
       "automated credential invalidation",
       "real-time token revocation",
@@ -6305,7 +6351,7 @@
     ]
   },
   "AID-E-002": {
-    "contentHash": "0e3d151ec2c12341",
+    "contentHash": "55581b6b27c420c2",
     "keywords": [
       "runtime process eviction",
       "agent run termination",
@@ -6324,7 +6370,7 @@
     ]
   },
   "AID-E-003": {
-    "contentHash": "6f4ebfabd6220e8f",
+    "contentHash": "d73b73089a1cd7cc",
     "keywords": [
       "malicious artifact removal",
       "backdoor removal",
@@ -6343,7 +6389,7 @@
     ]
   },
   "AID-E-003.001": {
-    "contentHash": "a5b900cf98718969",
+    "contentHash": "9b9d2381c3ad1cef",
     "keywords": [
       "model backdoor candidate triage",
       "neural cleanse candidate signal",
@@ -6362,7 +6408,7 @@
     ]
   },
   "AID-E-003.002": {
-    "contentHash": "8a38c9b70978bbd2",
+    "contentHash": "da9f1d58ff40a46a",
     "keywords": [
       "poisoned data eviction",
       "exact row deletion",
@@ -6382,10 +6428,10 @@
     ]
   },
   "AID-E-003.003": {
-    "contentHash": "6d9206728d3a3f8c",
+    "contentHash": "a74e8b003c415256",
     "keywords": [
       "malicious code cleanup",
-      "file integrity monitoring",
+      "loaded inference hook eviction",
       "web shell removal",
       "reverse shell cleanup",
       "cron persistence eviction",
@@ -6401,7 +6447,7 @@
     ]
   },
   "AID-E-003.005": {
-    "contentHash": "4e6f95db9b207dfd",
+    "contentHash": "ac72d7b756f12368",
     "keywords": [
       "llm adapter removal",
       "lora adapter quarantine",
@@ -6438,7 +6484,7 @@
     ]
   },
   "AID-E-005": {
-    "contentHash": "9061d1f282a56696",
+    "contentHash": "73417fc12976b1b8",
     "keywords": [
       "durable session teardown",
       "tainted memory purge",
@@ -6458,7 +6504,7 @@
     ]
   },
   "AID-R-001": {
-    "contentHash": "442da50538a3e151",
+    "contentHash": "6f99ee91c83f2085",
     "keywords": [
       "secure model restoration",
       "post-incident retraining",
@@ -6478,7 +6524,7 @@
     ]
   },
   "AID-R-001.001": {
-    "contentHash": "9297215ee293205a",
+    "contentHash": "ad794a1474fc3f8e",
     "keywords": [
       "versioned model rollback",
       "mlflow registry restore",
@@ -6498,7 +6544,7 @@
     ]
   },
   "AID-R-001.002": {
-    "contentHash": "5961c79e65eb22a0",
+    "contentHash": "c9a6710871f56445",
     "keywords": [
       "model remediation retraining",
       "approximate unlearning",
@@ -6506,7 +6552,7 @@
       "rmu representation suppression",
       "npo negative preference optimization",
       "task-vector removal",
-      "federated delta subtraction",
+      "federated recovery retraining",
       "sanitized recovery training",
       "clean recovery dataset",
       "attack success validation",
@@ -6515,15 +6561,15 @@
     ]
   },
   "AID-R-002": {
-    "contentHash": "fbae12ed2115c219",
+    "contentHash": "5625196b84d62923",
     "keywords": [
       "data integrity recovery",
       "dataset rollback",
       "point-in-time recovery",
       "golden dataset restore",
       "snapshot restoration",
-      "vector store recovery",
-      "embedding store rollback",
+      "source corpus repair",
+      "training data reuse gate",
       "rag dataset recovery",
       "data reconstruction",
       "schema revalidation",
@@ -6644,7 +6690,7 @@
     ]
   },
   "AID-R-006": {
-    "contentHash": "5c0cdaebb531cdd7",
+    "contentHash": "c6b64f2fa704d762",
     "keywords": [
       "clean-room AI redeployment",
       "AI recovery orchestration",
@@ -6681,7 +6727,7 @@
     ]
   },
   "AID-H-003.010": {
-    "contentHash": "e2bcf8c86197f781",
+    "contentHash": "e6309a6173359693",
     "keywords": [
       "deployed AI software inventory",
       "continuous vulnerability remediation",
@@ -6719,7 +6765,7 @@
     ]
   },
   "AID-H-002.009": {
-    "contentHash": "ad2ed9e4ecceb476",
+    "contentHash": "abc206a8677f474c",
     "keywords": [
       "untrusted dataset parser admission",
       "hostile dataset artifact parsing",
@@ -6738,7 +6784,7 @@
     ]
   },
   "AID-H-018.009": {
-    "contentHash": "4ae2a9d16b6cc6fd",
+    "contentHash": "7d6dc06fd9557386",
     "keywords": [
       "model-callable filesystem confinement",
       "descriptor-based path resolution",
@@ -6797,7 +6843,7 @@
     ]
   },
   "AID-H-038": {
-    "contentHash": "d06c60bbc1272901",
+    "contentHash": "85a0b80d2ca014ab",
     "keywords": [
       "inference serving surface",
       "runtime listener governance",
@@ -6810,7 +6856,8 @@
       "listener profile conformance",
       "operation-level authorization",
       "inference runtime hardening",
-      "serving capability governance"
+      "serving capability governance",
+      "self-hosted ai gateway administration"
     ]
   },
   "AID-H-038.001": {
@@ -6833,22 +6880,23 @@
     ]
   },
   "AID-H-038.002": {
-    "contentHash": "17c26325e54c979e",
+    "contentHash": "8b7acec4d03a2e11",
     "keywords": [
       "privileged inference operation",
       "model load authorization",
       "adapter update authorization",
       "weight update authorization",
       "model repository control",
-      "pause resume authorization",
+      "worker extension activation check",
       "runtime route registry",
       "default deny management api",
       "operation scope enforcement",
-      "alternate path denial",
+      "pre-import plugin allowlist",
       "authoritative state readback",
       "ordinary inference key isolation",
       "plugin route inventory",
-      "inference control plane authorization"
+      "inference control plane authorization",
+      "ai gateway administrative routes"
     ]
   },
   "AID-D-002.005": {
@@ -6904,6 +6952,25 @@
       "queued authority envelope",
       "restricted triage workflow",
       "event resource authorization"
+    ]
+  },
+  "AID-H-004.008": {
+    "contentHash": "ba36c2c3dd42bda8",
+    "keywords": [
+      "agent execution role scoping",
+      "workload identity least privilege",
+      "downstream service authorization",
+      "resource-level iam policy",
+      "per-agent identity",
+      "cross-agent access denial",
+      "direct api call bypass",
+      "wildcard resource grant",
+      "iam policy simulation",
+      "access analyzer policy check",
+      "memory service access",
+      "container registry pull scope",
+      "fine-grained api token",
+      "permission scope drift"
     ]
   },
   "AID-H-017.008": {

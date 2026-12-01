@@ -86,15 +86,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## MITRE ATLAS data
 
-The Frameworks View contains metadata derived from MITRE ATLAS data version 2026.10.
+The Frameworks View contains metadata derived from MITRE ATLAS data version 2026.11.
 
 `integration-catalogs.js` and the generated `data/integration/threat-catalogs/mitre-atlas.json` and `data/integration/threat-control-joins.json` contain ATLAS technique identifiers, names, tactic membership and parent/sub-technique relationships from the same data version. Technique descriptions are not reproduced in those files.
 
-Source artifact: https://github.com/mitre-atlas/atlas-data/blob/f56c1468731d6428e5bf875263b4643b46d67437/dist/v6/ATLAS-2026.10.yaml
+Source artifact: https://github.com/mitre-atlas/atlas-data/blob/1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e/dist/v6/ATLAS-2026.11.yaml
 
-Source revision: `f56c1468731d6428e5bf875263b4643b46d67437`
+Source revision: `1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e`
 
-Source artifact SHA-256: `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d`
+Source artifact SHA-256: `e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce`
 
 Copyright 2021-2026 MITRE. MITRE ATLAS data is licensed under the Apache License, Version 2.0. The Apache-2.0 license text is available in [`LICENSE`](LICENSE).
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261115",
-  "data_version": "2026.11.15",
+  "aidefend_version": "1.20261201",
+  "data_version": "2026.12.01",
   "identity_rule": "Resolve each record against threat-catalogs/<framework_key>.json by external_id. item_raw is the exact AIDEFEND source string, kept for traceability only. rationale is AIDEFEND-authored context for that pair, or null.",
   "frameworks": [
     "mitre-atlas",
@@ -10,8 +10,8 @@
     "owasp-agentic-top-10-2026"
   ],
   "counts": {
-    "records": 216,
-    "control_pairs": 2479
+    "records": 224,
+    "control_pairs": 2465
   },
   "joins": [
     {
@@ -22,8 +22,8 @@
       "controls": [
         {
           "id": "AID-M-001.005",
-          "rationale": "reconciles public scan-service observations to identify unapproved AI exposure",
-          "item_raw": "AML.T0000 Search Open Technical Databases (reconciles public scan-service observations to identify unapproved AI exposure)"
+          "rationale": "The external exposure inventory reconciles scan-service observations with owned AI endpoints and flags unapproved indexed services. It cannot see who queried the public index.",
+          "item_raw": "AML.T0000 Search Open Technical Databases (The external exposure inventory reconciles scan-service observations with owned AI endpoints and flags unapproved indexed services. It cannot see who queried the public index.)"
         }
       ]
     },
@@ -35,8 +35,34 @@
       "controls": [
         {
           "id": "AID-M-001.005",
-          "rationale": "reconciles third-party scan records with live probes and the approved AI exposure register",
-          "item_raw": "AML.T0000.003 Search Open Technical Databases: Scan Databases (reconciles third-party scan records with live probes and the approved AI exposure register)"
+          "rationale": "The external exposure inventory reconciles scan-service observations with owned AI endpoints and flags unapproved indexed services. It cannot see who queried the public index.",
+          "item_raw": "AML.T0000.003 Search Open Technical Databases: Scan Databases (The external exposure inventory reconciles scan-service observations with owned AI endpoints and flags unapproved indexed services. It cannot see who queried the public index.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0002",
+      "item_locator": "AML.T0002 Acquire Public AI Artifacts",
+      "name": "Acquire Public AI Artifacts",
+      "controls": [
+        {
+          "id": "AID-DV-002",
+          "rationale": "An instrumented decoy model on an organization-controlled public distribution route can alert on observed access or marker use. Unmonitored downloads and public mirrors are outside the evidence.",
+          "item_raw": "AML.T0002 Acquire Public AI Artifacts (An instrumented decoy model on an organization-controlled public distribution route can alert on observed access or marker use. Unmonitored downloads and public mirrors are outside the evidence.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0002.001",
+      "item_locator": "AML.T0002.001 Acquire Public AI Artifacts: Models",
+      "name": "Acquire Public AI Artifacts: Models",
+      "controls": [
+        {
+          "id": "AID-DV-002",
+          "rationale": "An instrumented decoy model on an organization-controlled public distribution route can alert on observed access or marker use. Unmonitored downloads and public mirrors are outside the evidence.",
+          "item_raw": "AML.T0002.001 Acquire Public AI Artifacts: Models (An instrumented decoy model on an organization-controlled public distribution route can alert on observed access or marker use. Unmonitored downloads and public mirrors are outside the evidence.)"
         }
       ]
     },
@@ -159,6 +185,19 @@
     },
     {
       "framework_key": "mitre-atlas",
+      "external_id": "AML.T0005.002",
+      "item_locator": "AML.T0005.002 Replicate AI Model Behavior: Adapt Existing Model to Replicate Behavior",
+      "name": "Replicate AI Model Behavior: Adapt Existing Model to Replicate Behavior",
+      "controls": [
+        {
+          "id": "AID-H-013.003",
+          "rationale": "A calibrated behavioral fingerprint can flag a suspect adapted model when it reproduces the protected response pattern. This supports investigation and cannot establish its training history.",
+          "item_raw": "AML.T0005.002 Replicate AI Model Behavior: Adapt Existing Model to Replicate Behavior (A calibrated behavioral fingerprint can flag a suspect adapted model when it reproduces the protected response pattern. This supports investigation and cannot establish its training history.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
       "external_id": "AML.T0006",
       "item_locator": "AML.T0006 Active Scanning",
       "name": "Active Scanning",
@@ -167,11 +206,6 @@
           "id": "AID-M-001.005",
           "rationale": "outside-in discovery finds exposed AI services before adversaries operationalize the same scan",
           "item_raw": "AML.T0006 Active Scanning (outside-in discovery finds exposed AI services before adversaries operationalize the same scan)"
-        },
-        {
-          "id": "AID-M-001.006",
-          "rationale": "authorized internal discovery identifies privately reachable AI services before an adversary with network access performs the same scan",
-          "item_raw": "AML.T0006 Active Scanning (authorized internal discovery identifies privately reachable AI services before an adversary with network access performs the same scan)"
         },
         {
           "id": "AID-H-004.006",
@@ -266,16 +300,6 @@
       "name": "Discover AI Artifacts",
       "controls": [
         {
-          "id": "AID-M-001.005",
-          "rationale": "reconciliation identifies publicly discoverable AI artifacts and endpoints",
-          "item_raw": "AML.T0007 Discover AI Artifacts (reconciliation identifies publicly discoverable AI artifacts and endpoints)"
-        },
-        {
-          "id": "AID-M-001.006",
-          "rationale": "private control-plane and endpoint reconciliation finds undeclared internal AI artifacts and services",
-          "item_raw": "AML.T0007 Discover AI Artifacts (private control-plane and endpoint reconciliation finds undeclared internal AI artifacts and services)"
-        },
-        {
           "id": "AID-DV-006",
           "rationale": "synthetic reconnaissance routes expose probing without revealing production artifacts",
           "item_raw": "AML.T0007 Discover AI Artifacts (synthetic reconnaissance routes expose probing without revealing production artifacts)"
@@ -327,11 +351,6 @@
           "item_raw": "AML.T0010 Supply Chain Compromise"
         },
         {
-          "id": "AID-M-010.002",
-          "rationale": null,
-          "item_raw": "AML.T0010 Supply Chain Compromise"
-        },
-        {
           "id": "AID-H-002.009",
           "rationale": null,
           "item_raw": "AML.T0010 Supply Chain Compromise"
@@ -357,11 +376,6 @@
           "item_raw": "AML.T0010 Supply Chain Compromise (hardware is part of the broader AI supply chain)"
         },
         {
-          "id": "AID-H-003.005",
-          "rationale": "IaC misconfigurations can compromise AI deployment infrastructure",
-          "item_raw": "AML.T0010 Supply Chain Compromise (IaC misconfigurations can compromise AI deployment infrastructure)"
-        },
-        {
           "id": "AID-H-003.006",
           "rationale": "SBOM and attestation protect the broader model supply chain",
           "item_raw": "AML.T0010 Supply Chain Compromise (SBOM and attestation protect the broader model supply chain)"
@@ -378,11 +392,6 @@
         },
         {
           "id": "AID-H-003.009",
-          "rationale": null,
-          "item_raw": "AML.T0010 Supply Chain Compromise"
-        },
-        {
-          "id": "AID-H-003.010",
           "rationale": null,
           "item_raw": "AML.T0010 Supply Chain Compromise"
         },
@@ -537,11 +546,6 @@
           "item_raw": "AML.T0010 Supply Chain Compromise"
         },
         {
-          "id": "AID-D-004.006",
-          "rationale": "detects an unapproved effective provider, model, endpoint, or fallback",
-          "item_raw": "AML.T0010 Supply Chain Compromise (detects an unapproved effective provider, model, endpoint, or fallback)"
-        },
-        {
           "id": "AID-D-004.008",
           "rationale": null,
           "item_raw": "AML.T0010 Supply Chain Compromise"
@@ -618,16 +622,6 @@
           "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
         },
         {
-          "id": "AID-H-003.010",
-          "rationale": null,
-          "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
-        },
-        {
-          "id": "AID-H-007.004",
-          "rationale": "compromised evaluation harness or benchmark software",
-          "item_raw": "AML.T0010.001 Supply Chain Compromise: Software (compromised evaluation harness or benchmark software)"
-        },
-        {
           "id": "AID-H-007.007",
           "rationale": null,
           "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
@@ -639,16 +633,6 @@
         },
         {
           "id": "AID-H-023",
-          "rationale": null,
-          "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
-        },
-        {
-          "id": "AID-H-024.001",
-          "rationale": null,
-          "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
-        },
-        {
-          "id": "AID-H-024.004",
           "rationale": null,
           "item_raw": "AML.T0010.001 Supply Chain Compromise: Software"
         },
@@ -978,16 +962,6 @@
           "item_raw": "AML.T0011 User Execution"
         },
         {
-          "id": "AID-H-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0011 User Execution"
-        },
-        {
-          "id": "AID-H-002.009",
-          "rationale": null,
-          "item_raw": "AML.T0011 User Execution"
-        },
-        {
           "id": "AID-H-003.001",
           "rationale": null,
           "item_raw": "AML.T0011 User Execution"
@@ -1133,6 +1107,11 @@
           "item_raw": "AML.T0011 User Execution"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": "programs that a poisoned tool, extension, or plugin starts after the user runs it are reported on the host",
+          "item_raw": "AML.T0011 User Execution (programs that a poisoned tool, extension, or plugin starts after the user runs it are reported on the host)"
+        },
+        {
           "id": "AID-I-001.002",
           "rationale": null,
           "item_raw": "AML.T0011 User Execution"
@@ -1185,11 +1164,6 @@
       "item_locator": "AML.T0011.000 User Execution: Unsafe AI Artifacts",
       "name": "User Execution: Unsafe AI Artifacts",
       "controls": [
-        {
-          "id": "AID-H-002.009",
-          "rationale": null,
-          "item_raw": "AML.T0011.000 User Execution: Unsafe AI Artifacts"
-        },
         {
           "id": "AID-H-003.002",
           "rationale": null,
@@ -1332,11 +1306,6 @@
       "name": "User Execution: Poisoned AI Agent Tool",
       "controls": [
         {
-          "id": "AID-H-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0011.002 User Execution: Poisoned AI Agent Tool"
-        },
-        {
           "id": "AID-H-017.007",
           "rationale": null,
           "item_raw": "AML.T0011.002 User Execution: Poisoned AI Agent Tool"
@@ -1417,6 +1386,11 @@
           "item_raw": "AML.T0011.002 User Execution: Poisoned AI Agent Tool"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": null,
+          "item_raw": "AML.T0011.002 User Execution: Poisoned AI Agent Tool"
+        },
+        {
           "id": "AID-I-001.002",
           "rationale": null,
           "item_raw": "AML.T0011.002 User Execution: Poisoned AI Agent Tool"
@@ -1476,6 +1450,11 @@
           "id": "AID-H-004.001",
           "rationale": null,
           "item_raw": "AML.T0012 Valid Accounts"
+        },
+        {
+          "id": "AID-H-004.008",
+          "rationale": "a valid agent credential is limited to that agent's own resources at the downstream service",
+          "item_raw": "AML.T0012 Valid Accounts (a valid agent credential is limited to that agent's own resources at the downstream service)"
         },
         {
           "id": "AID-H-023",
@@ -1617,11 +1596,6 @@
           "item_raw": "AML.T0015 Evade AI Model"
         },
         {
-          "id": "AID-H-026.002",
-          "rationale": null,
-          "item_raw": "AML.T0015 Evade AI Model"
-        },
-        {
           "id": "AID-H-026.003",
           "rationale": null,
           "item_raw": "AML.T0015 Evade AI Model"
@@ -1686,275 +1660,162 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0018",
-      "item_locator": "AML.T0018 Manipulate AI Model",
-      "name": "Manipulate AI Model",
+      "item_locator": "AML.T0018 Manipulate AI Model Artifact",
+      "name": "Manipulate AI Model Artifact",
       "controls": [
+        {
+          "id": "AID-M-002.002",
+          "rationale": "Verifying the complete stored model against its previously approved digest detects subsequent parameter-file edits.",
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact (Verifying the complete stored model against its previously approved digest detects subsequent parameter-file edits.)"
+        },
         {
           "id": "AID-H-003.002",
           "rationale": "release gating detects model manipulation before deployment",
-          "item_raw": "AML.T0018 Manipulate AI Model (release gating detects model manipulation before deployment)"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact (release gating detects model manipulation before deployment)"
         },
         {
           "id": "AID-H-003.006",
           "rationale": "provenance attestation detects tampered models",
-          "item_raw": "AML.T0018 Manipulate AI Model (provenance attestation detects tampered models)"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact (provenance attestation detects tampered models)"
         },
         {
           "id": "AID-H-003.007",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-H-007.002",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-H-007.005",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-H-007.006",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-H-008.002",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-H-038.002",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-D-004.001",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-D-004.004",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-D-004.008",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-D-012.001",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-D-013",
-          "rationale": "reward tampering manipulates the learned policy",
-          "item_raw": "AML.T0018 Manipulate AI Model (reward tampering manipulates the learned policy)"
-        },
-        {
-          "id": "AID-I-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
-        },
-        {
-          "id": "AID-I-006",
-          "rationale": "malicious FL participants directly manipulate the model via updates",
-          "item_raw": "AML.T0018 Manipulate AI Model (malicious FL participants directly manipulate the model via updates)"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-E-003.001",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-E-003.005",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-R-001.001",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
           "id": "AID-R-001.002",
           "rationale": null,
-          "item_raw": "AML.T0018 Manipulate AI Model"
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0018.000",
-      "item_locator": "AML.T0018.000 Manipulate AI Model: Poison AI Model",
-      "name": "Manipulate AI Model: Poison AI Model",
+      "item_locator": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Weights",
       "controls": [
         {
+          "id": "AID-M-002.002",
+          "rationale": "Verifying the complete stored model against its previously approved digest detects subsequent parameter-file edits.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (Verifying the complete stored model against its previously approved digest detects subsequent parameter-file edits.)"
+        },
+        {
           "id": "AID-H-003.006",
-          "rationale": "attestation detects unauthorized model modification",
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model (attestation detects unauthorized model modification)"
+          "rationale": "Comparison to a trusted signed member manifest identifies replaced weight files in the model bundle before promotion.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (Comparison to a trusted signed member manifest identifies replaced weight files in the model bundle before promotion.)"
         },
         {
           "id": "AID-H-003.007",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-H-007.002",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-H-007.005",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-H-008.002",
-          "rationale": "Byzantine-robust rules filter poisoned model updates",
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model (Byzantine-robust rules filter poisoned model updates)"
-        },
-        {
-          "id": "AID-H-038.002",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
+          "rationale": "The adapter gate rejects a PEFT weight file that differs from its approved signed digest and base-model binding.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (The adapter gate rejects a PEFT weight file that differs from its approved signed digest and base-model binding.)"
         },
         {
           "id": "AID-D-004.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-D-012.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-D-013",
-          "rationale": "reward-signal tampering interferes with training and poisons the learned policy",
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model (reward-signal tampering interferes with training and poisons the learned policy)"
+          "rationale": "Drift monitoring detects changed stored model parameters when their file digest differs from an approved baseline.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (Drift monitoring detects changed stored model parameters when their file digest differs from an approved baseline.)"
         },
         {
           "id": "AID-E-003.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
+          "rationale": "Quarantine denies further use of the confirmed modified or scanner-evasive model digest and routes the affected release for recovery.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (Quarantine denies further use of the confirmed modified or scanner-evasive model digest and routes the affected release for recovery.)"
         },
         {
           "id": "AID-R-001.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
-        },
-        {
-          "id": "AID-R-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0018.000 Manipulate AI Model: Poison AI Model"
+          "rationale": "Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.",
+          "item_raw": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights (Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.)"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0018.001",
-      "item_locator": "AML.T0018.001 Manipulate AI Model: Modify AI Model Architecture",
-      "name": "Manipulate AI Model: Modify AI Model Architecture",
+      "item_locator": "AML.T0018.001 Manipulate AI Model Artifact: Modify AI Model Architecture",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Architecture",
       "controls": [
         {
           "id": "AID-D-004.001",
           "rationale": null,
-          "item_raw": "AML.T0018.001 Manipulate AI Model: Modify AI Model Architecture"
+          "item_raw": "AML.T0018.001 Manipulate AI Model Artifact: Modify AI Model Architecture"
         },
         {
           "id": "AID-R-001.001",
           "rationale": null,
-          "item_raw": "AML.T0018.001 Manipulate AI Model: Modify AI Model Architecture"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0018.002",
-      "item_locator": "AML.T0018.002 Manipulate AI Model: Embed Malware",
-      "name": "Manipulate AI Model: Embed Malware",
-      "controls": [
-        {
-          "id": "AID-H-003.002",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
-        },
-        {
-          "id": "AID-D-004.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
-        },
-        {
-          "id": "AID-D-004.004",
-          "rationale": "namespace takeover can substitute a malware-bearing model",
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware (namespace takeover can substitute a malware-bearing model)"
-        },
-        {
-          "id": "AID-D-004.008",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
-        },
-        {
-          "id": "AID-I-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
-        },
-        {
-          "id": "AID-E-003.005",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
-        },
-        {
-          "id": "AID-R-001.001",
-          "rationale": null,
-          "item_raw": "AML.T0018.002 Manipulate AI Model: Embed Malware"
+          "item_raw": "AML.T0018.001 Manipulate AI Model Artifact: Modify AI Model Architecture"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0018.003",
-      "item_locator": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic",
-      "name": "Manipulate AI Model: Modify Prompt Construction Logic",
+      "item_locator": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
       "controls": [
+        {
+          "id": "AID-M-001.002",
+          "rationale": "Replica reconciliation detects a substituted bundled processor or label map when its effective file differs from the approved release. An already approved but incorrect mapping requires independent behavioral checks.",
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing (Replica reconciliation detects a substituted bundled processor or label map when its effective file differs from the approved release. An already approved but incorrect mapping requires independent behavioral checks.)"
+        },
         {
           "id": "AID-H-003.002",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AID-H-003.006",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AID-H-007.006",
-          "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "rationale": "The release gate tests the actual preprocessing and output interpretation against independently expected results, including classifier labels and application decisions. Its behavioral coverage is limited to the evaluated cases.",
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing (The release gate tests the actual preprocessing and output interpretation against independently expected results, including classifier labels and application decisions. Its behavioral coverage is limited to the evaluated cases.)"
         },
         {
           "id": "AID-D-004.001",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AID-E-003.001",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AID-E-003.005",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AID-R-001.001",
           "rationale": null,
-          "item_raw": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic"
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         }
       ]
     },
@@ -1966,13 +1827,18 @@
       "controls": [
         {
           "id": "AID-M-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
+          "rationale": "The pipeline hashes the actual training dataset against a separately protected approved digest and rejects added, removed or altered records after approval. The check cannot recognize poison already present in approved bytes.",
+          "item_raw": "AML.T0020 Training Data Poisoning (The pipeline hashes the actual training dataset against a separately protected approved digest and rejects added, removed or altered records after approval. The check cannot recognize poison already present in approved bytes.)"
         },
         {
           "id": "AID-M-002.003",
           "rationale": null,
           "item_raw": "AML.T0020 Training Data Poisoning"
+        },
+        {
+          "id": "AID-M-002.005",
+          "rationale": "For a long-lived approved training dataset, the archive verifier rehashes the actual object against the current signed provenance before restore. Substituted data fails verification even if the archived provenance was left intact.",
+          "item_raw": "AML.T0020 Training Data Poisoning (For a long-lived approved training dataset, the archive verifier rehashes the actual object against the current signed provenance before restore. Substituted data fails verification even if the archived provenance was left intact.)"
         },
         {
           "id": "AID-H-002.001",
@@ -1991,21 +1857,11 @@
         },
         {
           "id": "AID-H-003.003",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
+          "rationale": "The external dataset intake rejects a changed training file against the trusted publisher manifest before admitting it. The manifest cannot establish that the original signed labels and records are benign.",
+          "item_raw": "AML.T0020 Training Data Poisoning (The external dataset intake rejects a changed training file against the trusted publisher manifest before admitting it. The manifest cannot establish that the original signed labels and records are benign.)"
         },
         {
           "id": "AID-H-007.002",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
-        },
-        {
-          "id": "AID-H-007.003",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
-        },
-        {
-          "id": "AID-H-008.002",
           "rationale": null,
           "item_raw": "AML.T0020 Training Data Poisoning"
         },
@@ -2026,8 +1882,8 @@
         },
         {
           "id": "AID-H-012.004",
-          "rationale": "authenticated reward signals prevent one training-feedback tampering path",
-          "item_raw": "AML.T0020 Training Data Poisoning (authenticated reward signals prevent one training-feedback tampering path)"
+          "rationale": "When externally computed rewards become training feedback, authenticated messages with freshness and replay checks reject unauthorized changes or substitutions before the learner consumes them. Feedback from the authorized producer remains trusted.",
+          "item_raw": "AML.T0020 Training Data Poisoning (When externally computed rewards become training feedback, authenticated messages with freshness and replay checks reject unauthorized changes or substitutions before the learner consumes them. Feedback from the authorized producer remains trusted.)"
         },
         {
           "id": "AID-D-002.001",
@@ -2041,8 +1897,8 @@
         },
         {
           "id": "AID-D-004.001",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
+          "rationale": "An independent snapshot verifier flags modified, missing or extra files in an enrolled training dataset against its previously signed inventory. Poison present when the inventory was approved can match it.",
+          "item_raw": "AML.T0020 Training Data Poisoning (An independent snapshot verifier flags modified, missing or extra files in an enrolled training dataset against its previously signed inventory. Poison present when the inventory was approved can match it.)"
         },
         {
           "id": "AID-D-004.007",
@@ -2070,11 +1926,6 @@
           "item_raw": "AML.T0020 Training Data Poisoning (reward signal poisoning is training data poisoning for RL)"
         },
         {
-          "id": "AID-I-006",
-          "rationale": null,
-          "item_raw": "AML.T0020 Training Data Poisoning"
-        },
-        {
           "id": "AID-E-003.002",
           "rationale": null,
           "item_raw": "AML.T0020 Training Data Poisoning"
@@ -2088,19 +1939,6 @@
           "id": "AID-R-002",
           "rationale": null,
           "item_raw": "AML.T0020 Training Data Poisoning"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0021",
-      "item_locator": "AML.T0021 Establish Accounts",
-      "name": "Establish Accounts",
-      "controls": [
-        {
-          "id": "AID-H-004.001",
-          "rationale": "user access controls prevent unauthorized account creation",
-          "item_raw": "AML.T0021 Establish Accounts (user access controls prevent unauthorized account creation)"
         }
       ]
     },
@@ -2330,21 +2168,6 @@
       "name": "Erode AI Model Integrity",
       "controls": [
         {
-          "id": "AID-H-007.002",
-          "rationale": "monitoring detects integrity erosion during training",
-          "item_raw": "AML.T0031 Erode AI Model Integrity (monitoring detects integrity erosion during training)"
-        },
-        {
-          "id": "AID-H-007.005",
-          "rationale": null,
-          "item_raw": "AML.T0031 Erode AI Model Integrity"
-        },
-        {
-          "id": "AID-H-007.006",
-          "rationale": null,
-          "item_raw": "AML.T0031 Erode AI Model Integrity"
-        },
-        {
           "id": "AID-H-011.002",
           "rationale": null,
           "item_raw": "AML.T0031 Erode AI Model Integrity"
@@ -2555,6 +2378,11 @@
       "name": "AI Artifact Collection",
       "controls": [
         {
+          "id": "AID-M-010.001",
+          "rationale": "Erasure of the scoped keys or retired storage media prevents later recovery of the stored model or dataset from those decommissioned assets.",
+          "item_raw": "AML.T0035 AI Artifact Collection (Erasure of the scoped keys or retired storage media prevents later recovery of the stored model or dataset from those decommissioned assets.)"
+        },
+        {
           "id": "AID-DV-002",
           "rationale": "decoy artifacts detect unauthorized artifact collection",
           "item_raw": "AML.T0035 AI Artifact Collection (decoy artifacts detect unauthorized artifact collection)"
@@ -2567,11 +2395,6 @@
       "item_locator": "AML.T0036 Data from Information Repositories",
       "name": "Data from Information Repositories",
       "controls": [
-        {
-          "id": "AID-M-010.001",
-          "rationale": null,
-          "item_raw": "AML.T0036 Data from Information Repositories"
-        },
         {
           "id": "AID-M-010.003",
           "rationale": "retired datasets and indexes are removed from active repository references and grants, but the retained bytes are not erased",
@@ -2776,16 +2599,6 @@
           "id": "AID-H-015",
           "rationale": null,
           "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
-        },
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
-        },
-        {
-          "id": "AID-D-007.001",
-          "rationale": null,
-          "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
         }
       ]
     },
@@ -2923,11 +2736,6 @@
           "item_raw": "AML.T0044 Full AI Model Access (privileged access management prevents unauthorized full model access)"
         },
         {
-          "id": "AID-H-009.004",
-          "rationale": "VRAM isolation prevents co-tenants from gaining full access to model weights in shared accelerator memory",
-          "item_raw": "AML.T0044 Full AI Model Access (VRAM isolation prevents co-tenants from gaining full access to model weights in shared accelerator memory)"
-        },
-        {
           "id": "AID-H-009.005",
           "rationale": "confidential computing blocks hypervisor-level model extraction",
           "item_raw": "AML.T0044 Full AI Model Access (confidential computing blocks hypervisor-level model extraction)"
@@ -2959,37 +2767,25 @@
     },
     {
       "framework_key": "mitre-atlas",
+      "external_id": "AML.T0047",
+      "item_locator": "AML.T0047 AI-Enabled Product or Service",
+      "name": "AI-Enabled Product or Service",
+      "controls": [
+        {
+          "id": "AID-H-032.003",
+          "rationale": "On the product’s public inference response and diagnostic surfaces, restricted metadata limits indirect disclosure of the underlying model identity or deployment details.",
+          "item_raw": "AML.T0047 AI-Enabled Product or Service (On the product’s public inference response and diagnostic surfaces, restricted metadata limits indirect disclosure of the underlying model identity or deployment details.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
       "external_id": "AML.T0048",
       "item_locator": "AML.T0048 External Harms",
       "name": "External Harms",
       "controls": [
         {
-          "id": "AID-M-006.003",
-          "rationale": "timeout-bounded escalation enables timely intervention before harmful actions proceed",
-          "item_raw": "AML.T0048 External Harms (timeout-bounded escalation enables timely intervention before harmful actions proceed)"
-        },
-        {
-          "id": "AID-M-008",
-          "rationale": null,
-          "item_raw": "AML.T0048 External Harms"
-        },
-        {
-          "id": "AID-M-009.006",
-          "rationale": null,
-          "item_raw": "AML.T0048 External Harms"
-        },
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0048 External Harms"
-        },
-        {
           "id": "AID-D-003.001",
-          "rationale": null,
-          "item_raw": "AML.T0048 External Harms"
-        },
-        {
-          "id": "AID-D-003.003",
           "rationale": null,
           "item_raw": "AML.T0048 External Harms"
         },
@@ -3007,79 +2803,10 @@
     },
     {
       "framework_key": "mitre-atlas",
-      "external_id": "AML.T0048.000",
-      "item_locator": "AML.T0048.000 External Harms: Financial Harm",
-      "name": "External Harms: Financial Harm",
-      "controls": [
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0048.000 External Harms: Financial Harm"
-        },
-        {
-          "id": "AID-D-003.001",
-          "rationale": "findings surface scam and fraud content",
-          "item_raw": "AML.T0048.000 External Harms: Financial Harm (findings surface scam and fraud content)"
-        },
-        {
-          "id": "AID-D-003.003",
-          "rationale": "denied or anomalous payment decisions surface unauthorized attempts",
-          "item_raw": "AML.T0048.000 External Harms: Financial Harm (denied or anomalous payment decisions surface unauthorized attempts)"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0048.001",
-      "item_locator": "AML.T0048.001 External Harms: Reputational Harm",
-      "name": "External Harms: Reputational Harm",
-      "controls": [
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0048.001 External Harms: Reputational Harm"
-        },
-        {
-          "id": "AID-D-003.001",
-          "rationale": null,
-          "item_raw": "AML.T0048.001 External Harms: Reputational Harm"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0048.002",
-      "item_locator": "AML.T0048.002 External Harms: Societal Harm",
-      "name": "External Harms: Societal Harm",
-      "controls": [
-        {
-          "id": "AID-M-007.003",
-          "rationale": "the release gate blocks candidates with policy-violating disparate outcomes before deployment",
-          "item_raw": "AML.T0048.002 External Harms: Societal Harm (the release gate blocks candidates with policy-violating disparate outcomes before deployment)"
-        },
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0048.002 External Harms: Societal Harm"
-        },
-        {
-          "id": "AID-D-003.001",
-          "rationale": null,
-          "item_raw": "AML.T0048.002 External Harms: Societal Harm"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
       "external_id": "AML.T0048.003",
       "item_locator": "AML.T0048.003 External Harms: User Harm",
       "name": "External Harms: User Harm",
       "controls": [
-        {
-          "id": "AID-D-001.002",
-          "rationale": null,
-          "item_raw": "AML.T0048.003 External Harms: User Harm"
-        },
         {
           "id": "AID-D-003.001",
           "rationale": null,
@@ -3109,11 +2836,6 @@
           "item_raw": "AML.T0048.004 External Harms: AI Intellectual Property Theft"
         },
         {
-          "id": "AID-M-010.003",
-          "rationale": "retired digest is no longer resolvable while retained bytes remain preserved",
-          "item_raw": "AML.T0048.004 External Harms: AI Intellectual Property Theft (retired digest is no longer resolvable while retained bytes remain preserved)"
-        },
-        {
           "id": "AID-H-013.002",
           "rationale": null,
           "item_raw": "AML.T0048.004 External Harms: AI Intellectual Property Theft"
@@ -3141,11 +2863,6 @@
       "item_locator": "AML.T0049 Exploit Public-Facing Application",
       "name": "Exploit Public-Facing Application",
       "controls": [
-        {
-          "id": "AID-M-001.005",
-          "rationale": "exposure validation identifies public AI applications requiring remediation",
-          "item_raw": "AML.T0049 Exploit Public-Facing Application (exposure validation identifies public AI applications requiring remediation)"
-        },
         {
           "id": "AID-H-003.010",
           "rationale": null,
@@ -3223,6 +2940,11 @@
           "id": "AID-H-030.003",
           "rationale": "syscall tracing detects unexpected shell invocations",
           "item_raw": "AML.T0050 Command and Scripting Interpreter (syscall tracing detects unexpected shell invocations)"
+        },
+        {
+          "id": "AID-D-005.012",
+          "rationale": "a shell or interpreter started beneath an AI host for remote access, persistence, or download-and-run is reported with its ancestry",
+          "item_raw": "AML.T0050 Command and Scripting Interpreter (a shell or interpreter started beneath an AI host for remote access, persistence, or download-and-run is reported with its ancestry)"
         },
         {
           "id": "AID-I-001.002",
@@ -3313,11 +3035,6 @@
           "item_raw": "AML.T0051 LLM Prompt Injection"
         },
         {
-          "id": "AID-H-026.002",
-          "rationale": null,
-          "item_raw": "AML.T0051 LLM Prompt Injection"
-        },
-        {
           "id": "AID-H-026.003",
           "rationale": null,
           "item_raw": "AML.T0051 LLM Prompt Injection"
@@ -3334,11 +3051,6 @@
         },
         {
           "id": "AID-H-036",
-          "rationale": null,
-          "item_raw": "AML.T0051 LLM Prompt Injection"
-        },
-        {
-          "id": "AID-H-037.003",
           "rationale": null,
           "item_raw": "AML.T0051 LLM Prompt Injection"
         },
@@ -3449,13 +3161,8 @@
         },
         {
           "id": "AID-E-002",
-          "rationale": "terminating the manipulated agent runtime",
-          "item_raw": "AML.T0051 LLM Prompt Injection (terminating the manipulated agent runtime)"
-        },
-        {
-          "id": "AID-E-005",
-          "rationale": "purging injected session state",
-          "item_raw": "AML.T0051 LLM Prompt Injection (purging injected session state)"
+          "rationale": "Revoking the run lease and terminating a confirmed prompt-injected agent stop further actions by that run. Persistent instructions or previously executed actions require separate remediation.",
+          "item_raw": "AML.T0051 LLM Prompt Injection (Revoking the run lease and terminating a confirmed prompt-injected agent stop further actions by that run. Persistent instructions or previously executed actions require separate remediation.)"
         },
         {
           "id": "AID-R-005",
@@ -3819,19 +3526,14 @@
       "name": "AI Agent Tool Invocation",
       "controls": [
         {
-          "id": "AID-M-006.003",
-          "rationale": "durable lifecycle evidence makes HITL bypass independently detectable",
-          "item_raw": "AML.T0053 AI Agent Tool Invocation (durable lifecycle evidence makes HITL bypass independently detectable)"
+          "id": "AID-M-007.002",
+          "rationale": "The release gate exercises enrolled forbidden tool actions on the exact candidate and compares independent action events with the expected denial and absence of effects. An unauthorized invocation or incomplete observation blocks promotion.",
+          "item_raw": "AML.T0053 AI Agent Tool Invocation (The release gate exercises enrolled forbidden tool actions on the exact candidate and compares independent action events with the expected denial and absence of effects. An unauthorized invocation or incomplete observation blocks promotion.)"
         },
         {
           "id": "AID-M-008",
           "rationale": "by benchmarking unauthorized tool execution via ToolEmu scenarios",
           "item_raw": "AML.T0053 AI Agent Tool Invocation (by benchmarking unauthorized tool execution via ToolEmu scenarios)"
-        },
-        {
-          "id": "AID-M-009.006",
-          "rationale": null,
-          "item_raw": "AML.T0053 AI Agent Tool Invocation"
         },
         {
           "id": "AID-H-017.001",
@@ -3929,11 +3631,6 @@
           "item_raw": "AML.T0053 AI Agent Tool Invocation"
         },
         {
-          "id": "AID-D-001.001",
-          "rationale": "intent analysis identifies prompts seeking unauthorized tool use or privilege escalation",
-          "item_raw": "AML.T0053 AI Agent Tool Invocation (intent analysis identifies prompts seeking unauthorized tool use or privilege escalation)"
-        },
-        {
           "id": "AID-D-003.003",
           "rationale": null,
           "item_raw": "AML.T0053 AI Agent Tool Invocation"
@@ -3947,11 +3644,6 @@
           "id": "AID-D-003.005",
           "rationale": "session tracking detects tool abuse across turns",
           "item_raw": "AML.T0053 AI Agent Tool Invocation (session tracking detects tool abuse across turns)"
-        },
-        {
-          "id": "AID-D-005.004",
-          "rationale": null,
-          "item_raw": "AML.T0053 AI Agent Tool Invocation"
         },
         {
           "id": "AID-D-005.007",
@@ -4052,17 +3744,7 @@
           "item_raw": "AML.T0054 LLM Jailbreak"
         },
         {
-          "id": "AID-H-018.004",
-          "rationale": null,
-          "item_raw": "AML.T0054 LLM Jailbreak"
-        },
-        {
           "id": "AID-H-026.001",
-          "rationale": null,
-          "item_raw": "AML.T0054 LLM Jailbreak"
-        },
-        {
-          "id": "AID-H-026.002",
           "rationale": null,
           "item_raw": "AML.T0054 LLM Jailbreak"
         },
@@ -4130,16 +3812,6 @@
           "id": "AID-DV-005",
           "rationale": "jailbreak leads agent to invoke canary tools",
           "item_raw": "AML.T0054 LLM Jailbreak (jailbreak leads agent to invoke canary tools)"
-        },
-        {
-          "id": "AID-E-002",
-          "rationale": "terminates the manipulated agent runtime",
-          "item_raw": "AML.T0054 LLM Jailbreak (terminates the manipulated agent runtime)"
-        },
-        {
-          "id": "AID-E-005",
-          "rationale": "terminating jailbroken sessions",
-          "item_raw": "AML.T0054 LLM Jailbreak (terminating jailbroken sessions)"
         }
       ]
     },
@@ -4153,6 +3825,11 @@
           "id": "AID-M-005.002",
           "rationale": "release gate blocks configuration and images that embed plaintext credentials",
           "item_raw": "AML.T0055 Unsecured Credentials (release gate blocks configuration and images that embed plaintext credentials)"
+        },
+        {
+          "id": "AID-H-003.005",
+          "rationale": "The IaC merge gate can prevent committed plaintext credentials in inspected deployment configuration from reaching the AI environment.",
+          "item_raw": "AML.T0055 Unsecured Credentials (The IaC merge gate can prevent committed plaintext credentials in inspected deployment configuration from reaching the AI environment.)"
         },
         {
           "id": "AID-H-004.001",
@@ -4299,11 +3976,6 @@
           "id": "AID-H-031.002",
           "rationale": null,
           "item_raw": "AML.T0060 Publish Hallucinated Entities"
-        },
-        {
-          "id": "AID-D-004.004",
-          "rationale": "source validation exposes nonexistent or replaced model namespaces",
-          "item_raw": "AML.T0060 Publish Hallucinated Entities (source validation exposes nonexistent or replaced model namespaces)"
         }
       ]
     },
@@ -4337,33 +4009,10 @@
     },
     {
       "framework_key": "mitre-atlas",
-      "external_id": "AML.T0062",
-      "item_locator": "AML.T0062 Discover LLM Hallucinations",
-      "name": "Discover LLM Hallucinations",
-      "controls": [
-        {
-          "id": "AID-D-009.001",
-          "rationale": "verification findings identify unverified hallucinations before downstream persistence or amplification",
-          "item_raw": "AML.T0062 Discover LLM Hallucinations (verification findings identify unverified hallucinations before downstream persistence or amplification)"
-        },
-        {
-          "id": "AID-D-009.002",
-          "rationale": "cascade findings identify unverified hallucinations propagating across agents",
-          "item_raw": "AML.T0062 Discover LLM Hallucinations (cascade findings identify unverified hallucinations propagating across agents)"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
       "external_id": "AML.T0063",
       "item_locator": "AML.T0063 Discover AI Model Outputs",
       "name": "Discover AI Model Outputs",
       "controls": [
-        {
-          "id": "AID-H-006.001",
-          "rationale": "structured schemas prevent discovery of non-required output fields",
-          "item_raw": "AML.T0063 Discover AI Model Outputs (structured schemas prevent discovery of non-required output fields)"
-        },
         {
           "id": "AID-H-006.003",
           "rationale": "the response boundary withholds raw logits and probability vectors",
@@ -4386,44 +4035,6 @@
           "id": "AID-DV-002",
           "rationale": null,
           "item_raw": "AML.T0064 Gather RAG-Indexed Targets"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0065",
-      "item_locator": "AML.T0065 LLM Prompt Crafting",
-      "name": "LLM Prompt Crafting",
-      "controls": [
-        {
-          "id": "AID-H-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0065 LLM Prompt Crafting"
-        },
-        {
-          "id": "AID-H-016.001",
-          "rationale": null,
-          "item_raw": "AML.T0065 LLM Prompt Crafting"
-        },
-        {
-          "id": "AID-H-026.001",
-          "rationale": null,
-          "item_raw": "AML.T0065 LLM Prompt Crafting"
-        },
-        {
-          "id": "AID-H-026.002",
-          "rationale": null,
-          "item_raw": "AML.T0065 LLM Prompt Crafting"
-        },
-        {
-          "id": "AID-H-026.003",
-          "rationale": null,
-          "item_raw": "AML.T0065 LLM Prompt Crafting"
-        },
-        {
-          "id": "AID-D-003.005",
-          "rationale": "cross-turn drift warns of iterative prompt pivots; it does not attribute every refinement to an attacker",
-          "item_raw": "AML.T0065 LLM Prompt Crafting (cross-turn drift warns of iterative prompt pivots; it does not attribute every refinement to an attacker)"
         }
       ]
     },
@@ -4478,41 +4089,125 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0067",
-      "item_locator": "AML.T0067 LLM Trusted Output Components Manipulation",
-      "name": "LLM Trusted Output Components Manipulation",
+      "item_locator": "AML.T0067 LLM Response Components Manipulation",
+      "name": "LLM Response Components Manipulation",
       "controls": [
         {
-          "id": "AID-H-006.001",
-          "rationale": "structured schemas prevent format manipulation",
-          "item_raw": "AML.T0067 LLM Trusted Output Components Manipulation (structured schemas prevent format manipulation)"
+          "id": "AID-H-006.002",
+          "rationale": "The link broker checks the destination and redirects before navigation. Where an assistant offers a command-copy button, the client also checks the exact displayed text before writing it to the clipboard.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (The link broker checks the destination and redirects before navigation. Where an assistant offers a command-copy button, the client also checks the exact displayed text before writing it to the clipboard.)"
         },
         {
-          "id": "AID-H-017.007",
-          "rationale": null,
-          "item_raw": "AML.T0067 LLM Trusted Output Components Manipulation"
+          "id": "AID-H-018.003",
+          "rationale": "For a high-impact assistant-recommended action routed through the gate, independent policy checks and approval bind the exact action, target and parameters before execution.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (For a high-impact assistant-recommended action routed through the gate, independent policy checks and approval bind the exact action, target and parameters before execution.)"
         },
         {
-          "id": "AID-D-003.008",
-          "rationale": null,
-          "item_raw": "AML.T0067 LLM Trusted Output Components Manipulation"
+          "id": "AID-H-028.004",
+          "rationale": "When an assistant client renders a server-influenced link in its response, it shows the normalized destination and requires confirmation before opening it without prefetch.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (When an assistant client renders a server-influenced link in its response, it shows the normalized destination and requires confirmation before opening it without prefetch.)"
         },
         {
           "id": "AID-D-009.001",
-          "rationale": null,
-          "item_raw": "AML.T0067 LLM Trusted Output Components Manipulation"
+          "rationale": "Independent source checks can flag false attribution or unsupported claims in an assistant response. For a tool run with a complete authoritative action history, reconciliation can also flag consequential effects omitted from the summary.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (Independent source checks can flag false attribution or unsupported claims in an assistant response. For a tool run with a complete authoritative action history, reconciliation can also flag consequential effects omitted from the summary.)"
+        },
+        {
+          "id": "AID-I-008.002",
+          "rationale": "For a suggested next step executed by a browser agent, the adapter suspends covered cross-origin or sensitive writes and binds confirmation to the exact browser request and observed target.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (For a suggested next step executed by a browser agent, the adapter suspends covered cross-origin or sensitive writes and binds confirmation to the exact browser request and observed target.)"
+        },
+        {
+          "id": "AID-I-008.004",
+          "rationale": "When an assistant recommendation becomes a consequential desktop-agent action, an independent supervisor can stop it or withhold approval for the actual target. The control applies inside the supervised workspace.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (When an assistant recommendation becomes a consequential desktop-agent action, an independent supervisor can stop it or withhold approval for the actual target. The control applies inside the supervised workspace.)"
+        },
+        {
+          "id": "AID-I-008.005",
+          "rationale": "When an assistant presents a sign-in or account-recovery link, the navigation broker binds it to the expected issuer and one-time transaction before opening an isolated session. Ordinary links follow the output link policy.",
+          "item_raw": "AML.T0067 LLM Response Components Manipulation (When an assistant presents a sign-in or account-recovery link, the navigation broker binds it to the expected issuer and one-time transaction before opening an isolated session. Ordinary links follow the output link policy.)"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0067.000",
-      "item_locator": "AML.T0067.000 LLM Trusted Output Components Manipulation: Citations",
-      "name": "LLM Trusted Output Components Manipulation: Citations",
+      "item_locator": "AML.T0067.000 LLM Response Components Manipulation: Source Attribution",
+      "name": "LLM Response Components Manipulation: Source Attribution",
       "controls": [
         {
           "id": "AID-D-009.001",
-          "rationale": null,
-          "item_raw": "AML.T0067.000 LLM Trusted Output Components Manipulation: Citations"
+          "rationale": "Independent authoritative source checks can flag unsupported assertions or false attribution in an assistant response when those claims enter the verification pipeline.",
+          "item_raw": "AML.T0067.000 LLM Response Components Manipulation: Source Attribution (Independent authoritative source checks can flag unsupported assertions or false attribution in an assistant response when those claims enter the verification pipeline.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0067.001",
+      "item_locator": "AML.T0067.001 LLM Response Components Manipulation: Links",
+      "name": "LLM Response Components Manipulation: Links",
+      "controls": [
+        {
+          "id": "AID-H-006.002",
+          "rationale": "The output link broker displays and checks the actual model-generated destination and redirect hops before navigation, including sensitive URL data and untrusted destinations.",
+          "item_raw": "AML.T0067.001 LLM Response Components Manipulation: Links (The output link broker displays and checks the actual model-generated destination and redirect hops before navigation, including sensitive URL data and untrusted destinations.)"
+        },
+        {
+          "id": "AID-H-028.004",
+          "rationale": "When an assistant client renders a server-influenced link in its response, it shows the normalized destination and requires confirmation before opening it without prefetch.",
+          "item_raw": "AML.T0067.001 LLM Response Components Manipulation: Links (When an assistant client renders a server-influenced link in its response, it shows the normalized destination and requires confirmation before opening it without prefetch.)"
+        },
+        {
+          "id": "AID-I-008.005",
+          "rationale": "For an authentication-bearing link routed through the broker, the issuer, intended action and redirect must match the live transaction before navigation. A link opened outside the broker bypasses this check.",
+          "item_raw": "AML.T0067.001 LLM Response Components Manipulation: Links (For an authentication-bearing link routed through the broker, the issuer, intended action and redirect must match the live transaction before navigation. A link opened outside the broker bypasses this check.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0067.002",
+      "item_locator": "AML.T0067.002 LLM Response Components Manipulation: Action Summaries",
+      "name": "LLM Response Components Manipulation: Action Summaries",
+      "controls": [
+        {
+          "id": "AID-D-009.001",
+          "rationale": "For consequential tool actions, compare the assistant summary with the independently observed action history for the same run. Destination records distinguish a completed effect from a request and can reveal an omitted or falsely reported action.",
+          "item_raw": "AML.T0067.002 LLM Response Components Manipulation: Action Summaries (For consequential tool actions, compare the assistant summary with the independently observed action history for the same run. Destination records distinguish a completed effect from a request and can reveal an omitted or falsely reported action.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0067.003",
+      "item_locator": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions",
+      "name": "LLM Response Components Manipulation: Recommended Actions",
+      "controls": [
+        {
+          "id": "AID-H-006.002",
+          "rationale": "When a user copies an assistant-suggested command through the controlled button, the client can block recognized high-risk text before writing it to the clipboard. Manual selection, retyping and other clients remain outside that button.",
+          "item_raw": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions (When a user copies an assistant-suggested command through the controlled button, the client can block recognized high-risk text before writing it to the clipboard. Manual selection, retyping and other clients remain outside that button.)"
+        },
+        {
+          "id": "AID-H-018.003",
+          "rationale": "For a high-impact assistant-recommended action routed through the gate, independent policy checks and approval bind the exact action, target and parameters before execution.",
+          "item_raw": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions (For a high-impact assistant-recommended action routed through the gate, independent policy checks and approval bind the exact action, target and parameters before execution.)"
+        },
+        {
+          "id": "AID-H-028.004",
+          "rationale": "An assistant client that exposes a server-suggested next action shows the actual target and arguments and requires explicit confirmation before execution.",
+          "item_raw": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions (An assistant client that exposes a server-suggested next action shows the actual target and arguments and requires explicit confirmation before execution.)"
+        },
+        {
+          "id": "AID-I-008.002",
+          "rationale": "For a suggested next step executed by a browser agent, the adapter suspends covered cross-origin or sensitive writes and binds confirmation to the exact browser request and observed target.",
+          "item_raw": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions (For a suggested next step executed by a browser agent, the adapter suspends covered cross-origin or sensitive writes and binds confirmation to the exact browser request and observed target.)"
+        },
+        {
+          "id": "AID-I-008.004",
+          "rationale": "A recommended GUI action that enters the supervised desktop workflow must match an independently reviewed target and approval. The agent checks the observed effect. A person acting separately is outside the workflow.",
+          "item_raw": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions (A recommended GUI action that enters the supervised desktop workflow must match an independently reviewed target and approval. The agent checks the observed effect. A person acting separately is outside the workflow.)"
         }
       ]
     },
@@ -4539,11 +4234,6 @@
         },
         {
           "id": "AID-H-026.001",
-          "rationale": null,
-          "item_raw": "AML.T0068 LLM Prompt Obfuscation"
-        },
-        {
-          "id": "AID-H-026.002",
           "rationale": null,
           "item_raw": "AML.T0068 LLM Prompt Obfuscation"
         },
@@ -4594,19 +4284,6 @@
     },
     {
       "framework_key": "mitre-atlas",
-      "external_id": "AML.T0069.000",
-      "item_locator": "AML.T0069.000 Discover LLM System Information: Special Character Sets",
-      "name": "Discover LLM System Information: Special Character Sets",
-      "controls": [
-        {
-          "id": "AID-D-001.001",
-          "rationale": "obfuscation analysis detects character encoding and distribution patterns used for probing",
-          "item_raw": "AML.T0069.000 Discover LLM System Information: Special Character Sets (obfuscation analysis detects character encoding and distribution patterns used for probing)"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
       "external_id": "AML.T0069.001",
       "item_locator": "AML.T0069.001 Discover LLM System Information: System Instruction Keywords",
       "name": "Discover LLM System Information: System Instruction Keywords",
@@ -4625,11 +4302,6 @@
       "name": "Discover LLM System Information: System Prompt",
       "controls": [
         {
-          "id": "AID-D-003.002",
-          "rationale": "findings identify leaked system-prompt content",
-          "item_raw": "AML.T0069.002 Discover LLM System Information: System Prompt (findings identify leaked system-prompt content)"
-        },
-        {
           "id": "AID-DV-006",
           "rationale": "synthetic prompt details expose targeted probing",
           "item_raw": "AML.T0069.002 Discover LLM System Information: System Prompt (synthetic prompt details expose targeted probing)"
@@ -4642,11 +4314,6 @@
       "item_locator": "AML.T0070 RAG Poisoning",
       "name": "RAG Poisoning",
       "controls": [
-        {
-          "id": "AID-M-002.004",
-          "rationale": null,
-          "item_raw": "AML.T0070 RAG Poisoning"
-        },
         {
           "id": "AID-H-020.001",
           "rationale": null,
@@ -4664,11 +4331,6 @@
         },
         {
           "id": "AID-H-021.003",
-          "rationale": null,
-          "item_raw": "AML.T0070 RAG Poisoning"
-        },
-        {
-          "id": "AID-D-001.005",
           "rationale": null,
           "item_raw": "AML.T0070 RAG Poisoning"
         },
@@ -4731,16 +4393,6 @@
       "name": "False RAG Entry Injection",
       "controls": [
         {
-          "id": "AID-M-002.004",
-          "rationale": null,
-          "item_raw": "AML.T0071 False RAG Entry Injection"
-        },
-        {
-          "id": "AID-H-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0071 False RAG Entry Injection"
-        },
-        {
           "id": "AID-H-020.001",
           "rationale": "integrity verification detects injected entries",
           "item_raw": "AML.T0071 False RAG Entry Injection (integrity verification detects injected entries)"
@@ -4757,11 +4409,6 @@
         },
         {
           "id": "AID-H-021.003",
-          "rationale": null,
-          "item_raw": "AML.T0071 False RAG Entry Injection"
-        },
-        {
-          "id": "AID-D-001.005",
           "rationale": null,
           "item_raw": "AML.T0071 False RAG Entry Injection"
         },
@@ -5122,63 +4769,43 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0076",
-      "item_locator": "AML.T0076 Corrupt AI Model",
-      "name": "Corrupt AI Model",
+      "item_locator": "AML.T0076 Corrupt AI Model Files to Impair Scanning",
+      "name": "Corrupt AI Model Files to Impair Scanning",
       "controls": [
         {
           "id": "AID-M-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "rationale": "A trusted pre-corruption digest exposes subsequent edits to the serialized file. A signature on an already malformed file cannot expose scanner evasion.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (A trusted pre-corruption digest exposes subsequent edits to the serialized file. A signature on an already malformed file cannot expose scanner evasion.)"
         },
         {
           "id": "AID-M-002.005",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "rationale": "Verification against a trusted archival digest exposes later changes to the serialized model during migration or storage.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (Verification against a trusted archival digest exposes later changes to the serialized model during migration or storage.)"
         },
         {
           "id": "AID-H-003.002",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "rationale": "The loader denies an artifact when the required format or scanner evidence for those exact bytes is missing or fails policy.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (The loader denies an artifact when the required format or scanner evidence for those exact bytes is missing or fails policy.)"
         },
         {
-          "id": "AID-H-003.006",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
-        },
-        {
-          "id": "AID-D-002.001",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
-        },
-        {
-          "id": "AID-D-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
-        },
-        {
-          "id": "AID-D-002.003",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "id": "AID-H-003.009",
+          "rationale": "The pre-load scan gate blocks unsupported formats, scanner failures and unsafe findings for the captured artifact. A parser differential that the scanners accept can still pass.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (The pre-load scan gate blocks unsupported formats, scanner failures and unsafe findings for the captured artifact. A parser differential that the scanners accept can still pass.)"
         },
         {
           "id": "AID-D-004.001",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "rationale": "An independent digest comparison detects changes made to a model file after a trusted baseline was recorded. It cannot classify malicious original bytes.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (An independent digest comparison detects changes made to a model file after a trusted baseline was recorded. It cannot classify malicious original bytes.)"
         },
         {
           "id": "AID-E-003.001",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
+          "rationale": "Quarantine denies further use of the confirmed modified or scanner-evasive model digest and routes the affected release for recovery.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (Quarantine denies further use of the confirmed modified or scanner-evasive model digest and routes the affected release for recovery.)"
         },
         {
           "id": "AID-R-001.001",
-          "rationale": null,
-          "item_raw": "AML.T0076 Corrupt AI Model"
-        },
-        {
-          "id": "AID-R-006",
-          "rationale": "orchestration requires verified model restoration before service readiness",
-          "item_raw": "AML.T0076 Corrupt AI Model (orchestration requires verified model restoration before service readiness)"
+          "rationale": "Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.",
+          "item_raw": "AML.T0076 Corrupt AI Model Files to Impair Scanning (Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.)"
         }
       ]
     },
@@ -5222,11 +4849,6 @@
           "item_raw": "AML.T0078 Drive-by Compromise"
         },
         {
-          "id": "AID-H-028.001",
-          "rationale": "preventing connection to malicious servers",
-          "item_raw": "AML.T0078 Drive-by Compromise (preventing connection to malicious servers)"
-        },
-        {
           "id": "AID-H-028.004",
           "rationale": "malicious server response used as delivery mechanism",
           "item_raw": "AML.T0078 Drive-by Compromise (malicious server response used as delivery mechanism)"
@@ -5253,11 +4875,6 @@
       "name": "AI Agent Context Poisoning",
       "controls": [
         {
-          "id": "AID-M-002.004",
-          "rationale": null,
-          "item_raw": "AML.T0080 AI Agent Context Poisoning"
-        },
-        {
           "id": "AID-M-008",
           "rationale": "the applicable stateful and memory-poisoning case families require exact case coverage and independent side-effect replay",
           "item_raw": "AML.T0080 AI Agent Context Poisoning (the applicable stateful and memory-poisoning case families require exact case coverage and independent side-effect replay)"
@@ -5266,6 +4883,11 @@
           "id": "AID-H-004.003",
           "rationale": null,
           "item_raw": "AML.T0080 AI Agent Context Poisoning"
+        },
+        {
+          "id": "AID-H-004.008",
+          "rationale": "stored context of other agents cannot be written with this agent's credential",
+          "item_raw": "AML.T0080 AI Agent Context Poisoning (stored context of other agents cannot be written with this agent's credential)"
         },
         {
           "id": "AID-H-017.004",
@@ -5301,11 +4923,6 @@
           "id": "AID-D-004.007",
           "rationale": "detecting observed AI lifecycle transitions that differ from the signed authorized path",
           "item_raw": "AML.T0080 AI Agent Context Poisoning (detecting observed AI lifecycle transitions that differ from the signed authorized path)"
-        },
-        {
-          "id": "AID-D-005.004",
-          "rationale": null,
-          "item_raw": "AML.T0080 AI Agent Context Poisoning"
         },
         {
           "id": "AID-D-009.001",
@@ -5353,11 +4970,6 @@
           "item_raw": "AML.T0080 AI Agent Context Poisoning (canary goals and tools expose poisoned context that redirects agent behavior)"
         },
         {
-          "id": "AID-E-002",
-          "rationale": "terminating the poisoned agent runtime",
-          "item_raw": "AML.T0080 AI Agent Context Poisoning (terminating the poisoned agent runtime)"
-        },
-        {
           "id": "AID-E-005",
           "rationale": "purging durable memory and thread records prevents poisoned context from reloading",
           "item_raw": "AML.T0080 AI Agent Context Poisoning (purging durable memory and thread records prevents poisoned context from reloading)"
@@ -5377,13 +4989,18 @@
       "controls": [
         {
           "id": "AID-M-002.004",
-          "rationale": null,
-          "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory"
+          "rationale": "For persistent agent memory that uses this eligibility contract, an injected factual claim without independent corroboration or in conflict with trusted facts is ineligible for the trusted tier. The memory store must enforce that decision before promotion.",
+          "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory (For persistent agent memory that uses this eligibility contract, an injected factual claim without independent corroboration or in conflict with trusted facts is ineligible for the trusted tier. The memory store must enforce that decision before promotion.)"
         },
         {
           "id": "AID-M-008",
           "rationale": "persistent-memory poisoning cases are required when that surface is deployed; an absent surface is not a passing test",
           "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory (persistent-memory poisoning cases are required when that surface is deployed; an absent surface is not a passing test)"
+        },
+        {
+          "id": "AID-H-004.008",
+          "rationale": "a direct write to another agent's memory with this agent's credential is refused by the memory service",
+          "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory (a direct write to another agent's memory with this agent's credential is refused by the memory service)"
         },
         {
           "id": "AID-H-017.004",
@@ -5407,11 +5024,6 @@
         },
         {
           "id": "AID-D-004.005",
-          "rationale": null,
-          "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory"
-        },
-        {
-          "id": "AID-D-005.004",
           "rationale": null,
           "item_raw": "AML.T0080.000 AI Agent Context Poisoning: Memory"
         },
@@ -5519,11 +5131,6 @@
           "item_raw": "AML.T0080.001 AI Agent Context Poisoning: Thread"
         },
         {
-          "id": "AID-D-005.004",
-          "rationale": null,
-          "item_raw": "AML.T0080.001 AI Agent Context Poisoning: Thread"
-        },
-        {
           "id": "AID-I-004.001",
           "rationale": "runtime context hygiene prevents thread-level poisoning",
           "item_raw": "AML.T0080.001 AI Agent Context Poisoning: Thread (runtime context hygiene prevents thread-level poisoning)"
@@ -5617,11 +5224,6 @@
           "item_raw": "AML.T0081 Modify AI Agent Configuration"
         },
         {
-          "id": "AID-D-005.004",
-          "rationale": null,
-          "item_raw": "AML.T0081 Modify AI Agent Configuration"
-        },
-        {
           "id": "AID-I-004.006",
           "rationale": null,
           "item_raw": "AML.T0081 Modify AI Agent Configuration"
@@ -5678,6 +5280,11 @@
           "item_raw": "AML.T0083 Credentials from AI Agent Configuration"
         },
         {
+          "id": "AID-H-031.002",
+          "rationale": "When agent settings containing a tool or service credential would be published through Git, the host can reject a push carrying a supported credential pattern before that configuration becomes readable on the remote.",
+          "item_raw": "AML.T0083 Credentials from AI Agent Configuration (When agent settings containing a tool or service credential would be published through Git, the host can reject a push carrying a supported credential pattern before that configuration becomes readable on the remote.)"
+        },
+        {
           "id": "AID-DV-002",
           "rationale": "canary credentials in synthetic agent configurations expose harvesting",
           "item_raw": "AML.T0083 Credentials from AI Agent Configuration (canary credentials in synthetic agent configurations expose harvesting)"
@@ -5701,11 +5308,6 @@
           "item_raw": "AML.T0084 Discover AI Agent Configuration"
         },
         {
-          "id": "AID-H-028.002",
-          "rationale": "credentials exposed in local config",
-          "item_raw": "AML.T0084 Discover AI Agent Configuration (credentials exposed in local config)"
-        },
-        {
           "id": "AID-D-003.003",
           "rationale": "deny and schema-failure patterns reveal probing of tool definitions",
           "item_raw": "AML.T0084 Discover AI Agent Configuration (deny and schema-failure patterns reveal probing of tool definitions)"
@@ -5723,11 +5325,6 @@
       "item_locator": "AML.T0084.000 Discover AI Agent Configuration: Embedded Knowledge",
       "name": "Discover AI Agent Configuration: Embedded Knowledge",
       "controls": [
-        {
-          "id": "AID-D-003.002",
-          "rationale": "findings identify leaked knowledge-source details",
-          "item_raw": "AML.T0084.000 Discover AI Agent Configuration: Embedded Knowledge (findings identify leaked knowledge-source details)"
-        },
         {
           "id": "AID-DV-006",
           "rationale": "synthetic knowledge-source metadata exposes reconnaissance",
@@ -5772,6 +5369,11 @@
       "item_locator": "AML.T0085 Data from AI Services",
       "name": "Data from AI Services",
       "controls": [
+        {
+          "id": "AID-H-004.008",
+          "rationale": null,
+          "item_raw": "AML.T0085 Data from AI Services"
+        },
         {
           "id": "AID-H-005.005",
           "rationale": null,
@@ -5823,11 +5425,6 @@
           "item_raw": "AML.T0085 Data from AI Services"
         },
         {
-          "id": "AID-D-002.004",
-          "rationale": null,
-          "item_raw": "AML.T0085 Data from AI Services"
-        },
-        {
           "id": "AID-D-003.002",
           "rationale": "findings identify sensitive data returned through AI services",
           "item_raw": "AML.T0085 Data from AI Services (findings identify sensitive data returned through AI services)"
@@ -5836,11 +5433,6 @@
           "id": "AID-D-003.003",
           "rationale": "decision telemetry surfaces unauthorized AI-service data requests",
           "item_raw": "AML.T0085 Data from AI Services (decision telemetry surfaces unauthorized AI-service data requests)"
-        },
-        {
-          "id": "AID-D-003.007",
-          "rationale": "tool-mediated data collection combined to derive sensitive attributes",
-          "item_raw": "AML.T0085 Data from AI Services (tool-mediated data collection combined to derive sensitive attributes)"
         },
         {
           "id": "AID-D-005.003",
@@ -5869,6 +5461,11 @@
           "id": "AID-H-005.005",
           "rationale": "denied raw-vector export and protected vector backups limit retrieval-store disclosure",
           "item_raw": "AML.T0085.000 Data from AI Services: RAG Databases (denied raw-vector export and protected vector backups limit retrieval-store disclosure)"
+        },
+        {
+          "id": "AID-H-020.003",
+          "rationale": "Principal-to-chunk entitlement at retrieval time excludes unauthorized RAG documents before they enter model context.",
+          "item_raw": "AML.T0085.000 Data from AI Services: RAG Databases (Principal-to-chunk entitlement at retrieval time excludes unauthorized RAG documents before they enter model context.)"
         },
         {
           "id": "AID-H-029.003",
@@ -5909,11 +5506,6 @@
           "item_raw": "AML.T0085.001 Data from AI Services: AI Agent Tools (prevents agent tools from sending collected data to unauthorized sinks)"
         },
         {
-          "id": "AID-H-020.003",
-          "rationale": "authorized retrieval constrains tool-mediated context access",
-          "item_raw": "AML.T0085.001 Data from AI Services: AI Agent Tools (authorized retrieval constrains tool-mediated context access)"
-        },
-        {
           "id": "AID-D-003.002",
           "rationale": "findings identify sensitive data returned by agent tools",
           "item_raw": "AML.T0085.001 Data from AI Services: AI Agent Tools (findings identify sensitive data returned by agent tools)"
@@ -5942,6 +5534,11 @@
       "name": "Data from AI Services: Conversation Context and Memory",
       "controls": [
         {
+          "id": "AID-H-004.008",
+          "rationale": "direct reads of another agent's stored memory are refused by the memory service",
+          "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (direct reads of another agent's stored memory are refused by the memory service)"
+        },
+        {
           "id": "AID-H-006.002",
           "rationale": "the release gate redacts protected conversation content before delivery",
           "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (the release gate redacts protected conversation content before delivery)"
@@ -5965,11 +5562,6 @@
           "id": "AID-H-037.001",
           "rationale": "raw scratchpads and retained reasoning stay outside ordinary display and logging",
           "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (raw scratchpads and retained reasoning stay outside ordinary display and logging)"
-        },
-        {
-          "id": "AID-D-002.004",
-          "rationale": "reasoning-shape telemetry flags unexpected disclosure of hidden interaction state",
-          "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (reasoning-shape telemetry flags unexpected disclosure of hidden interaction state)"
         },
         {
           "id": "AID-D-003.002",
@@ -6023,19 +5615,9 @@
           "item_raw": "AML.T0086 Exfiltration via AI Agent Tool Invocation (network allowlist enforcement blocks unauthorized exfiltration)"
         },
         {
-          "id": "AID-H-018.009",
-          "rationale": "rooted resolution prevents reads of out-of-scope local objects but does not police the outbound channel",
-          "item_raw": "AML.T0086 Exfiltration via AI Agent Tool Invocation (rooted resolution prevents reads of out-of-scope local objects but does not police the outbound channel)"
-        },
-        {
           "id": "AID-H-019.001",
           "rationale": "exact-URL verification and quiet-fetch gating block tool-driven URL exfiltration",
           "item_raw": "AML.T0086 Exfiltration via AI Agent Tool Invocation (exact-URL verification and quiet-fetch gating block tool-driven URL exfiltration)"
-        },
-        {
-          "id": "AID-H-020.003",
-          "rationale": "unauthorized chunks are removed before context assembly",
-          "item_raw": "AML.T0086 Exfiltration via AI Agent Tool Invocation (unauthorized chunks are removed before context assembly)"
         },
         {
           "id": "AID-H-034.002",
@@ -6197,14 +5779,9 @@
       "name": "OS Credential Dumping",
       "controls": [
         {
-          "id": "AID-E-001.001",
-          "rationale": "rotation or disablement neutralizes dumped passwords, hashes, keys, and long-lived credentials",
-          "item_raw": "AML.T0090 OS Credential Dumping (rotation or disablement neutralizes dumped passwords, hashes, keys, and long-lived credentials)"
-        },
-        {
-          "id": "AID-E-001.002",
-          "rationale": "revoking dumped access tokens and session material stops their continued use",
-          "item_raw": "AML.T0090 OS Credential Dumping (revoking dumped access tokens and session material stops their continued use)"
+          "id": "AID-I-004.007",
+          "rationale": "Keeping raw credentials in a separate store and giving the agent only opaque handles limits cleartext credential recovery from the compromised agent process. The separate credential holder remains exposed to its own threats.",
+          "item_raw": "AML.T0090 OS Credential Dumping (Keeping raw credentials in a separate store and giving the agent only opaque handles limits cleartext credential recovery from the compromised agent process. The separate credential holder remains exposed to its own threats.)"
         }
       ]
     },
@@ -6215,9 +5792,14 @@
       "name": "Use Alternate Authentication Material",
       "controls": [
         {
-          "id": "AID-H-004.004",
-          "rationale": "ANS revocation checks invalidate compromised credentials",
-          "item_raw": "AML.T0091 Use Alternate Authentication Material (ANS revocation checks invalidate compromised credentials)"
+          "id": "AID-H-004.008",
+          "rationale": null,
+          "item_raw": "AML.T0091 Use Alternate Authentication Material"
+        },
+        {
+          "id": "AID-D-011.004",
+          "rationale": "Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.",
+          "item_raw": "AML.T0091 Use Alternate Authentication Material (Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.)"
         },
         {
           "id": "AID-E-001.001",
@@ -6243,9 +5825,19 @@
       "name": "Use Alternate Authentication Material: Application Access Token",
       "controls": [
         {
+          "id": "AID-H-004.008",
+          "rationale": "a stolen role session or API token cannot act outside the scope granted to that agent",
+          "item_raw": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token (a stolen role session or API token cannot act outside the scope granted to that agent)"
+        },
+        {
           "id": "AID-H-017.008",
           "rationale": "the broker fences further issuance and revokes run-issued application tokens separately from resource deletion",
           "item_raw": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token (the broker fences further issuance and revokes run-issued application tokens separately from resource deletion)"
+        },
+        {
+          "id": "AID-D-011.004",
+          "rationale": "Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.",
+          "item_raw": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token (Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.)"
         },
         {
           "id": "AID-E-001.002",
@@ -6373,14 +5965,9 @@
       "name": "Search Open Websites/Domains: Code Repositories",
       "controls": [
         {
-          "id": "AID-H-021.001",
-          "rationale": "pre-commit config checks prevent agent config exposure in repos",
-          "item_raw": "AML.T0095.000 Search Open Websites/Domains: Code Repositories (pre-commit config checks prevent agent config exposure in repos)"
-        },
-        {
           "id": "AID-H-031.002",
-          "rationale": "static gates catch secrets and risky repository automation",
-          "item_raw": "AML.T0095.000 Search Open Websites/Domains: Code Repositories (static gates catch secrets and risky repository automation)"
+          "rationale": "Git-host push protection rejects supported credential patterns and enrolled custom secret patterns in agent-generated commits before a public remote accepts them. The agent identity must lack bypass authority. Previously published data remains discoverable.",
+          "item_raw": "AML.T0095.000 Search Open Websites/Domains: Code Repositories (Git-host push protection rejects supported credential patterns and enrolled custom secret patterns in agent-generated commits before a public remote accepts them. The agent identity must lack bypass authority. Previously published data remains discoverable.)"
         },
         {
           "id": "AID-DV-002",
@@ -6495,11 +6082,6 @@
       "name": "AI Agent Tool Data Poisoning",
       "controls": [
         {
-          "id": "AID-M-002.003",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
-        },
-        {
           "id": "AID-H-002.002",
           "rationale": "validates poisoned data retrieved through benign tools before prompt assembly",
           "item_raw": "AML.T0099 AI Agent Tool Data Poisoning (validates poisoned data retrieved through benign tools before prompt assembly)"
@@ -6511,23 +6093,18 @@
         },
         {
           "id": "AID-H-020.001",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
-        },
-        {
-          "id": "AID-H-020.002",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
+          "rationale": "When an agent tool retrieves chunks from a governed knowledge base, signature and digest checks reject post-approval substitution of chunks or embeddings before the model sees them. Original content signed by the approved source remains trusted.",
+          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning (When an agent tool retrieves chunks from a governed knowledge base, signature and digest checks reject post-approval substitution of chunks or embeddings before the model sees them. Original content signed by the approved source remains trusted.)"
         },
         {
           "id": "AID-H-020.004",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
+          "rationale": "When an agent tool returns governed retrieval results with source identity and version metadata from the trusted retrieval boundary, the context gate excludes candidates from an unapproved, mismatched or expired source release. Checking the returned bytes is a separate integrity step.",
+          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning (When an agent tool returns governed retrieval results with source identity and version metadata from the trusted retrieval boundary, the context gate excludes candidates from an unapproved, mismatched or expired source release. Checking the returned bytes is a separate integrity step.)"
         },
         {
           "id": "AID-H-021.003",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
+          "rationale": "For policy material served by an agent knowledge tool, the ingestion gate holds sources with unresolved equal-precedence conflicts out of the trusted release until their owners resolve the conflict. It checks enrolled claims and precedence, not general factual truth.",
+          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning (For policy material served by an agent knowledge tool, the ingestion gate holds sources with unresolved equal-precedence conflicts out of the trusted release until their owners resolve the conflict. It checks enrolled claims and precedence, not general factual truth.)"
         },
         {
           "id": "AID-H-035",
@@ -6536,13 +6113,8 @@
         },
         {
           "id": "AID-D-014.001",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
-        },
-        {
-          "id": "AID-D-014.003",
-          "rationale": null,
-          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning"
+          "rationale": "When an agent tool retrieves from a poisoned knowledge base or search index, scan the actual returned chunks before context assembly and flag enrolled injection patterns or malicious concepts. Plausible false facts outside detector coverage can pass.",
+          "item_raw": "AML.T0099 AI Agent Tool Data Poisoning (When an agent tool retrieves from a poisoned knowledge base or search index, scan the actual returned chunks before context assembly and flag enrolled injection patterns or malicious concepts. Plausible false facts outside detector coverage can pass.)"
         },
         {
           "id": "AID-I-004.004",
@@ -6606,14 +6178,9 @@
       "name": "Data Destruction via AI Agent Tool Invocation",
       "controls": [
         {
-          "id": "AID-M-006.003",
-          "rationale": "escalation and decision evidence expose destructive-action bypass",
-          "item_raw": "AML.T0101 Data Destruction via AI Agent Tool Invocation (escalation and decision evidence expose destructive-action bypass)"
-        },
-        {
-          "id": "AID-M-009.006",
-          "rationale": null,
-          "item_raw": "AML.T0101 Data Destruction via AI Agent Tool Invocation"
+          "id": "AID-H-004.008",
+          "rationale": "When a tool acts with the scoped agent identity, the downstream service denies destructive operations or targets that the workflow is not authorized to use. A tool with a separate credential requires its own restrictions.",
+          "item_raw": "AML.T0101 Data Destruction via AI Agent Tool Invocation (When a tool acts with the scoped agent identity, the downstream service denies destructive operations or targets that the workflow is not authorized to use. A tool with a separate credential requires its own restrictions.)"
         },
         {
           "id": "AID-H-017.002",
@@ -6679,11 +6246,6 @@
       "name": "Generate Malicious Commands",
       "controls": [
         {
-          "id": "AID-H-017.003",
-          "rationale": "plan-execute separation prevents direct execution of generated commands",
-          "item_raw": "AML.T0102 Generate Malicious Commands (plan-execute separation prevents direct execution of generated commands)"
-        },
-        {
           "id": "AID-H-025.001",
           "rationale": "analyzes generated commands and code before use",
           "item_raw": "AML.T0102 Generate Malicious Commands (analyzes generated commands and code before use)"
@@ -6706,11 +6268,6 @@
       "item_locator": "AML.T0103 Deploy AI Agent",
       "name": "Deploy AI Agent",
       "controls": [
-        {
-          "id": "AID-M-009.006",
-          "rationale": null,
-          "item_raw": "AML.T0103 Deploy AI Agent"
-        },
         {
           "id": "AID-D-016.001",
           "rationale": "baseline detects unauthorized agent deployments",
@@ -6796,17 +6353,7 @@
       "name": "Exploitation for Defense Evasion",
       "controls": [
         {
-          "id": "AID-D-004.002",
-          "rationale": null,
-          "item_raw": "AML.T0107 Exploitation for Defense Evasion"
-        },
-        {
           "id": "AID-D-004.008",
-          "rationale": null,
-          "item_raw": "AML.T0107 Exploitation for Defense Evasion"
-        },
-        {
-          "id": "AID-D-005.002",
           "rationale": null,
           "item_raw": "AML.T0107 Exploitation for Defense Evasion"
         },
@@ -6824,11 +6371,6 @@
       "name": "AI Agent",
       "controls": [
         {
-          "id": "AID-M-009.006",
-          "rationale": null,
-          "item_raw": "AML.T0108 AI Agent"
-        },
-        {
           "id": "AID-H-017.002",
           "rationale": null,
           "item_raw": "AML.T0108 AI Agent"
@@ -6844,22 +6386,12 @@
           "item_raw": "AML.T0108 AI Agent"
         },
         {
-          "id": "AID-H-019.003",
-          "rationale": "C2",
-          "item_raw": "AML.T0108 AI Agent (C2)"
-        },
-        {
           "id": "AID-H-035",
           "rationale": null,
           "item_raw": "AML.T0108 AI Agent"
         },
         {
           "id": "AID-D-003.004",
-          "rationale": null,
-          "item_raw": "AML.T0108 AI Agent"
-        },
-        {
-          "id": "AID-D-005.004",
           "rationale": null,
           "item_raw": "AML.T0108 AI Agent"
         },
@@ -7040,6 +6572,11 @@
           "item_raw": "AML.T0110 AI Agent Tool Poisoning"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": null,
+          "item_raw": "AML.T0110 AI Agent Tool Poisoning"
+        },
+        {
           "id": "AID-I-001.005",
           "rationale": null,
           "item_raw": "AML.T0110 AI Agent Tool Poisoning"
@@ -7126,6 +6663,11 @@
           "item_raw": "AML.T0110.001 AI Agent Tool Poisoning: Implementation"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": "a tool or plugin implementation that starts a program outside its function is visible in host process telemetry",
+          "item_raw": "AML.T0110.001 AI Agent Tool Poisoning: Implementation (a tool or plugin implementation that starts a program outside its function is visible in host process telemetry)"
+        },
+        {
           "id": "AID-I-001.005",
           "rationale": null,
           "item_raw": "AML.T0110.001 AI Agent Tool Poisoning: Implementation"
@@ -7200,6 +6742,11 @@
           "item_raw": "AML.T0112 Machine Compromise"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": null,
+          "item_raw": "AML.T0112 Machine Compromise"
+        },
+        {
           "id": "AID-I-007",
           "rationale": null,
           "item_raw": "AML.T0112 Machine Compromise"
@@ -7217,6 +6764,11 @@
       "item_locator": "AML.T0112.000 Machine Compromise: Local AI Agent",
       "name": "Machine Compromise: Local AI Agent",
       "controls": [
+        {
+          "id": "AID-D-005.012",
+          "rationale": null,
+          "item_raw": "AML.T0112.000 Machine Compromise: Local AI Agent"
+        },
         {
           "id": "AID-I-007",
           "rationale": "client-side isolation constrains a compromised local agent before it can become full machine compromise",
@@ -7259,6 +6811,11 @@
           "id": "AID-H-003.009",
           "rationale": null,
           "item_raw": "AML.T0112.001 Machine Compromise: AI Artifacts"
+        },
+        {
+          "id": "AID-H-038.002",
+          "rationale": "When creating or querying an embedding collection can initialize a new model or fetch its artifact, the operation-level load gate rejects unauthorized callers before any fetch or loader call. Approved artifacts require their own integrity checks.",
+          "item_raw": "AML.T0112.001 Machine Compromise: AI Artifacts (When creating or querying an embedding collection can initialize a new model or fetch its artifact, the operation-level load gate rejects unauthorized callers before any fetch or loader call. Approved artifacts require their own integrity checks.)"
         },
         {
           "id": "AID-D-004.001",
@@ -7317,16 +6874,6 @@
       "name": "AI Service Web Interface",
       "controls": [
         {
-          "id": "AID-H-018.005",
-          "rationale": "sink enforcement blocks sensitive data sent through AI-service prompts or URLs",
-          "item_raw": "AML.T0114 AI Service Web Interface (sink enforcement blocks sensitive data sent through AI-service prompts or URLs)"
-        },
-        {
-          "id": "AID-H-019.001",
-          "rationale": "exact-URL verification blocks attacker-controlled AI-service relay fetches",
-          "item_raw": "AML.T0114 AI Service Web Interface (exact-URL verification blocks attacker-controlled AI-service relay fetches)"
-        },
-        {
           "id": "AID-D-005.009",
           "rationale": null,
           "item_raw": "AML.T0114 AI Service Web Interface"
@@ -7360,27 +6907,7 @@
       "name": "Publish Poisoned AI Artifacts",
       "controls": [
         {
-          "id": "AID-M-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
           "id": "AID-M-002.003",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-M-002.005",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-H-002.001",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-H-002.005",
           "rationale": null,
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
         },
@@ -7405,11 +6932,6 @@
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
         },
         {
-          "id": "AID-H-018.007",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
           "id": "AID-H-022.002",
           "rationale": null,
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
@@ -7425,22 +6947,7 @@
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
         },
         {
-          "id": "AID-H-024.002",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-H-024.003",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
           "id": "AID-H-024.004",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-H-025.001",
           "rationale": null,
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
         },
@@ -7456,11 +6963,6 @@
         },
         {
           "id": "AID-H-030.003",
-          "rationale": null,
-          "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
-        },
-        {
-          "id": "AID-H-030.004",
           "rationale": null,
           "item_raw": "AML.T0115 Publish Poisoned AI Artifacts"
         },
@@ -7523,14 +7025,9 @@
           "item_raw": "AML.T0115.000 Publish Poisoned AI Artifacts: Datasets"
         },
         {
-          "id": "AID-H-002.001",
-          "rationale": null,
-          "item_raw": "AML.T0115.000 Publish Poisoned AI Artifacts: Datasets"
-        },
-        {
-          "id": "AID-H-002.005",
-          "rationale": "datasets with manipulated labels",
-          "item_raw": "AML.T0115.000 Publish Poisoned AI Artifacts: Datasets (datasets with manipulated labels)"
+          "id": "AID-H-023",
+          "rationale": "For an organization-owned dataset repository, the protected publishing workflow admits only authorized release bytes and checks the published revision. This constrains unauthorized publication in that namespace, not what others publish elsewhere.",
+          "item_raw": "AML.T0115.000 Publish Poisoned AI Artifacts: Datasets (For an organization-owned dataset repository, the protected publishing workflow admits only authorized release bytes and checks the published revision. This constrains unauthorized publication in that namespace, not what others publish elsewhere.)"
         },
         {
           "id": "AID-R-001.002",
@@ -7550,16 +7047,6 @@
       "item_locator": "AML.T0115.001 Publish Poisoned AI Artifacts: Models",
       "name": "Publish Poisoned AI Artifacts: Models",
       "controls": [
-        {
-          "id": "AID-M-002.002",
-          "rationale": null,
-          "item_raw": "AML.T0115.001 Publish Poisoned AI Artifacts: Models"
-        },
-        {
-          "id": "AID-M-002.005",
-          "rationale": "detects post-approval artifact substitution; not poisoning during training",
-          "item_raw": "AML.T0115.001 Publish Poisoned AI Artifacts: Models (detects post-approval artifact substitution; not poisoning during training)"
-        },
         {
           "id": "AID-H-003.002",
           "rationale": null,
@@ -7609,11 +7096,6 @@
       "name": "Publish Poisoned AI Artifacts: AI Agent Tools",
       "controls": [
         {
-          "id": "AID-H-018.007",
-          "rationale": null,
-          "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
-        },
-        {
           "id": "AID-H-022.002",
           "rationale": null,
           "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
@@ -7629,22 +7111,7 @@
           "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
         },
         {
-          "id": "AID-H-024.002",
-          "rationale": null,
-          "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
-        },
-        {
-          "id": "AID-H-024.003",
-          "rationale": null,
-          "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
-        },
-        {
           "id": "AID-H-024.004",
-          "rationale": null,
-          "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
-        },
-        {
-          "id": "AID-H-025.001",
           "rationale": null,
           "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
         },
@@ -7662,11 +7129,6 @@
           "id": "AID-H-030.003",
           "rationale": null,
           "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools"
-        },
-        {
-          "id": "AID-H-030.004",
-          "rationale": "skill parsing and loader hardening reduce poisoned artifact preparation risk",
-          "item_raw": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools (skill parsing and loader hardening reduce poisoned artifact preparation risk)"
         },
         {
           "id": "AID-H-030.005",
@@ -7696,11 +7158,6 @@
       "item_locator": "AML.T0116 Autonomous Reconnaissance",
       "name": "Autonomous Reconnaissance",
       "controls": [
-        {
-          "id": "AID-M-001.005",
-          "rationale": "outside-in discovery closes the unknown exposed surface an autonomous agent would enumerate",
-          "item_raw": "AML.T0116 Autonomous Reconnaissance (outside-in discovery closes the unknown exposed surface an autonomous agent would enumerate)"
-        },
         {
           "id": "AID-DV-001",
           "rationale": "honeypot AI services absorb and record autonomous agent probing",
@@ -7930,16 +7387,6 @@
       "name": "AI Artifact Repository",
       "controls": [
         {
-          "id": "AID-H-003.002",
-          "rationale": "production consumes only attested bytes from an internal mirror and never polls public repositories",
-          "item_raw": "AML.T0120 AI Artifact Repository (production consumes only attested bytes from an internal mirror and never polls public repositories)"
-        },
-        {
-          "id": "AID-H-038.002",
-          "rationale": "repository pull and push operations on the serving runtime require explicit per-operation authorization",
-          "item_raw": "AML.T0120 AI Artifact Repository (repository pull and push operations on the serving runtime require explicit per-operation authorization)"
-        },
-        {
           "id": "AID-D-004.004",
           "rationale": "unexpected production DNS or egress to public model hubs surfaces repository dead-drop polling",
           "item_raw": "AML.T0120 AI Artifact Repository (unexpected production DNS or egress to public model hubs surfaces repository dead-drop polling)"
@@ -7976,11 +7423,6 @@
           "id": "AID-H-021.002",
           "rationale": "unsigned reconstructed configuration and tool manifests fail integrity verification at startup",
           "item_raw": "AML.T0121 AI Agent Environment Reconstruction (unsigned reconstructed configuration and tool manifests fail integrity verification at startup)"
-        },
-        {
-          "id": "AID-D-011.003",
-          "rationale": "replica, namespace, and image-lineage drift reveals an agent re-establishing execution environments",
-          "item_raw": "AML.T0121 AI Agent Environment Reconstruction (replica, namespace, and image-lineage drift reveals an agent re-establishing execution environments)"
         },
         {
           "id": "AID-I-004.006",
@@ -8099,11 +7541,6 @@
           "item_raw": "AML.T0123 Obfuscated Files or Information (content-derived type identification and polyglot rejection defeat disguised binary artifacts)"
         },
         {
-          "id": "AID-H-026.002",
-          "rationale": "fuzzed obfuscation and format-variant corpora harden the filter against disguised payloads",
-          "item_raw": "AML.T0123 Obfuscated Files or Information (fuzzed obfuscation and format-variant corpora harden the filter against disguised payloads)"
-        },
-        {
           "id": "AID-H-026.003",
           "rationale": "per-category coverage exposes filter weakness against obfuscation and encoding classes",
           "item_raw": "AML.T0123 Obfuscated Files or Information (per-category coverage exposes filter weakness against obfuscation and encoding classes)"
@@ -8137,11 +7574,6 @@
       "name": "Autonomous Attack Orchestration",
       "controls": [
         {
-          "id": "AID-H-004.003",
-          "rationale": "orchestrator assignments are accepted only from authenticated, authorized peers",
-          "item_raw": "AML.T0124 Autonomous Attack Orchestration (orchestrator assignments are accepted only from authenticated, authorized peers)"
-        },
-        {
           "id": "AID-H-017.006",
           "rationale": "bounded delegation depth and attenuated capabilities prevent an orchestrator from fanning out unbounded sub-agent work",
           "item_raw": "AML.T0124 Autonomous Attack Orchestration (bounded delegation depth and attenuated capabilities prevent an orchestrator from fanning out unbounded sub-agent work)"
@@ -8169,31 +7601,6 @@
       "item_locator": "AML.T0125 Create Account",
       "name": "Create Account",
       "controls": [
-        {
-          "id": "AID-M-009.003",
-          "rationale": "workload identities require a registered owner and sponsor before issuance",
-          "item_raw": "AML.T0125 Create Account (workload identities require a registered owner and sponsor before issuance)"
-        },
-        {
-          "id": "AID-H-004.001",
-          "rationale": "account-creation rights are confined to governed privileged roles",
-          "item_raw": "AML.T0125 Create Account (account-creation rights are confined to governed privileged roles)"
-        },
-        {
-          "id": "AID-D-005.006",
-          "rationale": "abnormal registration and credential churn in agent registries",
-          "item_raw": "AML.T0125 Create Account (abnormal registration and credential churn in agent registries)"
-        },
-        {
-          "id": "AID-D-011.004",
-          "rationale": "identity-provider issuance for unexpected workload principals is correlated with downstream activity",
-          "item_raw": "AML.T0125 Create Account (identity-provider issuance for unexpected workload principals is correlated with downstream activity)"
-        },
-        {
-          "id": "AID-D-016.001",
-          "rationale": "newly created agent identities surface against the baseline graph",
-          "item_raw": "AML.T0125 Create Account (newly created agent identities surface against the baseline graph)"
-        },
         {
           "id": "AID-E-001.003",
           "rationale": "rogue agent or workload principals are disabled at every authoritative control plane",
@@ -8370,11 +7777,6 @@
       "name": "Crafted AI Assistant Links",
       "controls": [
         {
-          "id": "AID-M-002.004",
-          "rationale": "link-prefill ancestry cannot count as an independent human evidence root for memory eligibility",
-          "item_raw": "AML.T0131 Crafted AI Assistant Links (link-prefill ancestry cannot count as an independent human evidence root for memory eligibility)"
-        },
-        {
           "id": "AID-H-002.002",
           "rationale": "external-link ingress disables automatic execution and preserves origin through exact-text confirmation",
           "item_raw": "AML.T0131 Crafted AI Assistant Links (external-link ingress disables automatic execution and preserves origin through exact-text confirmation)"
@@ -8416,6 +7818,11 @@
           "id": "AID-M-005.002",
           "rationale": "release gate denies public-exposure and permissive-access configuration before deployment",
           "item_raw": "AML.T0132 Misconfigured or Publicly Exposed AI Services (release gate denies public-exposure and permissive-access configuration before deployment)"
+        },
+        {
+          "id": "AID-H-003.005",
+          "rationale": "Pre-deployment IaC admission can reject public exposure or permissive access encoded in the AI service configuration under review.",
+          "item_raw": "AML.T0132 Misconfigured or Publicly Exposed AI Services (Pre-deployment IaC admission can reject public exposure or permissive access encoded in the AI service configuration under review.)"
         },
         {
           "id": "AID-H-004.002",
@@ -8711,8 +8118,8 @@
         },
         {
           "id": "AID-H-007.007",
-          "rationale": "the evaluated identity cannot modify signed harness mechanisms or independent evidence writers",
-          "item_raw": "AML.T0138 Indicator Removal (the evaluated identity cannot modify signed harness mechanisms or independent evidence writers)"
+          "rationale": "The evaluated workload cannot update protected evaluator results. Independently signed recomputation on the same frozen outputs can expose tampering with gate results that would otherwise conceal a failed evaluation.",
+          "item_raw": "AML.T0138 Indicator Removal (The evaluated workload cannot update protected evaluator results. Independently signed recomputation on the same frozen outputs can expose tampering with gate results that would otherwise conceal a failed evaluation.)"
         },
         {
           "id": "AID-H-021.004",
@@ -8723,6 +8130,11 @@
           "id": "AID-D-005.001",
           "rationale": "separate retention-locked log versions prevent silent deletion of collected security evidence",
           "item_raw": "AML.T0138 Indicator Removal (separate retention-locked log versions prevent silent deletion of collected security evidence)"
+        },
+        {
+          "id": "AID-D-005.010",
+          "rationale": "Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.",
+          "item_raw": "AML.T0138 Indicator Removal (Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.)"
         }
       ]
     },
@@ -8736,11 +8148,6 @@
           "id": "AID-H-004.001",
           "rationale": "human account authentication and privileged access lifecycle limit compromised AI-service user accounts; machine credentials belong to H-004.002",
           "item_raw": "AML.T0139 Compromise Accounts (human account authentication and privileged access lifecycle limit compromised AI-service user accounts; machine credentials belong to H-004.002)"
-        },
-        {
-          "id": "AID-H-004.002",
-          "rationale": "provider-native workload authentication and entry-point binding restrict compromised AI-service credential use outside its approved route",
-          "item_raw": "AML.T0139 Compromise Accounts (provider-native workload authentication and entry-point binding restrict compromised AI-service credential use outside its approved route)"
         },
         {
           "id": "AID-H-028.002",
@@ -8815,6 +8222,11 @@
           "id": "AID-D-004.001",
           "rationale": "complete signed startup-root inventories detect changed or newly added interpreter hooks and path configuration",
           "item_raw": "AML.T0142 Event Triggered Execution (complete signed startup-root inventories detect changed or newly added interpreter hooks and path configuration)"
+        },
+        {
+          "id": "AID-D-005.012",
+          "rationale": "writes to login, start-up, and scheduled-execution locations by an AI host's process tree are reported",
+          "item_raw": "AML.T0142 Event Triggered Execution (writes to login, start-up, and scheduled-execution locations by an AI host's process tree are reported)"
         },
         {
           "id": "AID-E-003.003",
@@ -8901,6 +8313,11 @@
           "item_raw": "AML.T0145 Poison AI Agent Learning Environment (independent behavioral promotion replay challenges policies learned from manipulated environments)"
         },
         {
+          "id": "AID-H-012.004",
+          "rationale": "An authenticated reward channel rejects forged, altered or replayed reward values before the learner updates its policy. It trusts the authorized producer.",
+          "item_raw": "AML.T0145 Poison AI Agent Learning Environment (An authenticated reward channel rejects forged, altered or replayed reward values before the learner updates its policy. It trusts the authorized producer.)"
+        },
+        {
           "id": "AID-H-012.005",
           "rationale": "optimizer separation and held-out independent evaluation challenge contaminated reward and verifier experience",
           "item_raw": "AML.T0145 Poison AI Agent Learning Environment (optimizer separation and held-out independent evaluation challenge contaminated reward and verifier experience)"
@@ -8914,6 +8331,558 @@
           "id": "AID-D-013",
           "rationale": "independent reward and trajectory comparisons reveal manipulated learning feedback and resulting policy behavior",
           "item_raw": "AML.T0145 Poison AI Agent Learning Environment (independent reward and trajectory comparisons reveal manipulated learning feedback and resulting policy behavior)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0147",
+      "item_locator": "AML.T0147 Poison AI Model",
+      "name": "Poison AI Model",
+      "controls": [
+        {
+          "id": "AID-M-002.002",
+          "rationale": "The training job stops when the input bytes differ from the independently protected digest of the approved dataset. Data poisoned before approval can still match.",
+          "item_raw": "AML.T0147 Poison AI Model (The training job stops when the input bytes differ from the independently protected digest of the approved dataset. Data poisoned before approval can still match.)"
+        },
+        {
+          "id": "AID-M-002.003",
+          "rationale": "A pre-training profile of the actual candidate records can block measured poisoning indicators before the training job consumes the dataset.",
+          "item_raw": "AML.T0147 Poison AI Model (A pre-training profile of the actual candidate records can block measured poisoning indicators before the training job consumes the dataset.)"
+        },
+        {
+          "id": "AID-H-002.001",
+          "rationale": "Training or fine-tuning intake removes or withholds records with policy-detected poison indicators before the learner consumes them.",
+          "item_raw": "AML.T0147 Poison AI Model (Training or fine-tuning intake removes or withholds records with policy-detected poison indicators before the learner consumes them.)"
+        },
+        {
+          "id": "AID-H-002.004",
+          "rationale": "Protected transformation code and replay on signed inputs can expose an unauthorized training-time transformation covered by the feature contract.",
+          "item_raw": "AML.T0147 Poison AI Model (Protected transformation code and replay on signed inputs can expose an unauthorized training-time transformation covered by the feature contract.)"
+        },
+        {
+          "id": "AID-H-002.005",
+          "rationale": "Label provenance, gold samples and disagreement checks can hold suspect supervision before it is used for training.",
+          "item_raw": "AML.T0147 Poison AI Model (Label provenance, gold samples and disagreement checks can hold suspect supervision before it is used for training.)"
+        },
+        {
+          "id": "AID-H-002.006",
+          "rationale": "Training against a frozen partition rejects unauthorized changes to its membership when those changes would steer what the model learns. The split check does not judge individual labels.",
+          "item_raw": "AML.T0147 Poison AI Model (Training against a frozen partition rejects unauthorized changes to its membership when those changes would steer what the model learns. The split check does not judge individual labels.)"
+        },
+        {
+          "id": "AID-H-003.001",
+          "rationale": "If a training job obtains its loss, sampling or transformation code from a third-party package, admission rejects package bytes that differ from the approved dependency. Originally approved malicious code remains possible.",
+          "item_raw": "AML.T0147 Poison AI Model (If a training job obtains its loss, sampling or transformation code from a third-party package, admission rejects package bytes that differ from the approved dependency. Originally approved malicious code remains possible.)"
+        },
+        {
+          "id": "AID-H-003.003",
+          "rationale": "An external training dataset must match the approved publisher and immutable manifest before entering the training supply chain. A trusted supplier can still deliver harmful original records.",
+          "item_raw": "AML.T0147 Poison AI Model (An external training dataset must match the approved publisher and immutable manifest before entering the training supply chain. A trusted supplier can still deliver harmful original records.)"
+        },
+        {
+          "id": "AID-H-003.007",
+          "rationale": "Before promotion, the release owner exercises the actual base-model and adapter combination against enrolled behavioral cases and blocks a failing combination. Triggers outside the test set can survive.",
+          "item_raw": "AML.T0147 Poison AI Model (Before promotion, the release owner exercises the actual base-model and adapter combination against enrolled behavioral cases and blocks a failing combination. Triggers outside the test set can survive.)"
+        },
+        {
+          "id": "AID-H-007.001",
+          "rationale": "Isolated training identities and restricted write access limit who can change the training code or configuration consumed by the job.",
+          "item_raw": "AML.T0147 Poison AI Model (Isolated training identities and restricted write access limit who can change the training code or configuration consumed by the job.)"
+        },
+        {
+          "id": "AID-H-007.002",
+          "rationale": "Training instrumentation can halt a job on observed policy-violating loss or gradient behavior caused by tampered training operations.",
+          "item_raw": "AML.T0147 Poison AI Model (Training instrumentation can halt a job on observed policy-violating loss or gradient behavior caused by tampered training operations.)"
+        },
+        {
+          "id": "AID-H-007.003",
+          "rationale": "Independent reruns from an approved run record can reveal a changed operation or dependency when it changes the measured result.",
+          "item_raw": "AML.T0147 Poison AI Model (Independent reruns from an approved run record can reveal a changed operation or dependency when it changes the measured result.)"
+        },
+        {
+          "id": "AID-H-007.005",
+          "rationale": "Pre/post fine-tuning evaluation can block candidates with measured safety erosion on the covered holdouts. It does not identify how training was manipulated.",
+          "item_raw": "AML.T0147 Poison AI Model (Pre/post fine-tuning evaluation can block candidates with measured safety erosion on the covered holdouts. It does not identify how training was manipulated.)"
+        },
+        {
+          "id": "AID-H-008.002",
+          "rationale": "Byzantine-robust aggregation filters or down-weights anomalous client updates before they affect the shared model, subject to its participant assumptions.",
+          "item_raw": "AML.T0147 Poison AI Model (Byzantine-robust aggregation filters or down-weights anomalous client updates before they affect the shared model, subject to its participant assumptions.)"
+        },
+        {
+          "id": "AID-H-008.003",
+          "rationale": "Round admission rejects updates from unregistered, revoked or impersonated participants. An enrolled client can still submit a malicious update.",
+          "item_raw": "AML.T0147 Poison AI Model (Round admission rejects updates from unregistered, revoked or impersonated participants. An enrolled client can still submit a malicious update.)"
+        },
+        {
+          "id": "AID-H-011.001",
+          "rationale": "Pre-training graph sanitization filters or down-weights suspicious edges and nodes before a GNN learns from them.",
+          "item_raw": "AML.T0147 Poison AI Model (Pre-training graph sanitization filters or down-weights suspicious edges and nodes before a GNN learns from them.)"
+        },
+        {
+          "id": "AID-H-011.002",
+          "rationale": "Robust aggregation and training-time edge weighting reduce the measured influence of malicious training-graph perturbations inside the validated budget.",
+          "item_raw": "AML.T0147 Poison AI Model (Robust aggregation and training-time edge weighting reduce the measured influence of malicious training-graph perturbations inside the validated budget.)"
+        },
+        {
+          "id": "AID-H-012.002",
+          "rationale": "Preference-data provenance, isolated splits and adversarial holdouts test the learned reward signal before poisoned supervision can steer downstream learning.",
+          "item_raw": "AML.T0147 Poison AI Model (Preference-data provenance, isolated splits and adversarial holdouts test the learned reward signal before poisoned supervision can steer downstream learning.)"
+        },
+        {
+          "id": "AID-H-012.004",
+          "rationale": "An authenticated reward channel rejects forged, altered or replayed reward values before the learner updates its policy. It trusts the authorized producer.",
+          "item_raw": "AML.T0147 Poison AI Model (An authenticated reward channel rejects forged, altered or replayed reward values before the learner updates its policy. It trusts the authorized producer.)"
+        },
+        {
+          "id": "AID-H-026.001",
+          "rationale": "For a retrained AI detector, reviewed error records and per-category sampling caps restrict which externally influenced examples can change the next model.",
+          "item_raw": "AML.T0147 Poison AI Model (For a retrained AI detector, reviewed error records and per-category sampling caps restrict which externally influenced examples can change the next model.)"
+        },
+        {
+          "id": "AID-H-029.002",
+          "rationale": "A policy hook at the actual training ingress rejects records from denied sources or scopes before incorporation. Authorized records can still contain poison.",
+          "item_raw": "AML.T0147 Poison AI Model (A policy hook at the actual training ingress rejects records from denied sources or scopes before incorporation. Authorized records can still contain poison.)"
+        },
+        {
+          "id": "AID-D-012.001",
+          "rationale": "A paired held-out trigger test can expose a learned backdoor in the candidate GNN for the specific tested triggers. It cannot identify its insertion route.",
+          "item_raw": "AML.T0147 Poison AI Model (A paired held-out trigger test can expose a learned backdoor in the candidate GNN for the specific tested triggers. It cannot identify its insertion route.)"
+        },
+        {
+          "id": "AID-D-013",
+          "rationale": "Independent reward and task-success measurements can flag tampered reward computation or delivery that changes the training signal.",
+          "item_raw": "AML.T0147 Poison AI Model (Independent reward and task-success measurements can flag tampered reward computation or delivery that changes the training signal.)"
+        },
+        {
+          "id": "AID-I-006",
+          "rationale": "The coordinator excludes updates from a confirmed quarantined participant at the selection and ingestion boundaries of later rounds.",
+          "item_raw": "AML.T0147 Poison AI Model (The coordinator excludes updates from a confirmed quarantined participant at the selection and ingestion boundaries of later rounds.)"
+        },
+        {
+          "id": "AID-E-003.001",
+          "rationale": "Quarantining the confirmed compromised model digest blocks further use of a model known to have learned malicious behavior.",
+          "item_raw": "AML.T0147 Poison AI Model (Quarantining the confirmed compromised model digest blocks further use of a model known to have learned malicious behavior.)"
+        },
+        {
+          "id": "AID-E-003.002",
+          "rationale": "Evicting confirmed poisoned records from the training source prevents their future reuse. Already learned behavior needs model remediation.",
+          "item_raw": "AML.T0147 Poison AI Model (Evicting confirmed poisoned records from the training source prevents their future reuse. Already learned behavior needs model remediation.)"
+        },
+        {
+          "id": "AID-E-003.005",
+          "rationale": "Removing a confirmed poisoned adapter and its derivative deployment artifacts cuts off further use of the learned behavior at those attachment points.",
+          "item_raw": "AML.T0147 Poison AI Model (Removing a confirmed poisoned adapter and its derivative deployment artifacts cuts off further use of the learned behavior at those attachment points.)"
+        },
+        {
+          "id": "AID-R-001.001",
+          "rationale": "Serving a validated pre-incident release removes the trained behavior of the affected version when a suitable clean checkpoint exists.",
+          "item_raw": "AML.T0147 Poison AI Model (Serving a validated pre-incident release removes the trained behavior of the affected version when a suitable clean checkpoint exists.)"
+        },
+        {
+          "id": "AID-R-001.002",
+          "rationale": "A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.",
+          "item_raw": "AML.T0147 Poison AI Model (A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.)"
+        },
+        {
+          "id": "AID-R-002",
+          "rationale": "After incident responders identify contaminated training data, recovery restores a trusted source and verifies it before it can feed another training run. A model already trained on the data needs separate remediation.",
+          "item_raw": "AML.T0147 Poison AI Model (After incident responders identify contaminated training data, recovery restores a trusted source and verifies it before it can feed another training run. A model already trained on the data needs separate remediation.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0147.000",
+      "item_locator": "AML.T0147.000 Poison AI Model: Training on Poisoned Data",
+      "name": "Poison AI Model: Training on Poisoned Data",
+      "controls": [
+        {
+          "id": "AID-M-002.002",
+          "rationale": "Hashing the actual training input before use rejects a poisoned replacement of an approved dataset. The expected digest must be protected separately from the supplied data.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Hashing the actual training input before use rejects a poisoned replacement of an approved dataset. The expected digest must be protected separately from the supplied data.)"
+        },
+        {
+          "id": "AID-M-002.003",
+          "rationale": "A pre-training profile of the actual candidate records can block measured poisoning indicators before the training job consumes the dataset.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (A pre-training profile of the actual candidate records can block measured poisoning indicators before the training job consumes the dataset.)"
+        },
+        {
+          "id": "AID-H-002.001",
+          "rationale": "Training or fine-tuning intake removes or withholds records with policy-detected poison indicators before the learner consumes them.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Training or fine-tuning intake removes or withholds records with policy-detected poison indicators before the learner consumes them.)"
+        },
+        {
+          "id": "AID-H-002.005",
+          "rationale": "Label provenance, gold samples and disagreement checks can hold suspect supervision before it is used for training.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Label provenance, gold samples and disagreement checks can hold suspect supervision before it is used for training.)"
+        },
+        {
+          "id": "AID-H-003.003",
+          "rationale": "The dataset intake gate rejects an unauthorized source or changed training-data files against the signed manifest before they can enter the training corpus.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (The dataset intake gate rejects an unauthorized source or changed training-data files against the signed manifest before they can enter the training corpus.)"
+        },
+        {
+          "id": "AID-H-011.001",
+          "rationale": "Pre-training graph sanitization filters or down-weights suspicious edges and nodes before a GNN learns from them.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Pre-training graph sanitization filters or down-weights suspicious edges and nodes before a GNN learns from them.)"
+        },
+        {
+          "id": "AID-H-011.002",
+          "rationale": "Robust aggregation and training-time edge weighting reduce the measured influence of malicious training-graph perturbations inside the validated budget.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Robust aggregation and training-time edge weighting reduce the measured influence of malicious training-graph perturbations inside the validated budget.)"
+        },
+        {
+          "id": "AID-H-012.002",
+          "rationale": "Preference-data provenance, isolated splits and adversarial holdouts test the learned reward signal before poisoned supervision can steer downstream learning.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Preference-data provenance, isolated splits and adversarial holdouts test the learned reward signal before poisoned supervision can steer downstream learning.)"
+        },
+        {
+          "id": "AID-H-012.004",
+          "rationale": "For a learner that consumes externally computed feedback as training data, message authentication, freshness and replay checks reject substituted reward values. The authorized reward producer remains trusted.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (For a learner that consumes externally computed feedback as training data, message authentication, freshness and replay checks reject substituted reward values. The authorized reward producer remains trusted.)"
+        },
+        {
+          "id": "AID-H-026.001",
+          "rationale": "When detector feedback becomes a training set, the coordinator filters ineligible records and caps each reviewed category before training. Admitted malicious examples may still influence the model.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (When detector feedback becomes a training set, the coordinator filters ineligible records and caps each reviewed category before training. Admitted malicious examples may still influence the model.)"
+        },
+        {
+          "id": "AID-H-029.002",
+          "rationale": "A policy hook at the actual training ingress rejects records from denied sources or scopes before incorporation. Authorized records can still contain poison.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (A policy hook at the actual training ingress rejects records from denied sources or scopes before incorporation. Authorized records can still contain poison.)"
+        },
+        {
+          "id": "AID-D-004.001",
+          "rationale": "If the candidate snapshot contains the dataset proposed for training, independent re-verification flags substituted or modified input files against the protected approved inventory before release to the training job.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (If the candidate snapshot contains the dataset proposed for training, independent re-verification flags substituted or modified input files against the protected approved inventory before release to the training job.)"
+        },
+        {
+          "id": "AID-E-003.002",
+          "rationale": "Evicting confirmed poisoned records from the training source prevents their future reuse. Already learned behavior needs model remediation.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Evicting confirmed poisoned records from the training source prevents their future reuse. Already learned behavior needs model remediation.)"
+        },
+        {
+          "id": "AID-R-001.002",
+          "rationale": "A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.)"
+        },
+        {
+          "id": "AID-R-002",
+          "rationale": "Restoring or deterministically repairing the affected records and blocking reuse until validation prevents the identified poisoned corpus from being used again.",
+          "item_raw": "AML.T0147.000 Poison AI Model: Training on Poisoned Data (Restoring or deterministically repairing the affected records and blocking reuse until validation prevents the identified poisoned corpus from being used again.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0147.001",
+      "item_locator": "AML.T0147.001 Poison AI Model: Training Process Tampering",
+      "name": "Poison AI Model: Training Process Tampering",
+      "controls": [
+        {
+          "id": "AID-H-002.004",
+          "rationale": "Protected transformation code and replay on signed inputs can expose an unauthorized training-time transformation covered by the feature contract.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (Protected transformation code and replay on signed inputs can expose an unauthorized training-time transformation covered by the feature contract.)"
+        },
+        {
+          "id": "AID-H-002.006",
+          "rationale": "The training job checks the frozen split identity and denies unauthorized partition access or changes to which examples may be trained on. Changes within the optimizer or sampler may require other checks.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (The training job checks the frozen split identity and denies unauthorized partition access or changes to which examples may be trained on. Changes within the optimizer or sampler may require other checks.)"
+        },
+        {
+          "id": "AID-H-003.001",
+          "rationale": "When a third-party dependency implements training logic, the build admits only the approved, digest-locked package. This blocks substitution of the code that the training job will execute.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (When a third-party dependency implements training logic, the build admits only the approved, digest-locked package. This blocks substitution of the code that the training job will execute.)"
+        },
+        {
+          "id": "AID-H-007.001",
+          "rationale": "Isolated training identities and restricted write access limit who can change the training code or configuration consumed by the job.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (Isolated training identities and restricted write access limit who can change the training code or configuration consumed by the job.)"
+        },
+        {
+          "id": "AID-H-007.002",
+          "rationale": "Training instrumentation can halt a job on observed policy-violating loss or gradient behavior caused by tampered training operations.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (Training instrumentation can halt a job on observed policy-violating loss or gradient behavior caused by tampered training operations.)"
+        },
+        {
+          "id": "AID-H-007.003",
+          "rationale": "Independent reruns from an approved run record can reveal a changed operation or dependency when it changes the measured result.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (Independent reruns from an approved run record can reveal a changed operation or dependency when it changes the measured result.)"
+        },
+        {
+          "id": "AID-D-013",
+          "rationale": "Independent reward and task-success measurements can flag tampered reward computation or delivery that changes the training signal.",
+          "item_raw": "AML.T0147.001 Poison AI Model: Training Process Tampering (Independent reward and task-success measurements can flag tampered reward computation or delivery that changes the training signal.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0147.002",
+      "item_locator": "AML.T0147.002 Poison AI Model: Model Update Poisoning",
+      "name": "Poison AI Model: Model Update Poisoning",
+      "controls": [
+        {
+          "id": "AID-H-008.002",
+          "rationale": "Byzantine-robust aggregation filters or down-weights anomalous client updates before they affect the shared model, subject to its participant assumptions.",
+          "item_raw": "AML.T0147.002 Poison AI Model: Model Update Poisoning (Byzantine-robust aggregation filters or down-weights anomalous client updates before they affect the shared model, subject to its participant assumptions.)"
+        },
+        {
+          "id": "AID-H-008.003",
+          "rationale": "Round admission rejects updates from unregistered, revoked or impersonated participants. An enrolled client can still submit a malicious update.",
+          "item_raw": "AML.T0147.002 Poison AI Model: Model Update Poisoning (Round admission rejects updates from unregistered, revoked or impersonated participants. An enrolled client can still submit a malicious update.)"
+        },
+        {
+          "id": "AID-I-006",
+          "rationale": "The coordinator excludes updates from a confirmed quarantined participant at the selection and ingestion boundaries of later rounds.",
+          "item_raw": "AML.T0147.002 Poison AI Model: Model Update Poisoning (The coordinator excludes updates from a confirmed quarantined participant at the selection and ingestion boundaries of later rounds.)"
+        },
+        {
+          "id": "AID-R-001.002",
+          "rationale": "A federated recovery run starts from a trusted checkpoint and recomputes dependent rounds with the authorized retained participants. It can replace the affected model only with sufficient clean inputs, recorded exclusions and independent validation.",
+          "item_raw": "AML.T0147.002 Poison AI Model: Model Update Poisoning (A federated recovery run starts from a trusted checkpoint and recomputes dependent rounds with the authorized retained participants. It can replace the affected model only with sufficient clean inputs, recorded exclusions and independent validation.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0148",
+      "item_locator": "AML.T0148 Embed Malicious Code in AI Artifacts",
+      "name": "Embed Malicious Code in AI Artifacts",
+      "controls": [
+        {
+          "id": "AID-M-002.002",
+          "rationale": "Verification covers the signed model file tree, including loader-visible configuration, and hands those same protected bytes to admission. Code inserted after approval changes the digest.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Verification covers the signed model file tree, including loader-visible configuration, and hands those same protected bytes to admission. Code inserted after approval changes the digest.)"
+        },
+        {
+          "id": "AID-M-002.005",
+          "rationale": "At archive restoration, the verifier rehashes the actual model against its trusted signed history. This detects executable changes introduced after archival approval before the recovered object is released.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (At archive restoration, the verifier rehashes the actual model against its trusted signed history. This detects executable changes introduced after archival approval before the recovered object is released.)"
+        },
+        {
+          "id": "AID-H-002.009",
+          "rationale": "The dataset parser gate denies dangerous serialized features on the specific preview, training or ingestion route that would interpret them.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (The dataset parser gate denies dangerous serialized features on the specific preview, training or ingestion route that would interpret them.)"
+        },
+        {
+          "id": "AID-H-003.002",
+          "rationale": "The release and load gate refuses unsafe formats, loaders or missing scan evidence for the exact captured artifact.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (The release and load gate refuses unsafe formats, loaders or missing scan evidence for the exact captured artifact.)"
+        },
+        {
+          "id": "AID-H-003.006",
+          "rationale": "The verifier parses the actual weights and checks ONNX operators, external tensors and permitted loader flags. The release gate must enforce that verdict on the same captured model bytes.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (The verifier parses the actual weights and checks ONNX operators, external tensors and permitted loader flags. The release gate must enforce that verdict on the same captured model bytes.)"
+        },
+        {
+          "id": "AID-H-003.007",
+          "rationale": "In the enrolled LoRA path, a trusted local configuration accepts only parsed safetensors weights bound to the approved adapter and base model. The worker never invokes package-supplied loader code.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (In the enrolled LoRA path, a trusted local configuration accepts only parsed safetensors weights bound to the approved adapter and base model. The worker never invokes package-supplied loader code.)"
+        },
+        {
+          "id": "AID-H-003.009",
+          "rationale": "Before model import, the scanner inspects loader-relevant members under the enrolled format profile. Findings or incomplete coverage of a required member block release of that artifact.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Before model import, the scanner inspects loader-relevant members under the enrolled format profile. Findings or incomplete coverage of a required member block release of that artifact.)"
+        },
+        {
+          "id": "AID-H-030.004",
+          "rationale": "For an AI agent skill package, the loader parses manifest metadata as bounded data before admission. Executable constructors or package-defined parser hooks cannot run on that path.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (For an AI agent skill package, the loader parses manifest metadata as bounded data before admission. Executable constructors or package-defined parser hooks cannot run on that path.)"
+        },
+        {
+          "id": "AID-D-004.001",
+          "rationale": "An independent digest comparison detects changes made to a model file after a trusted baseline was recorded. It cannot classify malicious original bytes.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (An independent digest comparison detects changes made to a model file after a trusted baseline was recorded. It cannot classify malicious original bytes.)"
+        },
+        {
+          "id": "AID-D-004.008",
+          "rationale": "When a payload loads a file-backed executable hook into inference, the monitor can flag an unexpected mapped file. It cannot observe arbitrary changes to resident tensors or anonymous code.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (When a payload loads a file-backed executable hook into inference, the monitor can flag an unexpected mapped file. It cannot observe arbitrary changes to resident tensors or anonymous code.)"
+        },
+        {
+          "id": "AID-D-005.012",
+          "rationale": "When loading an AI artifact starts a child process or writes a monitored persistence location, host telemetry attributes that event to the managed AI process tree. In-process execution without either event is outside this detector.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (When loading an AI artifact starts a child process or writes a monitored persistence location, host telemetry attributes that event to the managed AI process tree. In-process execution without either event is outside this detector.)"
+        },
+        {
+          "id": "AID-I-001.002",
+          "rationale": "Running the untrusted artifact loader inside a configured workload sandbox limits the host resources an executing embedded payload can reach.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Running the untrusted artifact loader inside a configured workload sandbox limits the host resources an executing embedded payload can reach.)"
+        },
+        {
+          "id": "AID-I-001.005",
+          "rationale": "Isolated detonation records actions of an embedded payload if it executes on the exercised loader path.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Isolated detonation records actions of an embedded payload if it executes on the exercised loader path.)"
+        },
+        {
+          "id": "AID-I-007",
+          "rationale": "When a browser executes model-supplied content, a sandboxed iframe or a WASM runtime with restricted host imports can contain the effects of embedded code. A worker thread by itself does not establish that boundary.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (When a browser executes model-supplied content, a sandboxed iframe or a WASM runtime with restricted host imports can contain the effects of embedded code. A worker thread by itself does not establish that boundary.)"
+        },
+        {
+          "id": "AID-E-003.001",
+          "rationale": "When a whole-model artifact is confirmed to contain executable payload content, quarantine makes that exact digest ineligible for serving and checks its active routes.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (When a whole-model artifact is confirmed to contain executable payload content, quarantine makes that exact digest ineligible for serving and checks its active routes.)"
+        },
+        {
+          "id": "AID-E-003.003",
+          "rationale": "Eviction removes confirmed executable payloads in identified deployable components and reconciles their loaded instances and authoritative sources.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Eviction removes confirmed executable payloads in identified deployable components and reconciles their loaded instances and authoritative sources.)"
+        },
+        {
+          "id": "AID-E-003.005",
+          "rationale": "Eviction removes the identified payload-bearing adapter and its identified derivatives from attachment and source locations.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Eviction removes the identified payload-bearing adapter and its identified derivatives from attachment and source locations.)"
+        },
+        {
+          "id": "AID-R-001.001",
+          "rationale": "Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.",
+          "item_raw": "AML.T0148 Embed Malicious Code in AI Artifacts (Post-incident rollback cuts serving over to a verified clean release and checks that the affected model is absent from the scoped serving population.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0149",
+      "item_locator": "AML.T0149 Manipulate AI Model at Runtime",
+      "name": "Manipulate AI Model at Runtime",
+      "controls": [
+        {
+          "id": "AID-H-009.005",
+          "rationale": "In a supported confidential VM with whole assigned GPUs, platform verification and workload-bound key release protect active model state from the untrusted host or another tenant. Software trusted inside the guest can still change it.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (In a supported confidential VM with whole assigned GPUs, platform verification and workload-bound key release protect active model state from the untrusted host or another tenant. Software trusted inside the guest can still change it.)"
+        },
+        {
+          "id": "AID-H-038.002",
+          "rationale": "The service selects approved inference extensions before import and authorizes state-changing operations such as live adapter loading. This limits unapproved changes to model computation through those paths. Direct process or GPU memory writes are outside this gate.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (The service selects approved inference extensions before import and authorizes state-changing operations such as live adapter loading. This limits unapproved changes to model computation through those paths. Direct process or GPU memory writes are outside this gate.)"
+        },
+        {
+          "id": "AID-D-004.008",
+          "rationale": "When a payload loads a file-backed executable hook into inference, the monitor can flag an unexpected mapped file. It cannot observe arbitrary changes to resident tensors or anonymous code.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (When a payload loads a file-backed executable hook into inference, the monitor can flag an unexpected mapped file. It cannot observe arbitrary changes to resident tensors or anonymous code.)"
+        },
+        {
+          "id": "AID-E-002",
+          "rationale": "Termination of the confirmed altered inference process and revocation of its execution lease stop that instance from serving subsequent requests.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (Termination of the confirmed altered inference process and revocation of its execution lease stop that instance from serving subsequent requests.)"
+        },
+        {
+          "id": "AID-E-003.003",
+          "rationale": "For an identified file-backed hook that alters inference, eviction removes its deployable source and reconciles or replaces every affected running instance. Memory-only edits require another response.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (For an identified file-backed hook that alters inference, eviction removes its deployable source and reconciles or replaces every affected running instance. Memory-only edits require another response.)"
+        },
+        {
+          "id": "AID-E-003.005",
+          "rationale": "When a malicious adapter has been attached to a live model, eviction detaches it, blocks reattachment and checks the effective adapter state of the affected serving workers.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (When a malicious adapter has been attached to a live model, eviction detaches it, blocks reattachment and checks the effective adapter state of the affected serving workers.)"
+        },
+        {
+          "id": "AID-R-001.001",
+          "rationale": "Restoration brings up trusted replacement workers with the approved adapter attachment set and reads back live serving state before routing traffic. This covers identified runtime adapter changes.",
+          "item_raw": "AML.T0149 Manipulate AI Model at Runtime (Restoration brings up trusted replacement workers with the approved adapter attachment set and reads back live serving state before routing traffic. This covers identified runtime adapter changes.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0150",
+      "item_locator": "AML.T0150 Analyze AI Side Channels",
+      "name": "Analyze AI Side Channels",
+      "controls": [
+        {
+          "id": "AID-H-006.002",
+          "rationale": "Full-response release removes incremental token-length observations on a hop that delivers the completed response. For an approved live display, equal-byte padding of checked events limits per-event length leakage when verified through the client-facing edge. Event count, timing, total traffic and upstream links can still reveal information.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (Full-response release removes incremental token-length observations on a hop that delivers the completed response. For an approved live display, equal-byte padding of checked events limits per-event length leakage when verified through the client-facing edge. Event count, timing, total traffic and upstream links can still reveal information.)"
+        },
+        {
+          "id": "AID-H-009.004",
+          "rationale": "Verified whole-GPU exclusivity prevents another tenant from concurrently probing that accelerator. A partition or time slice does not establish physical exclusivity.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (Verified whole-GPU exclusivity prevents another tenant from concurrently probing that accelerator. A partition or time slice does not establish physical exclusivity.)"
+        },
+        {
+          "id": "AID-H-027",
+          "rationale": "The inference-cache release test measures cross-context hit/miss timing and requires a cache or timing-policy change when that specific signal exceeds policy.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (The inference-cache release test measures cross-context hit/miss timing and requires a cache or timing-policy change when that specific signal exceeds policy.)"
+        },
+        {
+          "id": "AID-H-032.001",
+          "rationale": "When routing requires verified physically dedicated inference hardware, it excludes a concurrent co-tenant from the covered device. Reserved throughput alone does not establish that placement.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (When routing requires verified physically dedicated inference hardware, it excludes a concurrent co-tenant from the covered device. Reserved throughput alone does not establish that placement.)"
+        },
+        {
+          "id": "AID-H-032.002",
+          "rationale": "Tenant-scoped serving pools and cache reuse restrictions remove the tested cross-tenant shared-state timing path when the isolation gate would otherwise fail.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (Tenant-scoped serving pools and cache reuse restrictions remove the tested cross-tenant shared-state timing path when the isolation gate would otherwise fail.)"
+        },
+        {
+          "id": "AID-H-032.003",
+          "rationale": "Restricting access to performance counters, profiling and traces removes those diagnostic observations from unauthorized inference tenants.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (Restricting access to performance counters, profiling and traces removes those diagnostic observations from unauthorized inference tenants.)"
+        },
+        {
+          "id": "AID-H-032.004",
+          "rationale": "External placement admission checks which observation path the provider actually closes, such as tenant access to profiling counters or concurrent use of a physical GPU. A throughput reservation alone cannot establish either property.",
+          "item_raw": "AML.T0150 Analyze AI Side Channels (External placement admission checks which observation path the provider actually closes, such as tenant access to profiling counters or concurrent use of a physical GPU. A throughput reservation alone cannot establish either property.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0151",
+      "item_locator": "AML.T0151 Induce Hardware Faults",
+      "name": "Induce Hardware Faults",
+      "controls": [
+        {
+          "id": "AID-H-003.004",
+          "rationale": "For the enrolled GPU fault profile, admission verifies active and next-boot SYS-ECC on supported devices. A separate host DMA isolation profile can limit host memory access following a GPU fault on compatible platforms. For supported edge devices, admission can withhold service after a defined fault test of an AI security-critical operation fails. Uncorrectable GPU memory faults remain possible.",
+          "item_raw": "AML.T0151 Induce Hardware Faults (For the enrolled GPU fault profile, admission verifies active and next-boot SYS-ECC on supported devices. A separate host DMA isolation profile can limit host memory access following a GPU fault on compatible platforms. For supported edge devices, admission can withhold service after a defined fault test of an AI security-critical operation fails. Uncorrectable GPU memory faults remain possible.)"
+        },
+        {
+          "id": "AID-H-009.004",
+          "rationale": "Enforcing whole-GPU exclusivity for a workload excludes a hostile co-tenant that needs concurrent execution on that physical accelerator to induce a fault. Local or physical fault sources remain possible.",
+          "item_raw": "AML.T0151 Induce Hardware Faults (Enforcing whole-GPU exclusivity for a workload excludes a hostile co-tenant that needs concurrent execution on that physical accelerator to induce a fault. Local or physical fault sources remain possible.)"
+        },
+        {
+          "id": "AID-H-032.001",
+          "rationale": "For protected inference workloads, admission to verified tenant-exclusive physical GPUs blocks fault induction that requires a malicious co-tenant on the same card. The scheduler or provider must confirm actual placement, including failover.",
+          "item_raw": "AML.T0151 Induce Hardware Faults (For protected inference workloads, admission to verified tenant-exclusive physical GPUs blocks fault induction that requires a malicious co-tenant on the same card. The scheduler or provider must confirm actual placement, including failover.)"
+        },
+        {
+          "id": "AID-D-005.005",
+          "rationale": "For supported inference GPUs, hardware-reported ECC error deltas and row-remapping events can reveal the effects of induced memory faults. The signal warrants investigation and does not identify the cause.",
+          "item_raw": "AML.T0151 Induce Hardware Faults (For supported inference GPUs, hardware-reported ECC error deltas and row-remapping events can reveal the effects of induced memory faults. The signal warrants investigation and does not identify the cause.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0153",
+      "item_locator": "AML.T0153 Collect Data from Accelerator Memory",
+      "name": "Collect Data from Accelerator Memory",
+      "controls": [
+        {
+          "id": "AID-H-009.002",
+          "rationale": "For an accelerator affected by a vendor-documented disclosure, deployment verifies the installed fix and any required isolation or clearing mode on the device or partition. A driver version alone cannot establish that an opt-in mitigation is active.",
+          "item_raw": "AML.T0153 Collect Data from Accelerator Memory (For an accelerator affected by a vendor-documented disclosure, deployment verifies the installed fix and any required isolation or clearing mode on the device or partition. A driver version alone cannot establish that an opt-in mitigation is active.)"
+        },
+        {
+          "id": "AID-H-009.004",
+          "rationale": "Before assigning the accelerator to another tenant, the platform requires a supported cleanup operation that covers the affected device memory. A worker exit, partition label or allocator cleanup alone cannot establish clearance.",
+          "item_raw": "AML.T0153 Collect Data from Accelerator Memory (Before assigning the accelerator to another tenant, the platform requires a supported cleanup operation that covers the affected device memory. A worker exit, partition label or allocator cleanup alone cannot establish clearance.)"
+        },
+        {
+          "id": "AID-H-009.005",
+          "rationale": "For a supported confidential inference VM, whole-GPU assignment, verified CPU and GPU state and key release to the approved workload restrict an untrusted host or another tenant from reading live GPU state. Cleanup on reassignment is a separate device-lifecycle control.",
+          "item_raw": "AML.T0153 Collect Data from Accelerator Memory (For a supported confidential inference VM, whole-GPU assignment, verified CPU and GPU state and key release to the approved workload restrict an untrusted host or another tenant from reading live GPU state. Cleanup on reassignment is a separate device-lifecycle control.)"
+        },
+        {
+          "id": "AID-H-032.001",
+          "rationale": "When every serving route uses verified physically dedicated GPUs, a concurrent untrusted tenant cannot read inference memory from that same device. Sequential reuse still needs device-lifecycle cleanup.",
+          "item_raw": "AML.T0153 Collect Data from Accelerator Memory (When every serving route uses verified physically dedicated GPUs, a concurrent untrusted tenant cannot read inference memory from that same device. Sequential reuse still needs device-lifecycle cleanup.)"
         }
       ]
     },
@@ -9713,6 +9682,11 @@
           "id": "AID-H-004.007",
           "rationale": "event-initiated runs retain bounded initiating authority instead of inheriting unrestricted maker credentials",
           "item_raw": "LLM03:2026 Excessive Agency (event-initiated runs retain bounded initiating authority instead of inheriting unrestricted maker credentials)"
+        },
+        {
+          "id": "AID-H-004.008",
+          "rationale": "each agent identity holds only the downstream permissions its workflow uses",
+          "item_raw": "LLM03:2026 Excessive Agency (each agent identity holds only the downstream permissions its workflow uses)"
         },
         {
           "id": "AID-H-007.005",
@@ -12695,6 +12669,11 @@
           "item_raw": "ASI03:2026 Identity and Privilege Abuse"
         },
         {
+          "id": "AID-H-004.008",
+          "rationale": null,
+          "item_raw": "ASI03:2026 Identity and Privilege Abuse"
+        },
+        {
           "id": "AID-H-017.002",
           "rationale": null,
           "item_raw": "ASI03:2026 Identity and Privilege Abuse"
@@ -13203,6 +13182,11 @@
           "item_raw": "ASI04:2026 Agentic Supply Chain Vulnerabilities (registry poisoning compromises agent supply chain)"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": "host telemetry shows what a compromised extension, plugin, or MCP server does after it is loaded",
+          "item_raw": "ASI04:2026 Agentic Supply Chain Vulnerabilities (host telemetry shows what a compromised extension, plugin, or MCP server does after it is loaded)"
+        },
+        {
           "id": "AID-D-011.003",
           "rationale": "image-lineage drift reveals unapproved registered-agent code",
           "item_raw": "ASI04:2026 Agentic Supply Chain Vulnerabilities (image-lineage drift reveals unapproved registered-agent code)"
@@ -13411,6 +13395,11 @@
           "item_raw": "ASI05:2026 Unexpected Code Execution (RCE)"
         },
         {
+          "id": "AID-D-005.012",
+          "rationale": null,
+          "item_raw": "ASI05:2026 Unexpected Code Execution (RCE)"
+        },
+        {
           "id": "AID-I-001.001",
           "rationale": null,
           "item_raw": "ASI05:2026 Unexpected Code Execution (RCE)"
@@ -13467,6 +13456,11 @@
           "id": "AID-M-002.004",
           "rationale": null,
           "item_raw": "ASI06:2026 Memory & Context Poisoning"
+        },
+        {
+          "id": "AID-H-004.008",
+          "rationale": "one agent's credential cannot write into another agent's memory store",
+          "item_raw": "ASI06:2026 Memory & Context Poisoning (one agent's credential cannot write into another agent's memory store)"
         },
         {
           "id": "AID-H-017.004",

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { aidefendData } from '../main.js';
 import { aidefendVersion } from '../aidefend-intro.js';
-import { techniquePath, protectCodeBlocks } from '../js/technique-page.js';
+import { techniquePath, protectCodeBlocks, readSiteRoute } from '../js/technique-page.js';
 
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const escapeText = value => escapeHtml(value).replace(/&amp;((?:#\d+|#x[\da-f]+|[a-z][a-z\d]+);)/gi, '&$1');
@@ -23,6 +23,14 @@ export function readableHtml(value) {
             if (closing) return '</a>';
             const href = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
             const target = href?.[1] ?? href?.[2] ?? '';
+            if (target.startsWith('#t=')) {
+                const hash = target.replaceAll('&amp;', '&');
+                const { techniqueId, guidanceId } = readSiteRoute({ pathname: '/', hash });
+                // Only translate exact framework links. A static reader can follow these without JavaScript.
+                if (techniqueId && techniquePath(techniqueId, guidanceId, '/', { staticPages: false }) === '/' + hash) {
+                    return '<a href="' + techniquePath(techniqueId, guidanceId) + '">';
+                }
+            }
             if (/^https?:\/\//i.test(target)) return '<a href="' + escapeText(target) + '" rel="noopener noreferrer">';
             return '<a>';
         }

@@ -8,13 +8,13 @@ export const integrationCatalogs = {
     "source_framework_label": "MITRE ATLAS",
     "display_name": "MITRE ATLAS",
     "upstream": "The MITRE Corporation",
-    "upstream_version": "2026.10",
+    "upstream_version": "2026.11",
     "upstream_url": "https://atlas.mitre.org/",
     "source_artifact": {
-      "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/f56c1468731d6428e5bf875263b4643b46d67437/dist/v6/ATLAS-2026.10.yaml",
-      "git_revision": "f56c1468731d6428e5bf875263b4643b46d67437",
-      "sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
-      "data_format_version": "6.1.0"
+      "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e/dist/v6/ATLAS-2026.11.yaml",
+      "git_revision": "1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e",
+      "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+      "data_format_version": "6.2.0"
     },
     "license_notice": "MITRE ATLAS data, Copyright 2021-2026 The MITRE Corporation, licensed under the Apache License, Version 2.0. MITRE and MITRE ATLAS are trademarks of The MITRE Corporation; use of this material does not imply endorsement. Identifiers, names and structure only; technique descriptions are not reproduced. See THIRD_PARTY_NOTICES.md.",
     "item_name_rule": "Sub-technique names are \"<parent name>: <sub-technique name>\", matching the AIDEFEND source strings.",
@@ -561,8 +561,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0016.004",
-        "name": "Obtain Capabilities: AI Agent Tools",
-        "short_name": "AI Agent Tools",
+        "name": "Obtain Capabilities: Agentic AI",
+        "short_name": "Agentic AI",
         "parent_id": "AML.T0016",
         "tactic_ids": [
           "AML.TA0003"
@@ -614,9 +614,18 @@ export const integrationCatalogs = {
         ]
       },
       {
+        "external_id": "AML.T0017.004",
+        "name": "Develop Capabilities: Hardware Trojans",
+        "short_name": "Hardware Trojans",
+        "parent_id": "AML.T0017",
+        "tactic_ids": [
+          "AML.TA0003"
+        ]
+      },
+      {
         "external_id": "AML.T0018",
-        "name": "Manipulate AI Model",
-        "short_name": "Manipulate AI Model",
+        "name": "Manipulate AI Model Artifact",
+        "short_name": "Manipulate AI Model Artifact",
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0001",
@@ -625,8 +634,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0018.000",
-        "name": "Manipulate AI Model: Poison AI Model",
-        "short_name": "Poison AI Model",
+        "name": "Manipulate AI Model Artifact: Modify AI Model Weights",
+        "short_name": "Modify AI Model Weights",
         "parent_id": "AML.T0018",
         "tactic_ids": [
           "AML.TA0001",
@@ -635,7 +644,7 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0018.001",
-        "name": "Manipulate AI Model: Modify AI Model Architecture",
+        "name": "Manipulate AI Model Artifact: Modify AI Model Architecture",
         "short_name": "Modify AI Model Architecture",
         "parent_id": "AML.T0018",
         "tactic_ids": [
@@ -644,19 +653,9 @@ export const integrationCatalogs = {
         ]
       },
       {
-        "external_id": "AML.T0018.002",
-        "name": "Manipulate AI Model: Embed Malware",
-        "short_name": "Embed Malware",
-        "parent_id": "AML.T0018",
-        "tactic_ids": [
-          "AML.TA0001",
-          "AML.TA0006"
-        ]
-      },
-      {
         "external_id": "AML.T0018.003",
-        "name": "Manipulate AI Model: Modify Prompt Construction Logic",
-        "short_name": "Modify Prompt Construction Logic",
+        "name": "Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
+        "short_name": "Modify AI Model Input/Output Processing",
         "parent_id": "AML.T0018",
         "tactic_ids": [
           "AML.TA0001",
@@ -1130,8 +1129,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0067",
-        "name": "LLM Trusted Output Components Manipulation",
-        "short_name": "LLM Trusted Output Components Manipulation",
+        "name": "LLM Response Components Manipulation",
+        "short_name": "LLM Response Components Manipulation",
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0007"
@@ -1139,8 +1138,35 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0067.000",
-        "name": "LLM Trusted Output Components Manipulation: Citations",
-        "short_name": "Citations",
+        "name": "LLM Response Components Manipulation: Source Attribution",
+        "short_name": "Source Attribution",
+        "parent_id": "AML.T0067",
+        "tactic_ids": [
+          "AML.TA0007"
+        ]
+      },
+      {
+        "external_id": "AML.T0067.001",
+        "name": "LLM Response Components Manipulation: Links",
+        "short_name": "Links",
+        "parent_id": "AML.T0067",
+        "tactic_ids": [
+          "AML.TA0007"
+        ]
+      },
+      {
+        "external_id": "AML.T0067.002",
+        "name": "LLM Response Components Manipulation: Action Summaries",
+        "short_name": "Action Summaries",
+        "parent_id": "AML.T0067",
+        "tactic_ids": [
+          "AML.TA0007"
+        ]
+      },
+      {
+        "external_id": "AML.T0067.003",
+        "name": "LLM Response Components Manipulation: Recommended Actions",
+        "short_name": "Recommended Actions",
         "parent_id": "AML.T0067",
         "tactic_ids": [
           "AML.TA0007"
@@ -1247,8 +1273,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0076",
-        "name": "Corrupt AI Model",
-        "short_name": "Corrupt AI Model",
+        "name": "Corrupt AI Model Files to Impair Scanning",
+        "short_name": "Corrupt AI Model Files to Impair Scanning",
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0007"
@@ -2110,6 +2136,113 @@ export const integrationCatalogs = {
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0146",
+        "name": "Transform AI Model for Attack Development",
+        "short_name": "Transform AI Model for Attack Development",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0001"
+        ]
+      },
+      {
+        "external_id": "AML.T0147",
+        "name": "Poison AI Model",
+        "short_name": "Poison AI Model",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0147.000",
+        "name": "Poison AI Model: Training on Poisoned Data",
+        "short_name": "Training on Poisoned Data",
+        "parent_id": "AML.T0147",
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0147.001",
+        "name": "Poison AI Model: Training Process Tampering",
+        "short_name": "Training Process Tampering",
+        "parent_id": "AML.T0147",
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0147.002",
+        "name": "Poison AI Model: Model Update Poisoning",
+        "short_name": "Model Update Poisoning",
+        "parent_id": "AML.T0147",
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0148",
+        "name": "Embed Malicious Code in AI Artifacts",
+        "short_name": "Embed Malicious Code in AI Artifacts",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0149",
+        "name": "Manipulate AI Model at Runtime",
+        "short_name": "Manipulate AI Model at Runtime",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0001",
+          "AML.TA0006"
+        ]
+      },
+      {
+        "external_id": "AML.T0150",
+        "name": "Analyze AI Side Channels",
+        "short_name": "Analyze AI Side Channels",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0008",
+          "AML.TA0009"
+        ]
+      },
+      {
+        "external_id": "AML.T0151",
+        "name": "Induce Hardware Faults",
+        "short_name": "Induce Hardware Faults",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0012",
+          "AML.TA0011"
+        ]
+      },
+      {
+        "external_id": "AML.T0152",
+        "name": "Activate Hardware Trojan",
+        "short_name": "Activate Hardware Trojan",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0005"
+        ]
+      },
+      {
+        "external_id": "AML.T0153",
+        "name": "Collect Data from Accelerator Memory",
+        "short_name": "Collect Data from Accelerator Memory",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0009"
         ]
       }
     ]

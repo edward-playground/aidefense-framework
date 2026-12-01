@@ -2,7 +2,7 @@ import { ciscoFramework } from './cisco-framework.js';
 import { integrationCatalogs } from './integration-catalogs.js';
 
 const atlasCatalog = integrationCatalogs['mitre-atlas'];
-const atlasRetirements = [
+const atlasMigrations = [
     { from: { id: 'AML.T0024.000', name: 'Infer Training Data Membership' },
         successors: ['AML.T0137.000', 'AML.T0137.001'],
         reason: 'The former definition included both individual membership and dataset-level properties. Select the actual inference objective.' },
@@ -14,7 +14,27 @@ const atlasRetirements = [
         successors: ['AML.T0085.003'], reason: 'Select the system-instructions disclosure source.' },
     { from: { id: 'AML.T0057', name: 'LLM Data Leakage' },
         successors: ['AML.T0137.003', 'AML.T0085.000', 'AML.T0085.001', 'AML.T0085.002'],
-        reason: 'The former definition combined memorized training data and multiple connected or conversational sources. Select the actual source.' }
+        reason: 'The former definition combined memorized training data and multiple connected or conversational sources. Select the actual source.' },
+    { from: { edition: '2026.10', id: 'AML.T0016.004', name: 'Obtain Capabilities: AI Agent Tools', shortName: 'AI Agent Tools' },
+        successors: ['AML.T0016.004'], reason: 'Acquiring agent tools is included in the expanded agentic AI capability.' },
+    { from: { edition: '2026.10', id: 'AML.T0018', name: 'Manipulate AI Model' },
+        successors: ['AML.T0018', 'AML.T0147', 'AML.T0148'],
+        reason: 'The old family included changes to stored model artifacts, poisoning during training and executable payloads. Select the mechanism present in the incident.' },
+    { from: { edition: '2026.10', id: 'AML.T0018.000', name: 'Manipulate AI Model: Poison AI Model', shortName: 'Poison AI Model' },
+        successors: ['AML.T0018.000', 'AML.T0147'],
+        reason: 'Direct edits to stored weights and poisoning through training shared this identifier. The current catalog separates these mechanisms.' },
+    { from: { edition: '2026.10', id: 'AML.T0018.001', name: 'Manipulate AI Model: Modify AI Model Architecture', shortName: 'Modify AI Model Architecture' },
+        successors: ['AML.T0018.001'], reason: 'Direct edits to the stored model architecture remain under the renamed artifact family.' },
+    { from: { edition: '2026.10', id: 'AML.T0018.002', name: 'Manipulate AI Model: Embed Malware', shortName: 'Embed Malware' },
+        successors: ['AML.T0148'], reason: 'Executable payloads in model files are covered by the current AI artifact payload technique.' },
+    { from: { edition: '2026.10', id: 'AML.T0018.003', name: 'Manipulate AI Model: Modify Prompt Construction Logic', shortName: 'Modify Prompt Construction Logic' },
+        successors: ['AML.T0018.003'], reason: 'Bundled prompt construction is one form of the expanded model input/output processing technique.' },
+    { from: { edition: '2026.10', id: 'AML.T0067', name: 'LLM Trusted Output Components Manipulation' },
+        successors: ['AML.T0067'], reason: 'The response manipulation family still concerns adversary-influenced components presented as trustworthy.' },
+    { from: { edition: '2026.10', id: 'AML.T0067.000', name: 'LLM Trusted Output Components Manipulation: Citations', shortName: 'Citations' },
+        successors: ['AML.T0067.000'], reason: 'Manipulated citations are included in the expanded source-attribution technique.' },
+    { from: { edition: '2026.10', id: 'AML.T0076', name: 'Corrupt AI Model' },
+        successors: ['AML.T0076'], reason: 'The former definition already required corruption of a model file to evade a scanner. The current name makes that purpose explicit.' }
 ].map(item => ({ ...item, from: { edition: '2026.09', ...item.from },
     mappingCarryForward: 'requires-semantic-review' }));
 
@@ -26,7 +46,7 @@ const atlasRetirements = [
  */
 export const frameworkMigrations = {
     schemaVersion: "1.0",
-    registryVersion: "2026-10-30",
+    registryVersion: "2026-12-01",
     contract: "AIDEFEND framework edition and semantic migration registry",
     frameworks: {
         atlas: {
@@ -42,7 +62,7 @@ export const frameworkMigrations = {
                 mappingCarryForward: 'never automatic; requires target-edition semantic review'
             },
             activeItems: atlasCatalog.items.map(item => ({ id: item.external_id, name: item.name })),
-            migrations: atlasRetirements
+            migrations: atlasMigrations
         },
         cisco: {
             stableKey: "cisco",
@@ -904,20 +924,25 @@ export function resolveAtlasReference(rawReference) {
     remainder = remainder.replace(/\b(?:v|version\s+|edition\s+)?20\d{2}\.\d{2}\b/ig, ' ')
         .replace(/\b(?:MITRE\s+)?ATLAS\b/ig, ' ').replace(/^[\s:;,()[\]{}-]+|[\s:;,()[\]{}-]+$/g, '').trim();
     const id = unique[0];
-    const migration = catalog.migrations.find(item => item.from.id === id);
-    if (editions.some(edition => edition !== catalog.activeEdition && !(migration && edition === migration.from.edition))) {
-        return invalid('unsupported_edition', 'Current definitions are served; a different edition is not inferred for an active identifier.');
-    }
+    if (new Set(editions).size > 1) return invalid('conflicting_editions', 'Submit one ATLAS edition per lookup.');
+    const edition = editions[0];
     const item = byId.get(id);
-    if (item) {
-        if (remainder && normalizeConceptName(remainder) !== normalizeConceptName(item.name)) {
+    const name = normalizeConceptName(remainder);
+    const matchesOldName = from => [from.name, from.shortName].some(label => label && name === normalizeConceptName(label));
+    const historical = catalog.migrations.filter(entry => entry.from.id === id);
+    const migration = historical.find(entry => edition ? edition === entry.from.edition : !item || (name && matchesOldName(entry.from)));
+    if (edition && edition !== catalog.activeEdition && !migration) {
+        return invalid('unsupported_edition', 'This edition has no reviewed historical reference for the supplied identifier.');
+    }
+    if (item && !migration) {
+        if (name && name !== normalizeConceptName(item.name)) {
             return invalid('id_name_conflict', 'The supplied name does not match this current identifier.');
         }
         return { status: 'canonical', ...base, canonical: canonical(item), reason: 'Resolved against the current ATLAS catalog.' };
     }
-    if (!migration) return invalid('unknown_identifier', 'This identifier is not active and has no reviewed successor.');
-    if (remainder && normalizeConceptName(remainder) !== normalizeConceptName(migration.from.name)) {
-        return invalid('id_name_conflict', 'The supplied name does not match the retired reference.');
+    if (!migration) return invalid('unknown_identifier', 'This identifier is unavailable in the requested ATLAS edition.');
+    if (name && !matchesOldName(migration.from)) {
+        return invalid('id_name_conflict', 'The supplied name does not match the historical reference.');
     }
     const candidates = migration.successors.map(successor => canonical(byId.get(successor)));
     if (candidates.length !== 1) return { status: 'ambiguous', ...base, reasonCode: 'split_concept',

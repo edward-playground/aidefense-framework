@@ -1,18 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "registryVersion": "2026-10-30",
+  "registryVersion": "2026-12-01",
   "contract": "AIDEFEND framework edition and semantic migration registry",
   "frameworks": {
     "atlas": {
       "stableKey": "atlas",
-      "activeEdition": "2026.10",
+      "activeEdition": "2026.11",
       "activeLabel": "MITRE ATLAS",
       "sourceUrl": "https://atlas.mitre.org/",
       "sourceArtifact": {
-        "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/f56c1468731d6428e5bf875263b4643b46d67437/dist/v6/ATLAS-2026.10.yaml",
-        "git_revision": "f56c1468731d6428e5bf875263b4643b46d67437",
-        "sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
-        "data_format_version": "6.1.0"
+        "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e/dist/v6/ATLAS-2026.11.yaml",
+        "git_revision": "1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e",
+        "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+        "data_format_version": "6.2.0"
       },
       "sourceLicense": {
         "attribution": "MITRE ATLAS data, Copyright 2021-2026 The MITRE Corporation, licensed under the Apache License, Version 2.0. MITRE and MITRE ATLAS are trademarks of The MITRE Corporation; use of this material does not imply endorsement. Identifiers, names and structure only; technique descriptions are not reproduced. See THIRD_PARTY_NOTICES.md."
@@ -225,7 +225,7 @@
         },
         {
           "id": "AML.T0016.004",
-          "name": "Obtain Capabilities: AI Agent Tools"
+          "name": "Obtain Capabilities: Agentic AI"
         },
         {
           "id": "AML.T0017",
@@ -248,24 +248,24 @@
           "name": "Develop Capabilities: Malware"
         },
         {
+          "id": "AML.T0017.004",
+          "name": "Develop Capabilities: Hardware Trojans"
+        },
+        {
           "id": "AML.T0018",
-          "name": "Manipulate AI Model"
+          "name": "Manipulate AI Model Artifact"
         },
         {
           "id": "AML.T0018.000",
-          "name": "Manipulate AI Model: Poison AI Model"
+          "name": "Manipulate AI Model Artifact: Modify AI Model Weights"
         },
         {
           "id": "AML.T0018.001",
-          "name": "Manipulate AI Model: Modify AI Model Architecture"
-        },
-        {
-          "id": "AML.T0018.002",
-          "name": "Manipulate AI Model: Embed Malware"
+          "name": "Manipulate AI Model Artifact: Modify AI Model Architecture"
         },
         {
           "id": "AML.T0018.003",
-          "name": "Manipulate AI Model: Modify Prompt Construction Logic"
+          "name": "Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
         },
         {
           "id": "AML.T0020",
@@ -473,11 +473,23 @@
         },
         {
           "id": "AML.T0067",
-          "name": "LLM Trusted Output Components Manipulation"
+          "name": "LLM Response Components Manipulation"
         },
         {
           "id": "AML.T0067.000",
-          "name": "LLM Trusted Output Components Manipulation: Citations"
+          "name": "LLM Response Components Manipulation: Source Attribution"
+        },
+        {
+          "id": "AML.T0067.001",
+          "name": "LLM Response Components Manipulation: Links"
+        },
+        {
+          "id": "AML.T0067.002",
+          "name": "LLM Response Components Manipulation: Action Summaries"
+        },
+        {
+          "id": "AML.T0067.003",
+          "name": "LLM Response Components Manipulation: Recommended Actions"
         },
         {
           "id": "AML.T0068",
@@ -525,7 +537,7 @@
         },
         {
           "id": "AML.T0076",
-          "name": "Corrupt AI Model"
+          "name": "Corrupt AI Model Files to Impair Scanning"
         },
         {
           "id": "AML.T0077",
@@ -906,6 +918,50 @@
         {
           "id": "AML.T0145",
           "name": "Poison AI Agent Learning Environment"
+        },
+        {
+          "id": "AML.T0146",
+          "name": "Transform AI Model for Attack Development"
+        },
+        {
+          "id": "AML.T0147",
+          "name": "Poison AI Model"
+        },
+        {
+          "id": "AML.T0147.000",
+          "name": "Poison AI Model: Training on Poisoned Data"
+        },
+        {
+          "id": "AML.T0147.001",
+          "name": "Poison AI Model: Training Process Tampering"
+        },
+        {
+          "id": "AML.T0147.002",
+          "name": "Poison AI Model: Model Update Poisoning"
+        },
+        {
+          "id": "AML.T0148",
+          "name": "Embed Malicious Code in AI Artifacts"
+        },
+        {
+          "id": "AML.T0149",
+          "name": "Manipulate AI Model at Runtime"
+        },
+        {
+          "id": "AML.T0150",
+          "name": "Analyze AI Side Channels"
+        },
+        {
+          "id": "AML.T0151",
+          "name": "Induce Hardware Faults"
+        },
+        {
+          "id": "AML.T0152",
+          "name": "Activate Hardware Trojan"
+        },
+        {
+          "id": "AML.T0153",
+          "name": "Collect Data from Accelerator Memory"
         }
       ],
       "migrations": [
@@ -971,6 +1027,123 @@
             "AML.T0085.002"
           ],
           "reason": "The former definition combined memorized training data and multiple connected or conversational sources. Select the actual source.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0016.004",
+            "name": "Obtain Capabilities: AI Agent Tools",
+            "shortName": "AI Agent Tools"
+          },
+          "successors": [
+            "AML.T0016.004"
+          ],
+          "reason": "Acquiring agent tools is included in the expanded agentic AI capability.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0018",
+            "name": "Manipulate AI Model"
+          },
+          "successors": [
+            "AML.T0018",
+            "AML.T0147",
+            "AML.T0148"
+          ],
+          "reason": "The old family included changes to stored model artifacts, poisoning during training and executable payloads. Select the mechanism present in the incident.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0018.000",
+            "name": "Manipulate AI Model: Poison AI Model",
+            "shortName": "Poison AI Model"
+          },
+          "successors": [
+            "AML.T0018.000",
+            "AML.T0147"
+          ],
+          "reason": "Direct edits to stored weights and poisoning through training shared this identifier. The current catalog separates these mechanisms.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0018.001",
+            "name": "Manipulate AI Model: Modify AI Model Architecture",
+            "shortName": "Modify AI Model Architecture"
+          },
+          "successors": [
+            "AML.T0018.001"
+          ],
+          "reason": "Direct edits to the stored model architecture remain under the renamed artifact family.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0018.002",
+            "name": "Manipulate AI Model: Embed Malware",
+            "shortName": "Embed Malware"
+          },
+          "successors": [
+            "AML.T0148"
+          ],
+          "reason": "Executable payloads in model files are covered by the current AI artifact payload technique.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0018.003",
+            "name": "Manipulate AI Model: Modify Prompt Construction Logic",
+            "shortName": "Modify Prompt Construction Logic"
+          },
+          "successors": [
+            "AML.T0018.003"
+          ],
+          "reason": "Bundled prompt construction is one form of the expanded model input/output processing technique.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0067",
+            "name": "LLM Trusted Output Components Manipulation"
+          },
+          "successors": [
+            "AML.T0067"
+          ],
+          "reason": "The response manipulation family still concerns adversary-influenced components presented as trustworthy.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0067.000",
+            "name": "LLM Trusted Output Components Manipulation: Citations",
+            "shortName": "Citations"
+          },
+          "successors": [
+            "AML.T0067.000"
+          ],
+          "reason": "Manipulated citations are included in the expanded source-attribution technique.",
+          "mappingCarryForward": "requires-semantic-review"
+        },
+        {
+          "from": {
+            "edition": "2026.10",
+            "id": "AML.T0076",
+            "name": "Corrupt AI Model"
+          },
+          "successors": [
+            "AML.T0076"
+          ],
+          "reason": "The former definition already required corruption of a model file to evade a scanner. The current name makes that purpose explicit.",
           "mappingCarryForward": "requires-semantic-review"
         }
       ]

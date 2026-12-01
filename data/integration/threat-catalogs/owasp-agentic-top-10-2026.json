@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261115",
+  "aidefend_version": "1.20261201",
   "framework_key": "owasp-agentic-top-10-2026",
   "source_framework_label": "OWASP Top 10 for Agentic Applications 2026",
   "display_name": "OWASP Top 10 for Agentic Applications 2026",
@@ -41,7 +41,7 @@
       "rank": 3,
       "name": "Identity and Privilege Abuse",
       "referenced": true,
-      "control_count": 62
+      "control_count": 63
     },
     {
       "item_locator": "ASI04:2026 Agentic Supply Chain Vulnerabilities",
@@ -49,7 +49,7 @@
       "rank": 4,
       "name": "Agentic Supply Chain Vulnerabilities",
       "referenced": true,
-      "control_count": 59
+      "control_count": 60
     },
     {
       "item_locator": "ASI05:2026 Unexpected Code Execution (RCE)",
@@ -57,7 +57,7 @@
       "rank": 5,
       "name": "Unexpected Code Execution (RCE)",
       "referenced": true,
-      "control_count": 38
+      "control_count": 39
     },
     {
       "item_locator": "ASI06:2026 Memory & Context Poisoning",
@@ -65,7 +65,7 @@
       "rank": 6,
       "name": "Memory & Context Poisoning",
       "referenced": true,
-      "control_count": 41
+      "control_count": 42
     },
     {
       "item_locator": "ASI07:2026 Insecure Inter-Agent Communication",

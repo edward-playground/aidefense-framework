@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261115",
+  "aidefend_version": "1.20261201",
   "framework_key": "mitre-atlas",
   "source_framework_label": "MITRE ATLAS",
   "display_name": "MITRE ATLAS",
   "upstream": "The MITRE Corporation",
-  "upstream_version": "2026.10",
+  "upstream_version": "2026.11",
   "upstream_url": "https://atlas.mitre.org/",
   "source_artifact": {
-    "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/f56c1468731d6428e5bf875263b4643b46d67437/dist/v6/ATLAS-2026.10.yaml",
-    "git_revision": "f56c1468731d6428e5bf875263b4643b46d67437",
-    "sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
-    "data_format_version": "6.1.0"
+    "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e/dist/v6/ATLAS-2026.11.yaml",
+    "git_revision": "1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e",
+    "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+    "data_format_version": "6.2.0"
   },
   "license_notice": "MITRE ATLAS data, Copyright 2021-2026 The MITRE Corporation, licensed under the Apache License, Version 2.0. MITRE and MITRE ATLAS are trademarks of The MITRE Corporation; use of this material does not imply endorsement. Identifiers, names and structure only; technique descriptions are not reproduced. See THIRD_PARTY_NOTICES.md.",
   "item_name_rule": "Sub-technique names are \"<parent name>: <sub-technique name>\", matching the AIDEFEND source strings.",
   "item_locator_rule": "item_locator is \"<external_id> <name>\". Match identity on external_id; never on the raw AIDEFEND string.",
   "counts": {
-    "items": 221,
-    "referenced_items": 186
+    "items": 235,
+    "referenced_items": 194
   },
   "tactics": [
     {
@@ -184,8 +184,8 @@
       "tactic_ids": [
         "AML.TA0003"
       ],
-      "referenced": false,
-      "control_count": 0
+      "referenced": true,
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0002.000 Acquire Public AI Artifacts: Datasets",
@@ -208,8 +208,8 @@
       "tactic_ids": [
         "AML.TA0003"
       ],
-      "referenced": false,
-      "control_count": 0
+      "referenced": true,
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0002.002 Acquire Public AI Artifacts: AI Agent Configuration",
@@ -296,8 +296,8 @@
         "AML.TA0003",
         "AML.TA0001"
       ],
-      "referenced": false,
-      "control_count": 0
+      "referenced": true,
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0006 Active Scanning",
@@ -309,7 +309,7 @@
         "AML.TA0002"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0006.000 Active Scanning: Enumerate Hosted AI Resources",
@@ -369,7 +369,7 @@
         "AML.TA0008"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0008 Acquire Infrastructure",
@@ -465,7 +465,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 55
+      "control_count": 51
     },
     {
       "item_locator": "AML.T0010.000 Supply Chain Compromise: Hardware",
@@ -489,7 +489,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 18
+      "control_count": 14
     },
     {
       "item_locator": "AML.T0010.002 Supply Chain Compromise: Data Repository",
@@ -549,7 +549,7 @@
         "AML.TA0005"
       ],
       "referenced": true,
-      "control_count": 41
+      "control_count": 40
     },
     {
       "item_locator": "AML.T0011.000 User Execution: Unsafe AI Artifacts",
@@ -561,7 +561,7 @@
         "AML.TA0005"
       ],
       "referenced": true,
-      "control_count": 16
+      "control_count": 15
     },
     {
       "item_locator": "AML.T0011.001 User Execution: Malicious Package",
@@ -611,7 +611,7 @@
         "AML.TA0015"
       ],
       "referenced": true,
-      "control_count": 14
+      "control_count": 15
     },
     {
       "item_locator": "AML.T0013 Discover AI Model Ontology",
@@ -649,7 +649,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 21
+      "control_count": 20
     },
     {
       "item_locator": "AML.T0016 Obtain Capabilities",
@@ -712,10 +712,10 @@
       "control_count": 0
     },
     {
-      "item_locator": "AML.T0016.004 Obtain Capabilities: AI Agent Tools",
+      "item_locator": "AML.T0016.004 Obtain Capabilities: Agentic AI",
       "external_id": "AML.T0016.004",
-      "name": "Obtain Capabilities: AI Agent Tools",
-      "short_name": "AI Agent Tools",
+      "name": "Obtain Capabilities: Agentic AI",
+      "short_name": "Agentic AI",
       "parent_id": "AML.T0016",
       "tactic_ids": [
         "AML.TA0003"
@@ -784,35 +784,47 @@
       "control_count": 0
     },
     {
-      "item_locator": "AML.T0018 Manipulate AI Model",
+      "item_locator": "AML.T0017.004 Develop Capabilities: Hardware Trojans",
+      "external_id": "AML.T0017.004",
+      "name": "Develop Capabilities: Hardware Trojans",
+      "short_name": "Hardware Trojans",
+      "parent_id": "AML.T0017",
+      "tactic_ids": [
+        "AML.TA0003"
+      ],
+      "referenced": false,
+      "control_count": 0
+    },
+    {
+      "item_locator": "AML.T0018 Manipulate AI Model Artifact",
       "external_id": "AML.T0018",
-      "name": "Manipulate AI Model",
-      "short_name": "Manipulate AI Model",
+      "name": "Manipulate AI Model Artifact",
+      "short_name": "Manipulate AI Model Artifact",
       "parent_id": null,
       "tactic_ids": [
         "AML.TA0001",
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 19
+      "control_count": 10
     },
     {
-      "item_locator": "AML.T0018.000 Manipulate AI Model: Poison AI Model",
+      "item_locator": "AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights",
       "external_id": "AML.T0018.000",
-      "name": "Manipulate AI Model: Poison AI Model",
-      "short_name": "Poison AI Model",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Weights",
+      "short_name": "Modify AI Model Weights",
       "parent_id": "AML.T0018",
       "tactic_ids": [
         "AML.TA0001",
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 12
+      "control_count": 6
     },
     {
-      "item_locator": "AML.T0018.001 Manipulate AI Model: Modify AI Model Architecture",
+      "item_locator": "AML.T0018.001 Manipulate AI Model Artifact: Modify AI Model Architecture",
       "external_id": "AML.T0018.001",
-      "name": "Manipulate AI Model: Modify AI Model Architecture",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Architecture",
       "short_name": "Modify AI Model Architecture",
       "parent_id": "AML.T0018",
       "tactic_ids": [
@@ -823,30 +835,17 @@
       "control_count": 2
     },
     {
-      "item_locator": "AML.T0018.002 Manipulate AI Model: Embed Malware",
-      "external_id": "AML.T0018.002",
-      "name": "Manipulate AI Model: Embed Malware",
-      "short_name": "Embed Malware",
-      "parent_id": "AML.T0018",
-      "tactic_ids": [
-        "AML.TA0001",
-        "AML.TA0006"
-      ],
-      "referenced": true,
-      "control_count": 7
-    },
-    {
-      "item_locator": "AML.T0018.003 Manipulate AI Model: Modify Prompt Construction Logic",
+      "item_locator": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
       "external_id": "AML.T0018.003",
-      "name": "Manipulate AI Model: Modify Prompt Construction Logic",
-      "short_name": "Modify Prompt Construction Logic",
+      "name": "Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
+      "short_name": "Modify AI Model Input/Output Processing",
       "parent_id": "AML.T0018",
       "tactic_ids": [
         "AML.TA0001",
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 8
     },
     {
       "item_locator": "AML.T0020 Training Data Poisoning",
@@ -858,7 +857,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 25
+      "control_count": 23
     },
     {
       "item_locator": "AML.T0021 Establish Accounts",
@@ -869,8 +868,8 @@
       "tactic_ids": [
         "AML.TA0003"
       ],
-      "referenced": true,
-      "control_count": 1
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0024 Exfiltration via AI Inference API",
@@ -918,7 +917,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 11
+      "control_count": 8
     },
     {
       "item_locator": "AML.T0034 Cost Harvesting",
@@ -978,7 +977,7 @@
         "AML.TA0009"
       ],
       "referenced": true,
-      "control_count": 1
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0036 Data from Information Repositories",
@@ -990,7 +989,7 @@
         "AML.TA0009"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0037 Data from Local System",
@@ -1062,7 +1061,7 @@
         "AML.TA0001"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0043.001 Craft Adversarial Data: Black-Box Optimization",
@@ -1122,7 +1121,7 @@
         "AML.TA0000"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0046 Spamming AI System with Chaff Data",
@@ -1145,8 +1144,8 @@
       "tactic_ids": [
         "AML.TA0000"
       ],
-      "referenced": false,
-      "control_count": 0
+      "referenced": true,
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0048 External Harms",
@@ -1158,7 +1157,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 8
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0048.000 External Harms: Financial Harm",
@@ -1169,8 +1168,8 @@
       "tactic_ids": [
         "AML.TA0011"
       ],
-      "referenced": true,
-      "control_count": 3
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0048.001 External Harms: Reputational Harm",
@@ -1181,8 +1180,8 @@
       "tactic_ids": [
         "AML.TA0011"
       ],
-      "referenced": true,
-      "control_count": 2
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0048.002 External Harms: Societal Harm",
@@ -1193,8 +1192,8 @@
       "tactic_ids": [
         "AML.TA0011"
       ],
-      "referenced": true,
-      "control_count": 3
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0048.003 External Harms: User Harm",
@@ -1206,7 +1205,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0048.004 External Harms: AI Intellectual Property Theft",
@@ -1218,7 +1217,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 6
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0049 Exploit Public-Facing Application",
@@ -1230,7 +1229,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0050 Command and Scripting Interpreter",
@@ -1242,7 +1241,7 @@
         "AML.TA0005"
       ],
       "referenced": true,
-      "control_count": 13
+      "control_count": 14
     },
     {
       "item_locator": "AML.T0051 LLM Prompt Injection",
@@ -1254,7 +1253,7 @@
         "AML.TA0005"
       ],
       "referenced": true,
-      "control_count": 43
+      "control_count": 40
     },
     {
       "item_locator": "AML.T0051.000 LLM Prompt Injection: Direct",
@@ -1343,7 +1342,7 @@
         "AML.TA0015"
       ],
       "referenced": true,
-      "control_count": 39
+      "control_count": 36
     },
     {
       "item_locator": "AML.T0054 LLM Jailbreak",
@@ -1356,7 +1355,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 24
+      "control_count": 20
     },
     {
       "item_locator": "AML.T0055 Unsecured Credentials",
@@ -1368,7 +1367,7 @@
         "AML.TA0013"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0059 Erode Dataset Integrity",
@@ -1392,7 +1391,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0061 LLM Prompt Self-Replication",
@@ -1415,8 +1414,8 @@
       "tactic_ids": [
         "AML.TA0008"
       ],
-      "referenced": true,
-      "control_count": 2
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0063 Discover AI Model Outputs",
@@ -1428,7 +1427,7 @@
         "AML.TA0008"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0064 Gather RAG-Indexed Targets",
@@ -1451,8 +1450,8 @@
       "tactic_ids": [
         "AML.TA0001"
       ],
-      "referenced": true,
-      "control_count": 6
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0066 Retrieval Content Crafting",
@@ -1467,28 +1466,64 @@
       "control_count": 8
     },
     {
-      "item_locator": "AML.T0067 LLM Trusted Output Components Manipulation",
+      "item_locator": "AML.T0067 LLM Response Components Manipulation",
       "external_id": "AML.T0067",
-      "name": "LLM Trusted Output Components Manipulation",
-      "short_name": "LLM Trusted Output Components Manipulation",
+      "name": "LLM Response Components Manipulation",
+      "short_name": "LLM Response Components Manipulation",
       "parent_id": null,
       "tactic_ids": [
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 7
     },
     {
-      "item_locator": "AML.T0067.000 LLM Trusted Output Components Manipulation: Citations",
+      "item_locator": "AML.T0067.000 LLM Response Components Manipulation: Source Attribution",
       "external_id": "AML.T0067.000",
-      "name": "LLM Trusted Output Components Manipulation: Citations",
-      "short_name": "Citations",
+      "name": "LLM Response Components Manipulation: Source Attribution",
+      "short_name": "Source Attribution",
       "parent_id": "AML.T0067",
       "tactic_ids": [
         "AML.TA0007"
       ],
       "referenced": true,
       "control_count": 1
+    },
+    {
+      "item_locator": "AML.T0067.001 LLM Response Components Manipulation: Links",
+      "external_id": "AML.T0067.001",
+      "name": "LLM Response Components Manipulation: Links",
+      "short_name": "Links",
+      "parent_id": "AML.T0067",
+      "tactic_ids": [
+        "AML.TA0007"
+      ],
+      "referenced": true,
+      "control_count": 3
+    },
+    {
+      "item_locator": "AML.T0067.002 LLM Response Components Manipulation: Action Summaries",
+      "external_id": "AML.T0067.002",
+      "name": "LLM Response Components Manipulation: Action Summaries",
+      "short_name": "Action Summaries",
+      "parent_id": "AML.T0067",
+      "tactic_ids": [
+        "AML.TA0007"
+      ],
+      "referenced": true,
+      "control_count": 1
+    },
+    {
+      "item_locator": "AML.T0067.003 LLM Response Components Manipulation: Recommended Actions",
+      "external_id": "AML.T0067.003",
+      "name": "LLM Response Components Manipulation: Recommended Actions",
+      "short_name": "Recommended Actions",
+      "parent_id": "AML.T0067",
+      "tactic_ids": [
+        "AML.TA0007"
+      ],
+      "referenced": true,
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0068 LLM Prompt Obfuscation",
@@ -1500,7 +1535,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 11
+      "control_count": 10
     },
     {
       "item_locator": "AML.T0069 Discover LLM System Information",
@@ -1523,8 +1558,8 @@
       "tactic_ids": [
         "AML.TA0008"
       ],
-      "referenced": true,
-      "control_count": 1
+      "referenced": false,
+      "control_count": 0
     },
     {
       "item_locator": "AML.T0069.001 Discover LLM System Information: System Instruction Keywords",
@@ -1548,7 +1583,7 @@
         "AML.TA0008"
       ],
       "referenced": true,
-      "control_count": 2
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0070 RAG Poisoning",
@@ -1560,7 +1595,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 16
+      "control_count": 14
     },
     {
       "item_locator": "AML.T0071 False RAG Entry Injection",
@@ -1572,7 +1607,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 13
+      "control_count": 10
     },
     {
       "item_locator": "AML.T0072 Cyber Communication Channel",
@@ -1623,16 +1658,16 @@
       "control_count": 5
     },
     {
-      "item_locator": "AML.T0076 Corrupt AI Model",
+      "item_locator": "AML.T0076 Corrupt AI Model Files to Impair Scanning",
       "external_id": "AML.T0076",
-      "name": "Corrupt AI Model",
-      "short_name": "Corrupt AI Model",
+      "name": "Corrupt AI Model Files to Impair Scanning",
+      "short_name": "Corrupt AI Model Files to Impair Scanning",
       "parent_id": null,
       "tactic_ids": [
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 11
+      "control_count": 7
     },
     {
       "item_locator": "AML.T0077 LLM Response Rendering",
@@ -1656,7 +1691,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0079 Stage Capabilities",
@@ -1680,7 +1715,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 23
+      "control_count": 21
     },
     {
       "item_locator": "AML.T0080.000 AI Agent Context Poisoning: Memory",
@@ -1704,7 +1739,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 11
+      "control_count": 10
     },
     {
       "item_locator": "AML.T0081 Modify AI Agent Configuration",
@@ -1717,7 +1752,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 16
+      "control_count": 15
     },
     {
       "item_locator": "AML.T0082 RAG Credential Harvesting",
@@ -1741,7 +1776,7 @@
         "AML.TA0013"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0084 Discover AI Agent Configuration",
@@ -1753,7 +1788,7 @@
         "AML.TA0008"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0084.000 Discover AI Agent Configuration: Embedded Knowledge",
@@ -1765,7 +1800,7 @@
         "AML.TA0008"
       ],
       "referenced": true,
-      "control_count": 2
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0084.001 Discover AI Agent Configuration: Tool Definitions",
@@ -1813,7 +1848,7 @@
         "AML.TA0009"
       ],
       "referenced": true,
-      "control_count": 17
+      "control_count": 16
     },
     {
       "item_locator": "AML.T0085.000 Data from AI Services: RAG Databases",
@@ -1825,7 +1860,7 @@
         "AML.TA0009"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0085.001 Data from AI Services: AI Agent Tools",
@@ -1837,7 +1872,7 @@
         "AML.TA0009"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0085.002 Data from AI Services: Conversation Context and Memory",
@@ -1873,7 +1908,7 @@
         "AML.TA0010"
       ],
       "referenced": true,
-      "control_count": 23
+      "control_count": 21
     },
     {
       "item_locator": "AML.T0087 Gather Victim Identity Information",
@@ -1921,7 +1956,7 @@
         "AML.TA0013"
       ],
       "referenced": true,
-      "control_count": 2
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0091 Use Alternate Authentication Material",
@@ -1933,7 +1968,7 @@
         "AML.TA0015"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token",
@@ -1945,7 +1980,7 @@
         "AML.TA0015"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0091.001 Use Alternate Authentication Material: Web Session Cookie",
@@ -2018,7 +2053,7 @@
         "AML.TA0002"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0096 AI Service API",
@@ -2066,7 +2101,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 13
+      "control_count": 10
     },
     {
       "item_locator": "AML.T0100 AI Agent Clickbait",
@@ -2090,7 +2125,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 13
+      "control_count": 12
     },
     {
       "item_locator": "AML.T0102 Generate Malicious Commands",
@@ -2102,7 +2137,7 @@
         "AML.TA0001"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0103 Deploy AI Agent",
@@ -2114,7 +2149,7 @@
         "AML.TA0005"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0105 Escape to Host",
@@ -2150,7 +2185,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0108 AI Agent",
@@ -2162,7 +2197,7 @@
         "AML.TA0014"
       ],
       "referenced": true,
-      "control_count": 15
+      "control_count": 12
     },
     {
       "item_locator": "AML.T0109 AI Supply Chain Rug Pull",
@@ -2186,7 +2221,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 17
+      "control_count": 18
     },
     {
       "item_locator": "AML.T0110.000 AI Agent Tool Poisoning: Definition and Instructions",
@@ -2210,7 +2245,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 8
     },
     {
       "item_locator": "AML.T0110.002 AI Agent Tool Poisoning: Runtime Response",
@@ -2246,7 +2281,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0112.000 Machine Compromise: Local AI Agent",
@@ -2258,7 +2293,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 2
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0112.001 Machine Compromise: AI Artifacts",
@@ -2270,7 +2305,7 @@
         "AML.TA0011"
       ],
       "referenced": true,
-      "control_count": 6
+      "control_count": 7
     },
     {
       "item_locator": "AML.T0113 Steal Web Session Cookie",
@@ -2294,7 +2329,7 @@
         "AML.TA0014"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0115 Publish Poisoned AI Artifacts",
@@ -2306,7 +2341,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 30
+      "control_count": 21
     },
     {
       "item_locator": "AML.T0115.000 Publish Poisoned AI Artifacts: Datasets",
@@ -2318,7 +2353,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0115.001 Publish Poisoned AI Artifacts: Models",
@@ -2330,7 +2365,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 10
+      "control_count": 8
     },
     {
       "item_locator": "AML.T0115.002 Publish Poisoned AI Artifacts: AI Agent Tools",
@@ -2342,7 +2377,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 16
+      "control_count": 11
     },
     {
       "item_locator": "AML.T0116 Autonomous Reconnaissance",
@@ -2354,7 +2389,7 @@
         "AML.TA0002"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 2
     },
     {
       "item_locator": "AML.T0117 Autonomous Attack-Path Adaptation",
@@ -2426,7 +2461,7 @@
         "AML.TA0014"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 3
     },
     {
       "item_locator": "AML.T0121 AI Agent Environment Reconstruction",
@@ -2438,7 +2473,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 11
+      "control_count": 10
     },
     {
       "item_locator": "AML.T0122 Exploitation of Remote Services",
@@ -2462,7 +2497,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 9
+      "control_count": 8
     },
     {
       "item_locator": "AML.T0124 Autonomous Attack Orchestration",
@@ -2474,7 +2509,7 @@
         "AML.TA0001"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0125 Create Account",
@@ -2486,7 +2521,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 6
+      "control_count": 1
     },
     {
       "item_locator": "AML.T0126 Automated Collection",
@@ -2558,7 +2593,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 6
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0132 Misconfigured or Publicly Exposed AI Services",
@@ -2570,7 +2605,7 @@
         "AML.TA0004"
       ],
       "referenced": true,
-      "control_count": 8
+      "control_count": 9
     },
     {
       "item_locator": "AML.T0133 Discover AI Agent Runtime Capabilities",
@@ -2690,7 +2725,7 @@
         "AML.TA0007"
       ],
       "referenced": true,
-      "control_count": 4
+      "control_count": 5
     },
     {
       "item_locator": "AML.T0139 Compromise Accounts",
@@ -2702,7 +2737,7 @@
         "AML.TA0003"
       ],
       "referenced": true,
-      "control_count": 7
+      "control_count": 6
     },
     {
       "item_locator": "AML.T0140 Centralized AI Service Request Routing",
@@ -2738,7 +2773,7 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 3
+      "control_count": 4
     },
     {
       "item_locator": "AML.T0143 LLM Prompt Propagation",
@@ -2775,7 +2810,147 @@
         "AML.TA0006"
       ],
       "referenced": true,
-      "control_count": 5
+      "control_count": 6
+    },
+    {
+      "item_locator": "AML.T0146 Transform AI Model for Attack Development",
+      "external_id": "AML.T0146",
+      "name": "Transform AI Model for Attack Development",
+      "short_name": "Transform AI Model for Attack Development",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0001"
+      ],
+      "referenced": false,
+      "control_count": 0
+    },
+    {
+      "item_locator": "AML.T0147 Poison AI Model",
+      "external_id": "AML.T0147",
+      "name": "Poison AI Model",
+      "short_name": "Poison AI Model",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 30
+    },
+    {
+      "item_locator": "AML.T0147.000 Poison AI Model: Training on Poisoned Data",
+      "external_id": "AML.T0147.000",
+      "name": "Poison AI Model: Training on Poisoned Data",
+      "short_name": "Training on Poisoned Data",
+      "parent_id": "AML.T0147",
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 15
+    },
+    {
+      "item_locator": "AML.T0147.001 Poison AI Model: Training Process Tampering",
+      "external_id": "AML.T0147.001",
+      "name": "Poison AI Model: Training Process Tampering",
+      "short_name": "Training Process Tampering",
+      "parent_id": "AML.T0147",
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 7
+    },
+    {
+      "item_locator": "AML.T0147.002 Poison AI Model: Model Update Poisoning",
+      "external_id": "AML.T0147.002",
+      "name": "Poison AI Model: Model Update Poisoning",
+      "short_name": "Model Update Poisoning",
+      "parent_id": "AML.T0147",
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 4
+    },
+    {
+      "item_locator": "AML.T0148 Embed Malicious Code in AI Artifacts",
+      "external_id": "AML.T0148",
+      "name": "Embed Malicious Code in AI Artifacts",
+      "short_name": "Embed Malicious Code in AI Artifacts",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 18
+    },
+    {
+      "item_locator": "AML.T0149 Manipulate AI Model at Runtime",
+      "external_id": "AML.T0149",
+      "name": "Manipulate AI Model at Runtime",
+      "short_name": "Manipulate AI Model at Runtime",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ],
+      "referenced": true,
+      "control_count": 7
+    },
+    {
+      "item_locator": "AML.T0150 Analyze AI Side Channels",
+      "external_id": "AML.T0150",
+      "name": "Analyze AI Side Channels",
+      "short_name": "Analyze AI Side Channels",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0008",
+        "AML.TA0009"
+      ],
+      "referenced": true,
+      "control_count": 7
+    },
+    {
+      "item_locator": "AML.T0151 Induce Hardware Faults",
+      "external_id": "AML.T0151",
+      "name": "Induce Hardware Faults",
+      "short_name": "Induce Hardware Faults",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0012",
+        "AML.TA0011"
+      ],
+      "referenced": true,
+      "control_count": 4
+    },
+    {
+      "item_locator": "AML.T0152 Activate Hardware Trojan",
+      "external_id": "AML.T0152",
+      "name": "Activate Hardware Trojan",
+      "short_name": "Activate Hardware Trojan",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0005"
+      ],
+      "referenced": false,
+      "control_count": 0
+    },
+    {
+      "item_locator": "AML.T0153 Collect Data from Accelerator Memory",
+      "external_id": "AML.T0153",
+      "name": "Collect Data from Accelerator Memory",
+      "short_name": "Collect Data from Accelerator Memory",
+      "parent_id": null,
+      "tactic_ids": [
+        "AML.TA0009"
+      ],
+      "referenced": true,
+      "control_count": 4
     }
   ]
 }
