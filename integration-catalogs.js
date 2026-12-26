@@ -8,12 +8,12 @@ export const integrationCatalogs = {
     "source_framework_label": "MITRE ATLAS",
     "display_name": "MITRE ATLAS",
     "upstream": "The MITRE Corporation",
-    "upstream_version": "2026.11",
+    "upstream_version": "2026.12",
     "upstream_url": "https://atlas.mitre.org/",
     "source_artifact": {
-      "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e/dist/v6/ATLAS-2026.11.yaml",
-      "git_revision": "1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e",
-      "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+      "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/779ecb9dfec0bf7f1642e64d6e68196a326c69c8/dist/v6/ATLAS-2026.12.yaml",
+      "git_revision": "779ecb9dfec0bf7f1642e64d6e68196a326c69c8",
+      "sha256": "bfb8d17d7f9759a56e72cb036815c3d9d167e30d7f49c1165ca8ef1580e7ffe8",
       "data_format_version": "6.2.0"
     },
     "license_notice": "MITRE ATLAS data, Copyright 2021-2026 The MITRE Corporation, licensed under the Apache License, Version 2.0. MITRE and MITRE ATLAS are trademarks of The MITRE Corporation; use of this material does not imply endorsement. Identifiers, names and structure only; technique descriptions are not reproduced. See THIRD_PARTY_NOTICES.md.",
@@ -61,43 +61,48 @@ export const integrationCatalogs = {
       },
       {
         "id": "AML.TA0007",
-        "name": "Defense Evasion",
+        "name": "Stealth",
         "order": 9
+      },
+      {
+        "id": "AML.TA0016",
+        "name": "Defense Impairment",
+        "order": 10
       },
       {
         "id": "AML.TA0013",
         "name": "Credential Access",
-        "order": 10
+        "order": 11
       },
       {
         "id": "AML.TA0008",
         "name": "Discovery",
-        "order": 11
+        "order": 12
       },
       {
         "id": "AML.TA0015",
         "name": "Lateral Movement",
-        "order": 12
+        "order": 13
       },
       {
         "id": "AML.TA0009",
         "name": "Collection",
-        "order": 13
+        "order": 14
       },
       {
         "id": "AML.TA0014",
         "name": "Command and Control",
-        "order": 14
+        "order": 15
       },
       {
         "id": "AML.TA0010",
         "name": "Exfiltration",
-        "order": 15
+        "order": 16
       },
       {
         "id": "AML.TA0011",
         "name": "Impact",
-        "order": 16
+        "order": 17
       }
     ],
     "items": [
@@ -817,8 +822,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0043.000",
-        "name": "Craft Adversarial Data: White-Box Optimization",
-        "short_name": "White-Box Optimization",
+        "name": "Craft Adversarial Data: Gradient-Based Optimization",
+        "short_name": "Gradient-Based Optimization",
         "parent_id": "AML.T0043",
         "tactic_ids": [
           "AML.TA0001"
@@ -826,8 +831,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0043.001",
-        "name": "Craft Adversarial Data: Black-Box Optimization",
-        "short_name": "Black-Box Optimization",
+        "name": "Craft Adversarial Data: Query-Based Optimization",
+        "short_name": "Query-Based Optimization",
         "parent_id": "AML.T0043",
         "tactic_ids": [
           "AML.TA0001"
@@ -835,8 +840,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0043.002",
-        "name": "Craft Adversarial Data: Black-Box Transfer",
-        "short_name": "Black-Box Transfer",
+        "name": "Craft Adversarial Data: Transfer-Based Crafting",
+        "short_name": "Transfer-Based Crafting",
         "parent_id": "AML.T0043",
         "tactic_ids": [
           "AML.TA0001"
@@ -844,8 +849,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0043.003",
-        "name": "Craft Adversarial Data: Manual Modification",
-        "short_name": "Manual Modification",
+        "name": "Craft Adversarial Data: Heuristic-Based Modification",
+        "short_name": "Heuristic-Based Modification",
         "parent_id": "AML.T0043",
         "tactic_ids": [
           "AML.TA0001"
@@ -853,8 +858,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0043.004",
-        "name": "Craft Adversarial Data: Insert Backdoor Trigger",
-        "short_name": "Insert Backdoor Trigger",
+        "name": "Craft Adversarial Data: Craft Backdoor-Trigger Inputs",
+        "short_name": "Craft Backdoor-Trigger Inputs",
         "parent_id": "AML.T0043",
         "tactic_ids": [
           "AML.TA0001"
@@ -987,15 +992,6 @@ export const integrationCatalogs = {
         ]
       },
       {
-        "external_id": "AML.T0051.002",
-        "name": "LLM Prompt Injection: Triggered",
-        "short_name": "Triggered",
-        "parent_id": "AML.T0051",
-        "tactic_ids": [
-          "AML.TA0005"
-        ]
-      },
-      {
         "external_id": "AML.T0052",
         "name": "Phishing",
         "short_name": "Phishing",
@@ -1042,8 +1038,25 @@ export const integrationCatalogs = {
         "short_name": "LLM Jailbreak",
         "parent_id": null,
         "tactic_ids": [
-          "AML.TA0012",
-          "AML.TA0007"
+          "AML.TA0016"
+        ]
+      },
+      {
+        "external_id": "AML.T0054.000",
+        "name": "LLM Jailbreak: Prompting",
+        "short_name": "Prompting",
+        "parent_id": "AML.T0054",
+        "tactic_ids": [
+          "AML.TA0016"
+        ]
+      },
+      {
+        "external_id": "AML.T0054.001",
+        "name": "LLM Jailbreak: Model Modification",
+        "short_name": "Model Modification",
+        "parent_id": "AML.T0054",
+        "tactic_ids": [
+          "AML.TA0016"
         ]
       },
       {
@@ -1156,8 +1169,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0067.002",
-        "name": "LLM Response Components Manipulation: Action Summaries",
-        "short_name": "Action Summaries",
+        "name": "LLM Response Components Manipulation: Action Reporting",
+        "short_name": "Action Reporting",
         "parent_id": "AML.T0067",
         "tactic_ids": [
           "AML.TA0007"
@@ -1277,7 +1290,7 @@ export const integrationCatalogs = {
         "short_name": "Corrupt AI Model Files to Impair Scanning",
         "parent_id": null,
         "tactic_ids": [
-          "AML.TA0007"
+          "AML.TA0016"
         ]
       },
       {
@@ -1341,7 +1354,7 @@ export const integrationCatalogs = {
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0006",
-          "AML.TA0007"
+          "AML.TA0016"
         ]
       },
       {
@@ -1549,7 +1562,7 @@ export const integrationCatalogs = {
         "short_name": "Delay Execution of LLM Instructions",
         "parent_id": null,
         "tactic_ids": [
-          "AML.TA0007"
+          "AML.TA0016"
         ]
       },
       {
@@ -1662,8 +1675,8 @@ export const integrationCatalogs = {
       },
       {
         "external_id": "AML.T0107",
-        "name": "Exploitation for Defense Evasion",
-        "short_name": "Exploitation for Defense Evasion",
+        "name": "Exploitation for Stealth",
+        "short_name": "Exploitation for Stealth",
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0007"
@@ -2243,6 +2256,42 @@ export const integrationCatalogs = {
         "parent_id": null,
         "tactic_ids": [
           "AML.TA0009"
+        ]
+      },
+      {
+        "external_id": "AML.T0154",
+        "name": "Tamper with AI Agent Monitoring",
+        "short_name": "Tamper with AI Agent Monitoring",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0016"
+        ]
+      },
+      {
+        "external_id": "AML.T0155",
+        "name": "Exploitation for Defense Impairment",
+        "short_name": "Exploitation for Defense Impairment",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0016"
+        ]
+      },
+      {
+        "external_id": "AML.T0156",
+        "name": "AI-Driven UI Automation",
+        "short_name": "AI-Driven UI Automation",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0001"
+        ]
+      },
+      {
+        "external_id": "AML.T0157",
+        "name": "AI Agent Activation",
+        "short_name": "AI Agent Activation",
+        "parent_id": null,
+        "tactic_ids": [
+          "AML.TA0005"
         ]
       }
     ]

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261201",
-  "data_version": "2026.12.01",
+  "aidefend_version": "1.20270101",
+  "data_version": "2027.01.01",
   "unit_rule": "Every entry in controls is an independently selectable control unit. Entries in families are navigation only and must not be treated as countermeasures.",
   "counts": {
-    "actionable_controls": 313,
+    "actionable_controls": 314,
     "standalone_techniques": 35,
-    "leaf_subtechniques": 278,
+    "leaf_subtechniques": 279,
     "families": 58
   },
   "controls": [
@@ -66,6 +66,10 @@
           {
             "id": "AID-H-021.002",
             "comparison": "AID-M-001.002 inventories the approved model-interface tuple and reconciles the effective composition of deployed replicas; AID-H-021.002 verifies and admits signed startup or runtime control artifacts for an agent.\nFor an agent deployment, the same configuration bytes may support both controls, but composition reconciliation must not be scored again as runtime artifact admission."
+          },
+          {
+            "id": "AID-D-004.001",
+            "comparison": "AID-M-001.002 compares the approved composition of a release with what each deployed replica uses, including templates, parsers, and settings; AID-D-004.001 checks again that stored files still match their signed manifests.\nUnchanged files do not show which of them a replica uses, and a correct composition does not show that the stored files are unchanged."
           }
         ]
       },
@@ -457,9 +461,9 @@
         "validation",
         "operation"
       ],
-      "description_text": "Establishes a signed, version-bound baseline of expected eXplainable AI (XAI) outputs for the exact model and a governed set of known-benign inputs. Record typical feature attributions, decision rules, explainer configuration, input-population digest, and model digest so later comparisons use the same reference contract.",
+      "description_text": "Establishes a signed, version-bound baseline of expected eXplainable AI (XAI) outputs for the exact model and a governed set of known-benign inputs. Record typical feature attributions, decision rules, explainer configuration, feature order, class labels, and the digests of the model, the preprocessing, and the input population, so later comparisons use the same reference contract.",
       "scope_boundary": {
-        "responsibility": "Owns signed, version-bound reference explanations for a governed benign input population, including explainer configuration, feature attributions, stability expectations, model digest, and population digest.",
+        "responsibility": "Owns signed, version-bound reference explanations for a governed benign input population, including explainer configuration, feature order, feature attributions for each class, stability expectations, and the digests of the model, the preprocessing, and the population.",
         "related_techniques": [
           {
             "id": "AID-D-006",
@@ -1916,9 +1920,9 @@
         "validation",
         "operation"
       ],
-      "description_text": "Statically scan model artifacts, checkpoints, adapters, and packaged model bundles before they are imported, mirrored, loaded, promoted, or deployed. The control inspects serialized model bytes and archive members for unsafe deserialization primitives, dangerous pickle globals, embedded code, custom loader requirements, unexpected scripts, and model-format policy violations without executing the artifact.",
+      "description_text": "Statically scan model artifacts, checkpoints, adapters, and packaged model bundles before they are imported, mirrored, loaded, promoted, or deployed. The control inspects serialized model bytes and archive members for unsafe deserialization primitives, dangerous pickle globals, embedded code, custom loader requirements, unexpected scripts, and model-format policy violations without executing the artifact. It also compares the chat template and system text that come with a downloaded model with approved texts, because they can hold instructions that a malware scanner does not report.",
       "scope_boundary": {
-        "responsibility": "Owns format-aware static malware, unsafe-serialization, archive, and loader-hazard scanning of model artifacts before any model loader executes them. Its clean verdict is admission evidence, not proof of safe execution.",
+        "responsibility": "Owns format-aware static malware, unsafe-serialization, archive, and loader-hazard scanning of model artifacts, and the comparison of their chat templates and system texts with approved ones, before any model loader executes them. Its clean verdict is admission evidence, not proof of safe execution.",
         "related_techniques": [
           {
             "id": "AID-H-003.001",
@@ -1960,7 +1964,7 @@
         "operation",
         "improvement"
       ],
-      "description_text": "Continuously identify and remediate known vulnerabilities in deployed AI software components, including inference servers, orchestration frameworks, agent and MCP runtimes or SDKs, plugins, containers, and supporting libraries after initial admission. Maintain a versioned deployed-component inventory, ecosystem-specific advisory coverage, policy-defined remediation deadlines, rebuild-and-redeploy updates, staged rollout and rollback, and time-bound compensating controls when a compatible fix is unavailable. Close a finding only after independent fleet readback proves the affected population is remediated or an approved exception remains effective.",
+      "description_text": "Continuously identify and remediate known vulnerabilities in deployed AI software components, including inference servers, orchestration frameworks, AI gateways, guardrails and content filters, agent and MCP runtimes or SDKs, plugins, containers, and supporting libraries after initial admission. Maintain a versioned deployed-component inventory, ecosystem-specific advisory coverage, policy-defined remediation deadlines, rebuild-and-redeploy updates, staged rollout and rollback, and time-bound compensating controls when a compatible fix is unavailable. Close a finding only after independent fleet readback proves the affected population is remediated or an approved exception remains effective.",
       "scope_boundary": {
         "responsibility": "Owns continuous vulnerability discovery, prioritization, remediation decisions, compatible rebuild or replacement, staged deployment, rollback, compensating-control expiry, and complete-fleet verification for deployed AI software after initial build or deployment admission.",
         "related_techniques": [
@@ -2038,19 +2042,28 @@
       "tactic_id": "harden",
       "family_id": "AID-H-004",
       "pillar": [
-        "infra"
+        "infra",
+        "app"
       ],
       "phase": [
         "building",
         "operation"
       ],
-      "description_text": "Focuses on securing access for human users, such as developers, data scientists, and system administrators, who manage and interact with AI systems. The goal is to enforce strong authentication and granular permissions for human identities. It also sets the ceiling on administrative operations in a hosted AI provider's account or tenant, whichever identity invokes them: turning AI services or models on, issuing provider keys, changing logging, guardrail and data-retention settings, and linking billing. Organization-level policy denies these operations in accounts that are not approved for AI use; in approved accounts it limits use to the approved models and reserves the remaining administrative operations for named administrator roles.",
+      "description_text": "Focuses on securing access for human users of AI systems: the developers, data scientists, and administrators who run them, and the end users, customer-tenant members, and contractors who use an AI product. The goal is to enforce strong authentication and granular permissions for human identities.\n\nIt also sets the ceiling on administrative operations in a hosted AI provider's account or tenant, whichever identity invokes them: turning AI services or models on, issuing provider keys, changing logging, guardrail and data-retention settings, and linking billing. Organization-level policy denies these operations in accounts that are not approved for AI use; in approved accounts it limits use to the approved models and reserves the remaining administrative operations for named administrator roles.",
       "scope_boundary": {
-        "responsibility": "Owns authentication, least privilege, privileged-access management, recertification, and deprovisioning for human developers, operators, data scientists, reviewers, and administrators accessing AI systems. It also owns the organization- or tenant-level limit on who may enable, expand or reconfigure a hosted AI service, for human and machine identities alike; authenticating workload calls to an approved service remains with AID-H-004.002.",
+        "responsibility": "Owns authentication, least privilege, privileged-access management, recertification, and deprovisioning for human developers, operators, data scientists, reviewers, and administrators accessing AI systems, and for the end users, customer-tenant members, and contractors of an AI product, including their access to its conversations, agents, knowledge bases, connectors, and provider keys. It also owns the organization- or tenant-level limit on who may enable, expand or reconfigure a hosted AI service, for human and machine identities alike; authenticating workload calls to an approved service remains with AID-H-004.002.",
         "related_techniques": [
           {
             "id": "AID-H-004.002",
             "comparison": "AID-H-004.001 governs human and privileged identities, and sets the organization-level ceiling on hosted AI provider use and administration for every identity; AID-H-004.002 authenticates workloads, services, jobs, applications, and external machine integrations.\nHuman MFA and PAM do not establish workload identity, while service credentials do not grant a person privileged access."
+          },
+          {
+            "id": "AID-H-018.002",
+            "comparison": "AID-H-004.001 decides whether a signed-in person may open, change, share, export, or administer an object of the AI product; AID-H-018.002 decides operations that a model or an agent starts, at the tool adapter or service that carries them out.\nA person who may open a conversation does not thereby allow every tool call that the conversation starts."
+          },
+          {
+            "id": "AID-H-020.003",
+            "comparison": "AID-H-004.001 decides whether a person may use or manage a knowledge base as an object of the AI product; AID-H-020.003 filters the documents and chunks that retrieval may put into this person's context."
           }
         ]
       },
@@ -2262,6 +2275,10 @@
           {
             "id": "AID-I-003",
             "comparison": "Containment owns disabling access after a finding; this control owns release denial and exposure configuration."
+          },
+          {
+            "id": "AID-H-004.009",
+            "comparison": "AID-H-004.006 governs agents that the organization publishes itself on a vendor's platform; AID-H-004.009 governs AI applications of other companies that staff connect to the organization's data."
           }
         ]
       },
@@ -2332,9 +2349,9 @@
         "validation",
         "operation"
       ],
-      "description_text": "Limit what each deployed agent or AI workload can do at the services it reaches, in the access policy of those services themselves: the cloud provider's IAM, the data store, the secret store, the container registry, the memory service, a third-party API. Give each agent its own identity, grant only the actions and the named resources its workflow uses, and confirm the limit by calling the service directly as that identity.\n\nA prompt-injected or compromised agent, and anyone who obtains its credential, can call these services directly. Such a call never passes through the agent's tool dispatcher, so tool-level authorization does not bound it. Deployment tooling that generates one broad role for every agent, and published research in which one agent's role could read other agents' memory and pull their container images, anchor this control.\n\nThis applies when a deployed agent, agent runtime, inference service, or other AI workload that the organization runs holds an identity or credential that a downstream service accepts directly; a workload that holds no such credential is NOT_APPLICABLE. PASS requires that, for every such identity, the downstream service serves the calls the workflow needs and refuses a direct call for another agent's or tenant's resource and for an action the workflow does not use. An out-of-scope call that succeeds is FAIL. An identity whose effective permissions cannot be read or tested is INSUFFICIENT_DATA, and a failed policy read or test run is ERROR.",
+      "description_text": "Limit what each agent or AI workload can do at the services it reaches, in the access policy of those services themselves: the cloud provider's IAM, the data store, the secret store, the container registry, the memory service, a third-party API. Give each agent its own identity, grant only the actions and the named resources its workflow uses, and confirm the limit by calling the service directly as that identity.\n\nA prompt-injected or compromised agent, and anyone who obtains its credential, can call these services directly. Such a call never passes through the agent's tool dispatcher, so tool-level authorization does not bound it. Deployment tooling that generates one broad role for every agent, and published research in which one agent's role could read other agents' memory and pull their container images, anchor this control.\n\nThis applies when a deployed agent, a coding agent on a developer's machine, an agent runtime, an inference service, or other AI workload that the organization runs holds an identity or credential that a downstream service accepts directly; a workload that holds no such credential is NOT_APPLICABLE. PASS requires that, for every such identity, the downstream service serves the calls the workflow needs and refuses a direct call for another agent's or tenant's resource and for an action the workflow does not use. An out-of-scope call that succeeds is FAIL. An identity whose effective permissions cannot be read or tested is INSUFFICIENT_DATA, and a failed policy read or test run is ERROR.",
       "scope_boundary": {
-        "responsibility": "Owns the effective authorization of each deployed agent or AI workload identity at the downstream services that accept its credential directly: one identity per agent, grants limited to named resources and required actions, and a direct-call test that proves the limit. It covers cloud roles, service accounts, and the API keys or tokens the workload holds for third-party services. It does not authenticate the workload, decide tool calls inside the agent, or cover training-job roles, release-pipeline identities, MCP upstream delegation, or the connection identities of agents published on vendor-hosted low-code platforms.",
+        "responsibility": "Owns the effective authorization of each agent or AI workload identity, whether deployed or running on a developer's machine, at the downstream services that accept its credential directly: one identity per agent, grants limited to named resources and required actions, and a direct-call test that proves the limit. It covers cloud roles, service accounts, and the API keys or tokens the workload holds for third-party services. It does not authenticate the workload, decide tool calls inside the agent, or cover training-job roles, release-pipeline identities, MCP upstream delegation, or the connection identities of agents published on vendor-hosted low-code platforms.",
         "related_techniques": [
           {
             "id": "AID-H-004.002",
@@ -2346,7 +2363,7 @@
           },
           {
             "id": "AID-H-004.006",
-            "comparison": "AID-H-004.006 owns the connector and trigger identities of agents published on vendor-hosted and low-code platforms, including the comparison of a connection account's permissions with the agent's audience; AID-H-004.008 owns the identities of agents and AI workloads the organization deploys in its own cloud accounts and infrastructure."
+            "comparison": "AID-H-004.006 owns the connector and trigger identities of agents published on vendor-hosted and low-code platforms, including the comparison of a connection account's permissions with the agent's audience; AID-H-004.008 owns the identities of agents and AI workloads the organization deploys in its own cloud accounts and infrastructure, and of coding agents on its developers' machines."
           },
           {
             "id": "AID-H-018.002",
@@ -2366,7 +2383,7 @@
           },
           {
             "id": "AID-H-023",
-            "comparison": "AID-H-023 owns the permissions of release and publishing workflows in CI; AID-H-004.008 does not cover CI job tokens."
+            "comparison": "AID-H-023 owns the permissions of release and publishing workflows in CI; AID-H-004.008 does not cover CI job tokens. Other CI jobs are covered by AID-H-004.007, for agents that a pull request, issue, or comment starts, and by AID-H-004.002, for tests, evaluations, and previews that hold a model key."
           },
           {
             "id": "AID-H-034.002",
@@ -2383,6 +2400,59 @@
         ]
       },
       "url": "https://aidefend.net/#t=AID-H-004.008"
+    },
+    {
+      "id": "AID-H-004.009",
+      "name": "Third-Party AI Assistant Connector & Delegated Grant Controls",
+      "actionable": true,
+      "kind": "sub-technique",
+      "tactic": "Harden",
+      "tactic_id": "harden",
+      "family_id": "AID-H-004",
+      "pillar": [
+        "app",
+        "infra"
+      ],
+      "phase": [
+        "building",
+        "validation",
+        "operation"
+      ],
+      "description_text": "Control which third-party AI applications can obtain and keep access to organization data through connectors and delegated authorization. The identity administrator at the issuing system and the administrator of the assistant allow only approved applications, limit each one to its approved identity, scopes, and actions, and remove grants that are not on the approved list.\n\nAn assistant that staff connect to mail, files, or customer records holds a standing grant at the issuing system. Tightening the consent setting does not remove grants that already exist, and stolen tokens of a connected AI application have been used to export customer data from many organizations.\n\nThis applies when staff can connect a third-party AI application to organization data, even if no grant exists yet; an organization whose platforms offer no such connection is NOT_APPLICABLE. PASS requires that an approved connection works, an unapproved application and a scope increase are refused, and the grants read back from the issuing system match the approved list. An unapproved grant that is still active is FAIL. Grants that cannot be read from the issuing system are INSUFFICIENT_DATA, and a failed read or test run is ERROR.",
+      "scope_boundary": {
+        "responsibility": "Owns the preventive approval, scope limit, and recurring reconciliation of the connector and delegated access that third-party AI applications hold to organization data, enforced at the issuing system and in the assistant's administration settings. It does not cover sign-in tenant restrictions, oversharing in the source system, browser extensions, agents the organization publishes or deploys itself, or incident-time revocation.",
+        "related_techniques": [
+          {
+            "id": "AID-H-004.006",
+            "comparison": "AID-H-004.009 governs AI applications of other companies that staff connect to the organization's data; AID-H-004.006 governs agents that the organization publishes itself on a vendor's platform, including their audience and their connector identities."
+          },
+          {
+            "id": "AID-E-001.004",
+            "comparison": "AID-H-004.009 decides in advance which AI applications may hold a grant, and removes the ones that are not approved in its regular comparison; AID-E-001.004 revokes every grant that is tied to a compromised principal or application during an incident."
+          },
+          {
+            "id": "AID-H-004.001",
+            "comparison": "AID-H-004.009 decides which third-party AI application may act with a person's access at the system that holds the data; AID-H-004.001 decides what the person may do, in the organization's own AI product and at hosted AI providers."
+          },
+          {
+            "id": "AID-H-004.008",
+            "comparison": "AID-H-004.009 limits the access that an application of another company holds; AID-H-004.008 limits the identities of agents and AI workloads that the organization runs itself."
+          },
+          {
+            "id": "AID-H-021.001",
+            "comparison": "AID-H-004.009 controls the grant at the system that holds the data; AID-H-021.001 controls agent settings and browser extensions on the device.\nA blocked extension does not remove a grant, and a removed grant does not remove an extension that reads pages in the browser."
+          },
+          {
+            "id": "AID-M-001.004",
+            "comparison": "AID-M-001.004 discovers which external AI services and connected applications are in use; AID-H-004.009 decides which of them may hold access to organization data, and enforces that decision at the issuing system."
+          },
+          {
+            "id": "AID-D-011.004",
+            "comparison": "AID-D-011.004 detects misuse of a valid token or connector from its activity; AID-H-004.009 limits what such a token can reach before anyone misuses it."
+          }
+        ]
+      },
+      "url": "https://aidefend.net/#t=AID-H-004.009"
     },
     {
       "id": "AID-H-005.001",
@@ -3127,6 +3197,10 @@
           {
             "id": "AID-H-032.002",
             "comparison": "AID-H-009.004 owns low-level device assignment and reset across trust zones; AID-H-032.002 owns broader cross-tenant serving-state isolation across batching, KV cache, allocators, buffers, and runtime workers.\nDevice lifecycle evidence is one layer of the complete serving-state boundary."
+          },
+          {
+            "id": "AID-H-032.001",
+            "comparison": "AID-H-009.004 verifies accelerator ownership and memory sanitization at reassignment; AID-H-032.001 decides which workloads must run on capacity that no other tenant shares.\nA verified reset does not decide whether a workload may share an accelerator at the same time."
           }
         ]
       },
@@ -3996,7 +4070,7 @@
         "building",
         "operation"
       ],
-      "description_text": "Externalize fail-closed authorization decisions for model- or agent-triggered tool and service operations. Derive subject, workload, tenant, delegation, and run context from trusted identity; resolve caller-visible handles through an authoritative registry; authorize the exact canonical object, type, version, action, and context; and enforce the decision at the final adapter or service boundary. Reject stale, revoked, wrong-type, cross-tenant, cross-run, or ambiguously resolved objects without revealing whether another tenant's object exists.",
+      "description_text": "Externalize fail-closed authorization decisions for model- or agent-triggered tool and service operations. Derive subject, workload, tenant, delegation, and run context from trusted identity; resolve caller-visible handles through an authoritative registry; authorize the exact canonical object, type, version, action, and context; and enforce the decision at the final adapter or service boundary. Reject stale, revoked, wrong-type, cross-tenant, cross-run, or ambiguously resolved objects without revealing whether another tenant's object exists. In account recovery, the service that sends the message takes the address from the account record, never from the conversation or the request.",
       "scope_boundary": {
         "responsibility": "Owns fail-closed runtime allow or deny decisions for non-MCP model- or agent-triggered tool and service operations from verified subject, workload, tenant, run, delegation, tool, canonical object, type, version, action, environment, and policy attributes. It owns authoritative opaque-handle resolution and final-adapter enforcement for those paths, but not filesystem resolution, inference shared-memory topology, MCP-local object policy, or generic authorization for unrelated APIs.",
         "related_techniques": [
@@ -4055,7 +4129,7 @@
         "validation",
         "operation"
       ],
-      "description_text": "Before executing a high-impact tool call such as a payment, infrastructure change, code execution, or knowledge-base/memory write, require an independent validation channel and, when policy requires it, fresh step-up or human approval bound to the exact immutable action plan. The enforcement adapter verifies every signature, identity, action digest, expiry, evidence reference, and policy version locally at the executor boundary; missing or unverifiable inputs deny or degrade the action.",
+      "description_text": "Before executing a high-impact tool call such as a payment, infrastructure change, code execution, change of a user's contact address or sign-in method, or knowledge-base/memory write, require an independent validation channel and, when policy requires it, fresh step-up or human approval bound to the exact immutable action plan. The enforcement adapter verifies every signature, identity, action digest, expiry, evidence reference, and policy version locally at the executor boundary; missing or unverifiable inputs deny or degrade the action.",
       "scope_boundary": {
         "responsibility": "Owns independent validation and, when required, fresh step-up or human approval for a high-impact immutable action plan, including local verification of identity, action digest, signatures, evidence, expiry, policy, one-time use, and the canonical signed gate receipt.",
         "related_techniques": [
@@ -4623,19 +4697,20 @@
         "app"
       ],
       "phase": [
-        "building"
+        "building",
+        "operation"
       ],
-      "description_text": "Proactively prevents the creation and use of insecure AI agent configurations on developer endpoints. This is a 'shift-left' defense that uses endpoint security tools, policy-as-code scanners, and local development guardrails to block high-risk settings before they can ever be committed to source control or executed.",
+      "description_text": "Proactively prevents the creation and use of insecure AI agent configurations on developer endpoints and on other managed endpoints that run AI clients. This is a 'shift-left' defense that uses endpoint security tools, policy-as-code scanners, and local development guardrails to block high-risk settings before they can ever be committed to source control or executed. For staff who use an AI assistant in a browser, managed browser policy lets only approved extensions run and keeps them away from the assistant's pages.",
       "scope_boundary": {
-        "responsibility": "Owns developer-endpoint, pre-commit, repository, schema, and policy controls that prevent insecure agent configuration from being created, committed, or accepted during development.",
+        "responsibility": "Owns endpoint, pre-commit, repository, schema, and policy controls that keep insecure agent configuration, and browser extensions that are not approved, from being committed, accepted, or activated on developer endpoints and other managed endpoints that run AI clients.",
         "related_techniques": [
           {
             "id": "AID-H-021.002",
-            "comparison": "AID-H-021.001 blocks insecure configuration before commit or build acceptance; AID-H-021.002 verifies and enforces signed configuration at agent startup and runtime.\nShift-left checks do not prove the running agent loaded the approved bytes."
+            "comparison": "AID-H-021.001 blocks insecure configuration before commit or build acceptance; AID-H-021.002 verifies and enforces signed configuration at agent startup and runtime.\nShift-left checks do not prove the running agent loaded the approved bytes. AID-H-021.001 also stops an unapproved setting or extension on a managed endpoint before it takes effect."
           },
           {
             "id": "AID-H-021.005",
-            "comparison": "AID-H-021.001 prevents unsafe workspace and agent configuration from being authored or accepted in source; AID-H-021.005 evaluates the effective workspace manifest before execution-capable surfaces activate.\nA pre-commit check does not grant runtime workspace trust, and the trust gate does not replace source-policy enforcement."
+            "comparison": "AID-H-021.001 prevents unsafe workspace and agent configuration from being authored or accepted in source; AID-H-021.005 evaluates the effective workspace manifest before execution-capable surfaces activate.\nA pre-commit check does not grant runtime workspace trust, and the trust gate does not replace source-policy enforcement. AID-H-021.001 also stops an unapproved setting or extension on a managed endpoint before it takes effect."
           }
         ]
       },
@@ -4662,7 +4737,7 @@
         "related_techniques": [
           {
             "id": "AID-H-021.001",
-            "comparison": "AID-H-021.002 enforces authenticity and approved state in the running agent; AID-H-021.001 prevents insecure configuration during development.\nRuntime verification remains necessary even after pre-commit policy passes."
+            "comparison": "AID-H-021.002 enforces authenticity and approved state in the running agent; AID-H-021.001 prevents insecure configuration during development.\nRuntime verification remains necessary even after pre-commit policy passes. AID-H-021.001 also stops an unapproved setting or extension on a managed endpoint before it takes effect."
           },
           {
             "id": "AID-D-004.005",
@@ -4780,7 +4855,7 @@
         "related_techniques": [
           {
             "id": "AID-H-021.001",
-            "comparison": "AID-H-021.001 owns development-time configuration quality and repository policy checks; AID-H-021.005 owns local restricted-before-trust activation when a workspace is opened or changes.\nA pre-commit check does not prove the local client withheld repository automation."
+            "comparison": "AID-H-021.001 owns development-time configuration quality and repository policy checks; AID-H-021.005 owns local restricted-before-trust activation when a workspace is opened or changes.\nA pre-commit check does not prove the local client withheld repository automation. AID-H-021.001 also stops an unapproved setting or extension on a managed endpoint before it takes effect."
           },
           {
             "id": "AID-H-021.002",
@@ -5264,13 +5339,13 @@
         "building",
         "operation"
       ],
-      "description_text": "Ensure that credentials used by the MCP client to authenticate with remote servers (API keys, OAuth tokens, refresh tokens, client certificates, session tokens) are stored using platform-native secure storage mechanisms such as OS keychains, encrypted secret stores, or hardware-backed keystores rather than plaintext configuration files.\n\nThis sub-technique also covers credential lifecycle management (rotation, expiry enforcement, revocation propagation, logout cleanup, and client deauthorization) and issuer binding: each stored OAuth credential is used only with the authorization server that issued it, and a refresh token or client secret is never sent to a different one. This directly addresses one of the most common weaknesses in current MCP client implementations: credentials stored in readable local JSON or text configuration files.",
+      "description_text": "Ensure that credentials held by an MCP or tool client, or by a hosted platform on behalf of its users, to authenticate with remote servers (API keys, OAuth tokens, refresh tokens, client certificates, session tokens) are stored using platform-native secure storage mechanisms such as OS keychains, encrypted secret stores, or hardware-backed keystores rather than plaintext configuration files.\n\nThis sub-technique also covers credential lifecycle management (rotation, expiry enforcement, revocation propagation, logout cleanup, and client deauthorization) and destination binding: each stored credential is used only with the destination registered for it: a refresh token or client secret only with the authorization server that issued it, an access token only with the resource it was issued for, and an API key or other static credential only with its registered service and account. This directly addresses one of the most common weaknesses in current MCP client implementations: credentials stored in readable local JSON or text configuration files.",
       "scope_boundary": {
-        "responsibility": "Owns secure local storage, issuer binding, rotation, expiry, revocation propagation, logout cleanup, and deauthorization of credentials held by an MCP or tool client, so that each stored credential is used only with the authorization server that issued it. It does not define server authentication policy or revoke the upstream credential authority's objects.",
+        "responsibility": "Owns secure storage, destination binding, rotation, expiry, revocation propagation, logout cleanup, and deauthorization of credentials held by an MCP or tool client, or by a hosted platform on behalf of its users, so that each stored credential is used only with the destination registered for it: a refresh token or client secret only with the authorization server that issued it, an access token only with the resource it was issued for, and an API key or other static credential only with its registered service and account. It does not define server authentication policy or revoke the upstream credential authority's objects.",
         "related_techniques": [
           {
             "id": "AID-H-004.002",
-            "comparison": "AID-H-028.002 protects credentials in the MCP client and their local lifecycle; AID-H-004.002 defines service and API authentication controls across the broader system.\nSecure storage does not determine whether the remote service accepts the credential correctly."
+            "comparison": "AID-H-028.002 protects the credentials that an MCP client, a tool client, or a hosted platform stores, and their lifecycle there; AID-H-004.002 defines service and API authentication controls across the broader system.\nSecure storage does not determine whether the remote service accepts the credential correctly."
           },
           {
             "id": "AID-E-001",
@@ -5881,6 +5956,10 @@
           {
             "id": "AID-H-033.003",
             "comparison": "AID-H-032.001 decides shared versus dedicated tenancy; AID-H-033.003 decides eligible provider endpoints and regions from residency, retention, and training-use constraints.\nCapacity isolation and legal or geographic routing are separate dimensions."
+          },
+          {
+            "id": "AID-H-009.004",
+            "comparison": "AID-H-032.001 decides that a workload must not share an accelerator with other tenants; AID-H-009.004 verifies who owns the accelerator during execution and that its memory is sanitized before another tenant uses it.\nDedicated capacity does not prove that the memory was sanitized."
           }
         ]
       },
@@ -6993,7 +7072,7 @@
       "phase": [
         "operation"
       ],
-      "description_text": "Compare live feature, prediction, or token-probability distributions against trusted reference baselines to detect data drift, concept drift, poisoned traffic, uncertainty shifts, and subtle degradation in model behavior. This sub-technique applies to classical ML services and to self-hosted or vendor-hosted inference APIs that expose a complete, documented top-k log-probability signal.",
+      "description_text": "Compare live feature, prediction, or token-probability distributions against trusted reference baselines to detect data drift, output distribution drift, poisoned traffic, uncertainty shifts, and subtle changes in model behavior. A stable distribution does not show that the answers are right. This sub-technique applies to classical ML services and to self-hosted or vendor-hosted inference APIs that expose a complete, documented top-k log-probability signal.",
       "scope_boundary": {
         "responsibility": "Owns unlabeled production drift findings from live input-feature, prediction-output, and provider- or runtime-exposed token-probability distributions compared with signed reference distributions. It does not claim access to hidden logits that the serving interface does not return.",
         "related_techniques": [
@@ -7467,6 +7546,10 @@
           {
             "id": "AID-M-002.002",
             "comparison": "AID-M-002.002 owns authoritative whole-artifact digest and signature creation and verification at ingestion, transfer, load, or admission; AID-D-004.001 independently replays those checks over a declared candidate or deployed snapshot and emits findings for drift.\nThe same promotion-time verification cannot earn a second PASS under Detect, and detector coverage cannot replace artifact admission."
+          },
+          {
+            "id": "AID-M-001.002",
+            "comparison": "AID-D-004.001 verifies the bytes of stored artifacts against signed manifests; AID-M-001.002 records the approved composition of a release and compares it with what each deployed replica uses.\nA replica can use the wrong combination of files although each file is unchanged."
           }
         ]
       },
@@ -7817,9 +7900,9 @@
       "phase": [
         "operation"
       ],
-      "description_text": "Record privacy-preserving forensic telemetry for autonomous and agentic AI systems beyond standard API request/response logs. Capture approved goal identifiers, observable plan or rationale summaries, proposed and executed actions, tool argument and result hashes, policy and verifier decisions, authenticated principals, and memory or knowledge-base interactions.",
+      "description_text": "Record privacy-preserving forensic telemetry for autonomous and agentic AI systems beyond standard API request/response logs. Capture approved goal identifiers, observable plan or rationale summaries, proposed and executed actions, tool argument and result hashes, policy and verifier decisions, authenticated principals, and memory or knowledge-base interactions. For actions that send data outside, change permissions, or delete data, compare the log with the record of the service that carried them out, so that an action that the log omits or changes is found.",
       "scope_boundary": {
-        "responsibility": "Owns privacy-bounded agent and session forensic telemetry beyond ordinary API logs, including approved goals, observable rationale summaries, proposed and executed actions, tool bindings, policy decisions, authenticated principals, and memory interactions. It excludes hidden chain-of-thought and raw scratchpads from ordinary logging.",
+        "responsibility": "Owns privacy-bounded agent and session forensic telemetry beyond ordinary API logs, including approved goals, observable rationale summaries, proposed and executed actions, tool bindings, policy decisions, authenticated principals, and memory interactions, and the comparison of logged high-risk actions with the records of the services that carried them out. It excludes hidden chain-of-thought and raw scratchpads from ordinary logging.",
         "related_techniques": [
           {
             "id": "AID-D-005.001",
@@ -7832,6 +7915,10 @@
           {
             "id": "AID-H-037.001",
             "comparison": "AID-D-005.004 intentionally logs observable summaries and action evidence without raw hidden reasoning; AID-H-037.001 governs exceptional confidential reasoning-trace access, storage, and break-glass controls.\nOrdinary forensic logging must not use the exceptional raw-reasoning path as its default data source."
+          },
+          {
+            "id": "AID-D-009.001",
+            "comparison": "AID-D-005.004 compares the agent's own log with the record of the service that carried out the action; AID-D-009.001 compares what the assistant tells its user with the recorded actions.\nBoth can use the same comparison function, but a complete log does not make a wrong summary correct."
           }
         ]
       },
@@ -10176,6 +10263,10 @@
           {
             "id": "AID-E-005",
             "comparison": "AID-E-001.004 removes authorization grants; AID-E-005 deletes rogue webhook, tool-registration, queue, schedule, and durable application-state records.\nRevoke the grant before or alongside teardown, but do not treat removal of either population as proof that the other is gone."
+          },
+          {
+            "id": "AID-H-004.009",
+            "comparison": "AID-E-001.004 revokes the grants that are tied to a compromised principal or application during an incident; AID-H-004.009 decides in advance which third-party AI applications may hold a grant, and removes unapproved ones in a regular comparison."
           }
         ]
       },
@@ -10973,9 +11064,9 @@
       "kind": "family",
       "tactic": "Harden",
       "tactic_id": "harden",
-      "description_text": "Establish trusted human and machine identities, authenticate and authorize access to AI resources, verify agent discovery information, and protect security-relevant messages across communication trust boundaries. This family covers users, workloads, services, APIs, agents, data stores, tools, and administrative interfaces; its sub-techniques define the independently implementable controls.",
+      "description_text": "Establish trusted human and machine identities, authenticate and authorize access to AI resources, limit the access that third-party AI applications hold to organization data, verify agent discovery information, and protect security-relevant messages across communication trust boundaries. This family covers users, workloads, services, APIs, agents, connected third-party AI applications, data stores, tools, and administrative interfaces; its sub-techniques define the independently implementable controls.",
       "scope_boundary": {
-        "responsibility": "Owns preventive identity, authentication, discovery provenance, communication integrity, and access controls for human users, workloads, services, APIs, agents, data stores, tools, and administrative AI surfaces.",
+        "responsibility": "Owns preventive identity, authentication, discovery provenance, communication integrity, and access controls for human users, workloads, services, APIs, agents, connected third-party AI applications, data stores, tools, and administrative AI surfaces.",
         "related_techniques": []
       },
       "children": [
@@ -10986,7 +11077,8 @@
         "AID-H-004.005",
         "AID-H-004.006",
         "AID-H-004.007",
-        "AID-H-004.008"
+        "AID-H-004.008",
+        "AID-H-004.009"
       ],
       "url": "https://aidefend.net/#t=AID-H-004"
     },
@@ -11327,9 +11419,9 @@
       "kind": "family",
       "tactic": "Harden",
       "tactic_id": "harden",
-      "description_text": "This technique establishes and enforces the integrity and security of an AI agent's instructional configurations (e.g., system prompts, operational parameters, external configuration files like CLAUDE.md).\n\nDefense-in-Depth Strategy: It combines client-side controls to prevent the creation of insecure configurations in development environments, cryptographic verification at runtime to ensure the agent only operates based on a trusted, untampered directive, context-corpus governance over external runbooks, tool specifications, and operational knowledge, restricted-before-trust workspace activation, and isolation of the runtime from its oversight plane.\n\nStructured Format Mandate: Use structured, non-executable formats (e.g., schema-validated JSON or YAML) where the consuming platform supports them, and prevent configuration parsing from becoming an execution path. Repository-controlled activation surfaces still require an exact workspace trust decision even when their bytes are authentic and schema-valid.\n\nThis directly counters attacks where adversaries manipulate an agent's behavior or developer-machine authority through external, modified, or silently activated configuration.",
+      "description_text": "This technique establishes and enforces the integrity and security of an AI agent's instructional configurations (e.g., system prompts, operational parameters, external configuration files like CLAUDE.md).\n\nDefense-in-Depth Strategy: It combines client-side controls to prevent the creation of insecure configurations in development environments and on managed endpoints that run AI clients, cryptographic verification at runtime to ensure the agent only operates based on a trusted, untampered directive, context-corpus governance over external runbooks, tool specifications, and operational knowledge, restricted-before-trust workspace activation, and isolation of the runtime from its oversight plane.\n\nStructured Format Mandate: Use structured, non-executable formats (e.g., schema-validated JSON or YAML) where the consuming platform supports them, and prevent configuration parsing from becoming an execution path. Repository-controlled activation surfaces still require an exact workspace trust decision even when their bytes are authentic and schema-valid.\n\nThis directly counters attacks where adversaries manipulate an agent's behavior or developer-machine authority through external, modified, or silently activated configuration.",
       "scope_boundary": {
-        "responsibility": "Owns shift-left agent configuration controls, runtime signature enforcement, governed external context sources, restricted-before-trust workspace activation, and separation of the supervised runtime from its oversight and control plane.",
+        "responsibility": "Owns shift-left and managed-endpoint controls for agent configuration, runtime signature enforcement, governed external context sources, restricted-before-trust workspace activation, and separation of the supervised runtime from its oversight and control plane.",
         "related_techniques": []
       },
       "children": [
@@ -11459,7 +11551,7 @@
       "kind": "family",
       "tactic": "Harden",
       "tactic_id": "harden",
-      "description_text": "Harden the MCP or tool client itself - the local runtime, SDK, IDE extension, CLI client, or desktop application that sends requests to remote MCP servers, stores credentials, caches server responses, and mediates user permissions. The supported baseline is MCP v2 2026-07-28: initialize/notifications/initialized and Mcp-Session-Id are absent, protocol version and client capabilities travel in required per-request metadata, optional clientInfo carries self-reported client name and version when supplied, and explicit application handles carry cross-call state.\n\nCoverage includes:\n\n- Validating remote server authenticity before discovery or request dispatch.\n- Protecting locally stored credentials and tokens from extraction.\n- Preventing sensitive data from leaking through client-managed logs, caches, temporary files, or crash artifacts.\n- Preventing malicious server responses from triggering client-side code execution or unsafe rendering.\n- Isolating per-server request context, cache scope, credentials, and explicit application state.\n- Verifying client binary, plugin, and update integrity.\n\nRelease gate: pin the 2026-07-28 specification, authoritative v2 schema, official SDK v2 artifacts, and conformance fixtures. Reject any request whose declared version differs. Negative fixtures must prove handshake methods and session headers cannot create protocol state.",
+      "description_text": "Harden the MCP or tool client itself - the local runtime, SDK, IDE extension, CLI client, desktop application, or hosted platform that stores credentials and calls tools on behalf of its users. It sends requests to remote MCP servers, caches server responses, and mediates user permissions. The supported baseline is MCP v2 2026-07-28: initialize/notifications/initialized and Mcp-Session-Id are absent, protocol version and client capabilities travel in required per-request metadata, optional clientInfo carries self-reported client name and version when supplied, and explicit application handles carry cross-call state.\n\nCoverage includes:\n\n- Validating remote server authenticity before discovery or request dispatch.\n- Protecting stored credentials and tokens from extraction, and sending each one only to its registered destination.\n- Preventing sensitive data from leaking through client-managed logs, caches, temporary files, or crash artifacts.\n- Preventing malicious server responses from triggering client-side code execution or unsafe rendering.\n- Isolating per-server request context, cache scope, credentials, and explicit application state.\n- Verifying client binary, plugin, and update integrity.\n\nRelease gate: pin the 2026-07-28 specification, authoritative v2 schema, official SDK v2 artifacts, and conformance fixtures. Reject any request whose declared version differs. Negative fixtures must prove handshake methods and session headers cannot create protocol state.",
       "scope_boundary": {
         "responsibility": "Owns MCP and tool client or host security: remote-server trust, local credential storage, client-controlled data artifacts, response rendering, request and cache isolation, client distribution integrity, user-facing multi-round-trip input, and deprecated client sampling exceptions.",
         "related_techniques": [

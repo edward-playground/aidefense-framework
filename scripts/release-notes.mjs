@@ -8,7 +8,8 @@
 // moved, the current counts, the integration-export checksums, and the files
 // attached to the release. It reads every dataset from the tagged commits with
 // `git show`, never from the working tree, so the notes describe exactly what
-// the tag contains.
+// the tag contains. data.json leaves out the howTo text and the warnings, so
+// those two are compared from tactics/*.js at the same tags.
 //
 //   node scripts/release-notes.mjs --tag v1.20261101 [--previous v1.20261008 | --previous none]
 //                                  [--out-dir release-assets] [--repo-root <path>]
@@ -21,8 +22,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const TAG_PATTERN = /^v1\.\d{8}$/;
 export const CLAIM_BOUNDARY = 'A threat-to-control mapping says a control is relevant to a threat. ' +
@@ -38,8 +40,10 @@ const FACET_LABELS = {
   children: 'sub-technique set changed',
   description: 'description changed',
   scopeBoundary: 'scope boundary changed',
+  warning: 'warning changed',
   applicability: 'pillar or phase changed',
   guidance: 'implementation guidance changed',
+  exampleCode: 'example code updated',
   tools: 'tool lists changed',
   mappings: 'threat mappings changed',
   other: 'content hash changed without a tracked field difference',
@@ -50,11 +54,23 @@ const stable = value => JSON.stringify(value ?? null);
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const normalizeName = name => String(name ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 
-export function flattenRecords(dataset) {
+// `sources` is the result of readSourcesAtRef for the same tag. Without it the
+// example code and the warnings are not compared.
+export function flattenRecords(dataset, sources = null) {
   assert.ok(dataset && Array.isArray(dataset.tactics), 'data.json must contain a tactics array.');
   const records = new Map();
   const put = record => {
     assert.ok(!records.has(record.id), `Duplicate technique id ${record.id}.`);
+    if (sources) {
+      const source = sources.get(record.id);
+      assert.ok(source, `${record.id} is in data.json but not in tactics/*.js.`);
+      record.warning = source.warning;
+      // A family has no guidance of its own; its sub-techniques carry the code.
+      if (record.kind !== 'family') {
+        assert.equal(source.howTo.length, record.guidance.length, `${record.id} has a different number of guidance entries in tactics/*.js.`);
+        record.exampleCode = source.howTo;
+      }
+    }
     records.set(record.id, record);
   };
   const pick = (source, { kind, tactic, parent }) => ({
@@ -118,6 +134,7 @@ function facetsFor(previous, current) {
   }
   if (previous.description !== current.description) facets.push('description');
   if (stable(previous.scopeBoundary) !== stable(current.scopeBoundary)) facets.push('scopeBoundary');
+  if (stable(previous.warning) !== stable(current.warning)) facets.push('warning');
   if (stable(previous.pillar) !== stable(current.pillar) || stable(previous.phase) !== stable(current.phase)) {
     facets.push('applicability');
     detail.applicability = { pillar: { from: previous.pillar, to: current.pillar }, phase: { from: previous.phase, to: current.phase } };
@@ -126,6 +143,7 @@ function facetsFor(previous, current) {
     facets.push('guidance');
     detail.guidance = { from: previous.guidance.length, to: current.guidance.length };
   }
+  if (previous.exampleCode && current.exampleCode && stable(previous.exampleCode) !== stable(current.exampleCode)) facets.push('exampleCode');
   if (stable(previous.tools) !== stable(current.tools)) facets.push('tools');
   if (stable(previous.defendsAgainst) !== stable(current.defendsAgainst)) {
     facets.push('mappings');
@@ -206,6 +224,35 @@ export function readCatalogsAtRef(repoRoot, ref) {
     .filter(Boolean);
 }
 
+// The howTo text and the warnings per control id. The tactics files are plain
+// ES modules without imports, so a temporary copy of each one can be loaded.
+export async function readSourcesAtRef(repoRoot, ref) {
+  const git = gitAt(repoRoot);
+  const files = git('ls-tree', '--name-only', ref, 'tactics/').split('\n').filter(file => file.endsWith('.js'));
+  assert.ok(files.length, `${ref} does not contain tactics/*.js.`);
+  const sources = new Map();
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'aidefend-release-sources-'));
+  try {
+    for (const file of files) {
+      const copy = path.join(temporary, `${path.basename(file, '.js')}.mjs`);
+      fs.writeFileSync(copy, git('show', `${ref}:${file}`));
+      const tactic = Object.values(await import(pathToFileURL(copy).href)).find(value => Array.isArray(value?.techniques));
+      assert.ok(tactic, `${file} at ${ref} does not export a tactic.`);
+      for (const technique of tactic.techniques) {
+        for (const record of [technique, ...(technique.subTechniques ?? [])]) {
+          sources.set(record.id, {
+            howTo: (record.implementationGuidance ?? []).map(entry => entry.howTo ?? null),
+            warning: record.warning ?? null,
+          });
+        }
+      }
+    }
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+  return sources;
+}
+
 const describe = record => `\`${record.id}\` ${record.name}${record.kind === 'family' ? ' (family, navigation only)' : ''}`;
 
 function renderList(items, format, cap) {
@@ -241,9 +288,11 @@ function renderBody({ tag, previousTag, dataVersion, schemaVersion, diff, editio
     const { added, retired, moved, modified } = diff;
     const structural = modified.filter(record => record.facets.some(facet => ['kind', 'children'].includes(facet)));
     const renamed = modified.filter(record => record.facets.includes('name'));
-    const content = modified.filter(record => record.facets.some(facet => ['description', 'scopeBoundary', 'applicability'].includes(facet)));
+    const content = modified.filter(record => record.facets.some(facet => ['description', 'scopeBoundary', 'warning', 'applicability'].includes(facet)));
     const guidanceOrTools = modified.filter(record => record.facets.some(facet => ['guidance', 'tools'].includes(facet)) &&
-      !record.facets.some(facet => ['description', 'scopeBoundary', 'applicability', 'kind', 'children', 'name'].includes(facet)));
+      !record.facets.some(facet => ['description', 'scopeBoundary', 'warning', 'applicability', 'kind', 'children', 'name'].includes(facet)));
+    // The two lists above already name updated example code next to their other changes.
+    const exampleCode = modified.filter(record => record.facets.includes('exampleCode') && !content.includes(record) && !guidanceOrTools.includes(record));
     const mappingOnly = modified.filter(record => record.facets.every(facet => facet === 'mappings'));
     const other = modified.filter(record => record.facets.every(facet => facet === 'other'));
     const previousCounts = diff.counts.previous;
@@ -294,6 +343,11 @@ function renderBody({ tag, previousTag, dataVersion, schemaVersion, diff, editio
           ? `guidance ${record.detail.guidance.from} → ${record.detail.guidance.to} entries` : FACET_LABELS[facet]);
         return `${describe(record)}: ${parts.join(', ')}`;
       }, cap));
+    }
+    if (exampleCode.length) {
+      lines.push('### Example code updated', '',
+        'Example code or steps were updated and may include bug fixes. If you copied code from an earlier release, compare it with this one.', '');
+      lines.push(renderList(exampleCode, record => `${describe(record)}${record.facets.includes('mappings') ? ` (${FACET_LABELS.mappings} too)` : ''}`, cap));
     }
     if (mappingOnly.length) {
       lines.push('### Threat mappings changed (content unchanged)', '',
@@ -372,7 +426,7 @@ export function findPreviousTag(repoRoot, tag) {
   return candidates.at(-1) ?? null;
 }
 
-export function buildRelease({ repoRoot, tag, previous, outDir }) {
+export async function buildRelease({ repoRoot, tag, previous, outDir }) {
   assert.ok(TAG_PATTERN.test(tag), 'Tag must look like v1.YYYYMMDD.');
   const git = gitAt(repoRoot);
   git('rev-parse', '--verify', `refs/tags/${tag}^{commit}`);
@@ -384,8 +438,9 @@ export function buildRelease({ repoRoot, tag, previous, outDir }) {
   const current = readJsonAtRef(repoRoot, `refs/tags/${tag}`, 'data/data.json');
   assert.ok(current, `${tag} does not contain data/data.json.`);
   const previousData = previousTag ? readJsonAtRef(repoRoot, `refs/tags/${previousTag}`, 'data/data.json') : null;
-  const currentRecords = flattenRecords(current);
-  const diff = previousData ? diffDatasets(flattenRecords(previousData), currentRecords) : { counts: { previous: null, current: summarizeCounts(currentRecords) } };
+  const sourcesAt = async ref => (previousData ? readSourcesAtRef(repoRoot, `refs/tags/${ref}`) : null);
+  const currentRecords = flattenRecords(current, await sourcesAt(tag));
+  const diff = previousData ? diffDatasets(flattenRecords(previousData, await sourcesAt(previousTag)), currentRecords) : { counts: { previous: null, current: summarizeCounts(currentRecords) } };
   const editions = frameworkEditionChanges(
     previousTag ? readJsonAtRef(repoRoot, `refs/tags/${previousTag}`, 'data/framework-migrations.json') : null,
     readJsonAtRef(repoRoot, `refs/tags/${tag}`, 'data/framework-migrations.json'),
@@ -395,7 +450,7 @@ export function buildRelease({ repoRoot, tag, previous, outDir }) {
   fs.mkdirSync(outDir, { recursive: true });
   const changes = {
     tag, previous_tag: previousTag, data_version: current.version?.dataVersion ?? null, schema_version: current.version?.schemaVersion ?? null,
-    generated_from: 'data/data.json at both tags', framework_edition_changes: editions, ...diff,
+    generated_from: 'data/data.json and tactics/*.js at both tags', framework_edition_changes: editions, ...diff,
   };
   fs.writeFileSync(path.join(outDir, 'release-changes.json'), `${JSON.stringify(changes, null, 2)}\n`);
   const assets = hashAssets(outDir);
@@ -427,7 +482,7 @@ function parseArgs(argv) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const repoRoot = path.resolve(options.repoRoot ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
-  const result = buildRelease({ repoRoot, tag: options.tag, previous: options.previous, outDir: path.resolve(options.outDir) });
+  const result = await buildRelease({ repoRoot, tag: options.tag, previous: options.previous, outDir: path.resolve(options.outDir) });
   console.log(JSON.stringify(result));
   if (process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `notes=${result.notesPath}\nprevious_tag=${result.previousTag ?? ''}\n`);

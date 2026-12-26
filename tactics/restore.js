@@ -27,7 +27,7 @@ export const restoreTactic = {
                         "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing",
                         "AML.T0020 Training Data Poisoning",
                         "AML.T0031 Erode AI Model Integrity",
-                        "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger",
+                        "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs",
                         "AML.T0059 Erode Dataset Integrity",
                         "AML.T0076 Corrupt AI Model Files to Impair Scanning",
                         "AML.T0115 Publish Poisoned AI Artifacts",
@@ -335,7 +335,7 @@ export const restoreTactic = {
                                 "AML.T0020 Training Data Poisoning",
                                 "AML.T0059 Erode Dataset Integrity",
                                 "AML.T0031 Erode AI Model Integrity (retraining restores model integrity)",
-                                "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger (clean retraining removes the compromised model association so the registered trigger no longer activates the incident behavior)",
+                                "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs (clean retraining removes the compromised model association so the registered trigger no longer activates the incident behavior)",
                                 "AML.T0147 Poison AI Model (A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.)",
                                 "AML.T0147.000 Poison AI Model: Training on Poisoned Data (A new model is trained from validated clean inputs and tested against the incident behavior before it can replace the affected release.)",
                                 "AML.T0147.002 Poison AI Model: Model Update Poisoning (A federated recovery run starts from a trusted checkpoint and recomputes dependent rounds with the authorized retained participants. It can replace the affected model only with sufficient clean inputs, recorded exclusions and independent validation.)"
@@ -1181,6 +1181,7 @@ export const restoreTactic = {
                         "AML.T0070 RAG Poisoning",
                         "AML.T0071 False RAG Entry Injection",
                         "AML.T0051 LLM Prompt Injection (rollback removes injected content from vector index)",
+                        "AML.T0051.001 LLM Prompt Injection: Indirect (rollback and quarantine stop poisoned passages from being retrieved into the model context)",
                         "AML.T0080.000 AI Agent Context Poisoning: Memory (rollback restores poisoned retrieval memory context)",
                         "AML.T0066 Retrieval Content Crafting"
                     ]

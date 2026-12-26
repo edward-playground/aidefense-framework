@@ -33,7 +33,7 @@ function entityById(id) {
 }
 
 test('OWASP LLM registry has one complete current catalog and a one-to-one legacy migration', () => {
-    assert.equal(frameworkMigrations.registryVersion, '2026-12-01');
+    assert.equal(frameworkMigrations.registryVersion, '2027-01-01');
     assert.equal(catalog.activeEdition, '2026');
     assert.equal(catalog.activeLabel, 'OWASP LLM Top 10 2026');
     assert.equal(catalog.sourceArtifact.fileName, 'OWASP-GenAI-LLM-Top-10-2026-v1.0.pdf');
@@ -307,7 +307,7 @@ test('WebMCP query planning preserves generic lookup and prioritizes canonical m
 
 test('every active framework entity uses only canonical OWASP LLM 2026 items', () => {
     const entities = allEntities();
-    assert.equal(entities.length, 371);
+    assert.equal(entities.length, 372);
 
     for (const entity of entities) {
         const current = entity.defendsAgainst.filter(

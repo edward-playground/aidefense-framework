@@ -12,10 +12,10 @@ function embedded(name) {
   return JSON.parse(match[1]);
 }
 
-test('ATLAS 2026.11 retains the pinned official source and active identifiers', () => {
-  assert.equal(catalog.upstream_version, '2026.11');
-  assert.equal(catalog.source_artifact.git_revision, '1d789c03d4a76db50bad63c0cd7a1a7e79e23e0e');
-  assert.equal(catalog.source_artifact.sha256, 'e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce');
+test('ATLAS 2026.12 retains the pinned official source and active identifiers', () => {
+  assert.equal(catalog.upstream_version, '2026.12');
+  assert.equal(catalog.source_artifact.git_revision, '779ecb9dfec0bf7f1642e64d6e68196a326c69c8');
+  assert.equal(catalog.source_artifact.sha256, 'bfb8d17d7f9759a56e72cb036815c3d9d167e30d7f49c1165ca8ef1580e7ffe8');
   assert.equal(catalog.source_artifact.data_format_version, '6.2.0');
   const ids = new Set(catalog.items.map(x => x.external_id));
   for (const id of ['AML.T0017.004', 'AML.T0067.001', 'AML.T0067.002', 'AML.T0067.003', 'AML.T0146',
@@ -28,9 +28,9 @@ test('ATLAS 2026.11 retains the pinned official source and active identifiers', 
     'AML.T0138', 'AML.T0139', 'AML.T0140', 'AML.T0141', 'AML.T0142', 'AML.T0143', 'AML.T0144', 'AML.T0145']) {
     assert.ok(ids.has(id), id);
   }
-  assert.equal(ids.size, 235);
-  assert.equal(catalog.items.filter(item => item.parent_id).length, 98);
-  for (const id of ['AML.T0018.002', 'AML.T0024.000', 'AML.T0024.001', 'AML.T0024.002', 'AML.T0056', 'AML.T0057']) {
+  assert.equal(ids.size, 240);
+  assert.equal(catalog.items.filter(item => item.parent_id).length, 99);
+  for (const id of ['AML.T0051.002', 'AML.T0018.002', 'AML.T0024.000', 'AML.T0024.001', 'AML.T0024.002', 'AML.T0056', 'AML.T0057']) {
     assert.ok(!ids.has(id), `${id} is not an active catalog item`);
   }
 });

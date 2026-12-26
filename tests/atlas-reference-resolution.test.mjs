@@ -7,12 +7,12 @@ import { aidefendVersion } from '../aidefend-intro.js';
 
 test('every current ATLAS identifier resolves to its own current concept', () => {
     const catalog = frameworkMigrations.frameworks.atlas;
-    assert.equal(catalog.activeItems.length, 235);
+    assert.equal(catalog.activeItems.length, 240);
     for (const item of catalog.activeItems) {
         const result = resolveAtlasReference(`${item.id} ${item.name}`);
         assert.equal(result.status, 'canonical', item.id);
         assert.equal(result.canonical.id, item.id);
-        assert.equal(result.canonical.edition, '2026.11');
+        assert.equal(result.canonical.edition, '2026.12');
     }
 });
 
@@ -21,7 +21,8 @@ test('retired ATLAS IDs select semantic successors without searching obsolete te
         ['AML.T0024.001','AML.T0137.002'],
         ['AML.T0024.002','AML.T0005.001'],
         ['AML.T0056','AML.T0085.003'],
-        ['AML.T0018.002','AML.T0148']
+        ['AML.T0018.002','AML.T0148'],
+        ['AML.T0051.002','AML.T0157']
     ]) {
         const plan = buildThreatQueryPlan(from);
         assert.equal(plan.resolution.status, 'migrated');
@@ -40,15 +41,15 @@ test('retired ATLAS IDs select semantic successors without searching obsolete te
 test('historical ATLAS labels and editions preserve meaning when a current ID is reused', () => {
     const id = 'AML.T0018.000';
     assert.equal(resolveAtlasReference(id).status, 'canonical');
-    assert.equal(resolveAtlasReference('ATLAS 2026.11 ' + id).canonical.name, 'Manipulate AI Model Artifact: Modify AI Model Weights');
+    assert.equal(resolveAtlasReference('ATLAS 2026.12 ' + id).canonical.name, 'Manipulate AI Model Artifact: Modify AI Model Weights');
     for (const query of ['ATLAS 2026.10 ' + id, id + ' Poison AI Model', id + ' Manipulate AI Model: Poison AI Model']) {
         const plan = buildThreatQueryPlan(query);
         assert.equal(plan.resolution.status, 'ambiguous');
         assert.deepEqual(plan.resolution.candidates.map(c => c.id), [id, 'AML.T0147']);
         assert.deepEqual(plan.queries, []);
     }
-    for (const query of ['ATLAS 2026.11 AML.T0018.002', 'ATLAS 2026.11 ' + id + ' Poison AI Model',
-        'ATLAS 2026.10 ' + id + ' Wrong name', 'ATLAS 2026.10 ATLAS 2026.11 ' + id]) {
+    for (const query of ['ATLAS 2026.12 AML.T0018.002', 'ATLAS 2026.12 ' + id + ' Poison AI Model',
+        'ATLAS 2026.10 ' + id + ' Wrong name', 'ATLAS 2026.10 ATLAS 2026.12 ' + id]) {
         assert.equal(resolveAtlasReference(query).status, 'invalid', query);
         assert.deepEqual(buildThreatQueryPlan(query).queries, [], query);
     }

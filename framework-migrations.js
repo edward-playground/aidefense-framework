@@ -34,7 +34,10 @@ const atlasMigrations = [
     { from: { edition: '2026.10', id: 'AML.T0067.000', name: 'LLM Trusted Output Components Manipulation: Citations', shortName: 'Citations' },
         successors: ['AML.T0067.000'], reason: 'Manipulated citations are included in the expanded source-attribution technique.' },
     { from: { edition: '2026.10', id: 'AML.T0076', name: 'Corrupt AI Model' },
-        successors: ['AML.T0076'], reason: 'The former definition already required corruption of a model file to evade a scanner. The current name makes that purpose explicit.' }
+        successors: ['AML.T0076'], reason: 'The former definition already required corruption of a model file to evade a scanner. The current name makes that purpose explicit.' },
+    { from: { edition: '2026.11', id: 'AML.T0051.002', name: 'LLM Prompt Injection: Triggered', shortName: 'Triggered' },
+        successors: ['AML.T0157'],
+        reason: 'Activation by an event or a later user action is now its own technique. Instructions embedded in external content are covered by AML.T0051.001.' }
 ].map(item => ({ ...item, from: { edition: '2026.09', ...item.from },
     mappingCarryForward: 'requires-semantic-review' }));
 
@@ -46,7 +49,7 @@ const atlasMigrations = [
  */
 export const frameworkMigrations = {
     schemaVersion: "1.0",
-    registryVersion: "2026-12-01",
+    registryVersion: "2027-01-01",
     contract: "AIDEFEND framework edition and semantic migration registry",
     frameworks: {
         atlas: {

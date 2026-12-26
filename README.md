@@ -2,7 +2,7 @@
 
 [![Code License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg?style=for-the-badge)](LICENSE)
 [![Content License: CC BY 4.0](https://img.shields.io/badge/content-CC_BY_4.0-lightgrey.svg?style=for-the-badge)](LICENSE-CONTENT)
-[![Version](https://img.shields.io/badge/version-1.20261201-0ea5e9.svg?style=for-the-badge)](aidefend-intro.js)
+[![Version](https://img.shields.io/badge/version-1.20270101-0ea5e9.svg?style=for-the-badge)](aidefend-intro.js)
 [![Live Demo](https://img.shields.io/badge/live-aidefend.net-brightgreen.svg?style=for-the-badge)](https://aidefend.net)
 
 AIDEFEND is an open, implementation-oriented knowledge base of defensive controls for AI, machine-learning, LLM, multimodal, RAG, and agentic systems. It organizes defenses by security function, protected component, lifecycle phase, and the external security references they address.
@@ -12,9 +12,9 @@ AIDEFEND is an open, implementation-oriented knowledge base of defensive control
 
 ## Current source version
 
-Version `1.20261201` provides:
+Version `1.20270101` provides:
 
-- **313 actionable defensive controls**: 35 standalone techniques and 278 leaf sub-techniques
+- **314 actionable defensive controls**: 35 standalone techniques and 279 leaf sub-techniques
 - implementation guidance, production-oriented examples, verification guidance, and explicit scope boundaries
 - assessment against nine external AI security frameworks and risk catalogs
 - four exploration views: Tactics, Pillars, Phases, and Frameworks
@@ -42,7 +42,7 @@ The optional WebMCP module loads the self-contained `@mcp-b/global@4.0.0` IIFE f
 
 Every actionable AIDEFEND control is assessed against the following external reference set. Each assessment contains one or more canonical relationships or an explicit `N/A` when no defensible direct relationship applies.
 
-1. MITRE ATLAS 2026.11
+1. MITRE ATLAS 2026.12
 2. MAESTRO
 3. OWASP LLM Top 10 2026
 4. OWASP ML Top 10 2023
@@ -56,15 +56,15 @@ A mapping indicates a defensible relationship between a threat or risk and an AI
 
 Mapping relevance is reviewed at the actionable standalone-technique or leaf-sub-technique level. A non-actionable parent family's mapping list is the de-duplicated union of its reviewed child mappings for navigation and reverse lookup only; it must not be used as implementation evidence or control credit.
 
-The Frameworks view lists all 235 techniques and sub-techniques in MITRE ATLAS 2026.11 across 16 tactics. Select an ATLAS entry to see its controls. For example, a training job can reject a dataset that changed after approval by verifying the input against a protected digest. Harmful records present at approval still require data or behavior checks. For GPU memory disclosure, the applicable defense depends on whether another tenant shares a live GPU or receives it after reassignment. The hardware Trojan development and activation entries have no direct mappings in this edition. [MITRE release and change log](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11)
+The Frameworks view lists all 240 techniques and sub-techniques in MITRE ATLAS 2026.12 across 17 tactics. Select an ATLAS entry to see its controls. For example, a training job can reject a dataset that changed after approval by verifying the input against a protected digest. Harmful records present at approval still require data or behavior checks. For GPU memory disclosure, the applicable defense depends on whether another tenant shares a live GPU or receives it after reassignment. The hardware Trojan development and activation entries have no direct mappings in this edition. [MITRE release and change log](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12)
 
-Three deployment examples illustrate the November update.
+Three deployment examples show how controls answer specific attack techniques.
 
 - An assistant can check the exact command shown to a user before its own Copy button writes to the clipboard. Manual selection and commands typed into a terminal follow separate paths. [Assistant output controls](https://aidefend.net/techniques/AID-H-006.002/#AID-H-006.002-G001)
 - A self-hosted inference service can select approved extensions before workers start, then verify the required extensions on the workers receiving traffic. [Inference startup and operation authorization](https://aidefend.net/techniques/AID-H-038.002/#AID-H-038.002-G001)
 - A classifier can change what an application allows or holds even when its weights stay identical. Record the deployed input processor and label map, then replay independently labeled inputs through the service's final decision before promotion. [Release composition](https://aidefend.net/techniques/AID-M-001.002/#AID-M-001.002-G004) · [Classifier release checks](https://aidefend.net/techniques/AID-H-007.006/#AID-H-007.006-G002)
 
-For saved references, the October identifier `AML.T0018.000` covered both direct weight edits and poisoning during training. An edition-qualified October lookup asks the caller to select the applicable mechanism. A bare `AML.T0018.000` resolves to the current stored-weight technique. The retired `AML.T0018.002` now points to `AML.T0148` for executable payloads in AI artifacts.
+For saved references, the October identifier `AML.T0018.000` covered both direct weight edits and poisoning during training. An edition-qualified October lookup asks the caller to select the applicable mechanism. A bare `AML.T0018.000` resolves to the current stored-weight technique. The retired `AML.T0018.002` now points to `AML.T0148` for executable payloads in AI artifacts. The retired `AML.T0051.002` now points to `AML.T0157`, where an event or a later user action activates an AI agent.
 
 ## Explore the framework
 
@@ -79,7 +79,7 @@ For saved references, the October identifier `AML.T0018.000` covered both direct
 
 The generated dataset is available at [`data/data.json`](data/data.json). A compact navigation index is available at [`data/tactics-index.json`](data/tactics-index.json). The additive [`data/framework-migrations.json`](data/framework-migrations.json) registry identifies the current framework edition and semantic successors for superseded identifiers; it does not carry AIDEFEND mappings forward without a target-edition review.
 
-The tool-neutral integration export in [`data/integration/`](data/integration/) repackages the same release for downstream converters (first consumer: the Precogly AI security library pack). `manifest.json` locks the AIDEFEND version, release tag, `data.json` checksum and per-file checksums; `controls.json` lists the 313 actionable controls with plain-text descriptions, scope boundaries and site links, plus the 58 navigation-only families flagged `actionable: false`; `threat-control-joins.json` inverts `defendsAgainst` into one record per external threat item with the AIDEFEND controls and per-pair rationales; and `threat-catalogs/<framework_key>.json` carries upstream identifiers, names and structure only, never third-party descriptions. This release exports MITRE ATLAS, OWASP LLM Top 10 2026, OWASP ML Top 10 2023 and OWASP Top 10 for Agentic Applications 2026; the other five mapped frameworks are listed as deferred in the manifest. Every file carries `schema_version` and `aidefend_version`, the layout only gains fields within a schema version, and the folder is regenerated and verified with every release. A threat-to-control mapping says a control is relevant to a threat; it does not say the threat is mitigated, that a system is secure, or that any standard is satisfied.
+The tool-neutral integration export in [`data/integration/`](data/integration/) repackages the same release for downstream converters (first consumer: the Precogly AI security library pack). `manifest.json` locks the AIDEFEND version, release tag, `data.json` checksum and per-file checksums; `controls.json` lists the 314 actionable controls with plain-text descriptions, scope boundaries and site links, plus the 58 navigation-only families flagged `actionable: false`; `threat-control-joins.json` inverts `defendsAgainst` into one record per external threat item with the AIDEFEND controls and per-pair rationales; and `threat-catalogs/<framework_key>.json` carries upstream identifiers, names and structure only, never third-party descriptions. This release exports MITRE ATLAS, OWASP LLM Top 10 2026, OWASP ML Top 10 2023 and OWASP Top 10 for Agentic Applications 2026; the other five mapped frameworks are listed as deferred in the manifest. Every file carries `schema_version` and `aidefend_version`, the layout only gains fields within a schema version, and the folder is regenerated and verified with every release. A threat-to-control mapping says a control is relevant to a threat; it does not say the threat is mitigated, that a system is secure, or that any standard is satisfied.
 
 The source of truth for AIDEFEND-authored framework content is `tactics/*.js`. Do not edit generated JSON files directly.
 
@@ -125,13 +125,12 @@ Requirements:
 
 ```bash
 npm run generate
-npm run count
 npm run generate -- --check
 ```
 
 `npm run generate` regenerates the public dataset from the tracked tactic source and validates the public keyword lock and technique hierarchy. `npm run generate -- --check` performs the same validation without rewriting tracked outputs. These public commands do not run the maintainer-only source-freshness, mapping, semantic-boundary, or external-reference review workflow.
 
-Run `npm test` with Node.js and Python 3 available. The core public regression tests use the Python standard library. The optional reconstruction test uses Torch, NumPy and Pillow.
+Run `npm test` with Node.js. The public tests cover the website, the generated datasets and the release scripts. GitHub runs the same tests before it publishes the website or a release.
 
 ## Repository structure
 
@@ -139,7 +138,7 @@ Run `npm test` with Node.js and Python 3 available. The core public regression t
 tactics/                 AIDEFEND framework source of truth
 data/                    Generated public datasets and keyword lock
 data/integration/        Tool-neutral integration export (manifest, controls, threat catalogs, threat-to-control joins)
-scripts/                 Public dataset generation and count tools
+scripts/                 Dataset generation, website build and release scripts
 js/, css/                Main website implementation and vendored browser libraries
 kids/                    AIDEFEND Kids experience and vendored browser libraries
 index.html               Main static application
@@ -172,8 +171,8 @@ working tree), so integrators can see what changed without reading commits:
   the claim boundary;
 - controls added, retired, moved to a new id, renamed, or changed in place
   since the previous `v1.YYYYMMDD` tag, with the facet that changed
-  (description, scope boundary, pillar or phase, guidance, tools, mappings)
-  and threat-mapping-only changes listed separately;
+  (description, scope boundary, warning, pillar or phase, guidance, example
+  code, tools, mappings) and threat-mapping-only changes listed separately;
 - external framework edition changes read from `framework-migrations.json`;
 - the integration-export checksums from `data/integration/manifest.json`;
 - attached files: `data.json`, `tactics-index.json`,

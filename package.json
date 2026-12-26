@@ -1,6 +1,6 @@
 {
   "name": "aidefense-framework",
-  "version": "1.20261201",
+  "version": "1.20270101",
   "private": true,
   "type": "module",
   "description": "AIDEFEND AI defense framework, website, and generated public dataset",
@@ -10,8 +10,6 @@
   },
   "scripts": {
     "generate": "node scripts/generate-dataset.js",
-    "count": "node scripts/count-techniques.js",
-    "audit:policy-literals": "node scripts/audit-guidance-policy-literals.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }

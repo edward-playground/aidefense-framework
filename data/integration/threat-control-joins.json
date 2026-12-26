@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261201",
-  "data_version": "2026.12.01",
+  "aidefend_version": "1.20270101",
+  "data_version": "2027.01.01",
   "identity_rule": "Resolve each record against threat-catalogs/<framework_key>.json by external_id. item_raw is the exact AIDEFEND source string, kept for traceability only. rationale is AIDEFEND-authored context for that pair, or null.",
   "frameworks": [
     "mitre-atlas",
@@ -10,8 +10,8 @@
     "owasp-agentic-top-10-2026"
   ],
   "counts": {
-    "records": 224,
-    "control_pairs": 2465
+    "records": 228,
+    "control_pairs": 2509
   },
   "joins": [
     {
@@ -1684,6 +1684,11 @@
           "item_raw": "AML.T0018 Manipulate AI Model Artifact"
         },
         {
+          "id": "AID-H-003.009",
+          "rationale": null,
+          "item_raw": "AML.T0018 Manipulate AI Model Artifact"
+        },
+        {
           "id": "AID-H-007.006",
           "rationale": null,
           "item_raw": "AML.T0018 Manipulate AI Model Artifact"
@@ -1791,6 +1796,11 @@
           "id": "AID-H-003.006",
           "rationale": null,
           "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing"
+        },
+        {
+          "id": "AID-H-003.009",
+          "rationale": "a chat template or system text that is not approved blocks the release of a downloaded model",
+          "item_raw": "AML.T0018.003 Manipulate AI Model Artifact: Modify AI Model Input/Output Processing (a chat template or system text that is not approved blocks the release of a downloaded model)"
         },
         {
           "id": "AID-H-007.006",
@@ -2406,6 +2416,11 @@
           "item_raw": "AML.T0036 Data from Information Repositories"
         },
         {
+          "id": "AID-H-004.009",
+          "rationale": "an application without an approved grant cannot read mail, files, or customer records",
+          "item_raw": "AML.T0036 Data from Information Repositories (an application without an approved grant cannot read mail, files, or customer records)"
+        },
+        {
           "id": "AID-I-002.001",
           "rationale": "limits internal access",
           "item_raw": "AML.T0036 Data from Information Repositories (limits internal access)"
@@ -2518,11 +2533,6 @@
           "item_raw": "AML.T0043 Craft Adversarial Data"
         },
         {
-          "id": "AID-H-002.002",
-          "rationale": "inference-time validation catches some adversarial inputs",
-          "item_raw": "AML.T0043 Craft Adversarial Data (inference-time validation catches some adversarial inputs)"
-        },
-        {
           "id": "AID-H-002.003",
           "rationale": null,
           "item_raw": "AML.T0043 Craft Adversarial Data"
@@ -2582,140 +2592,140 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0043.000",
-      "item_locator": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization",
-      "name": "Craft Adversarial Data: White-Box Optimization",
+      "item_locator": "AML.T0043.000 Craft Adversarial Data: Gradient-Based Optimization",
+      "name": "Craft Adversarial Data: Gradient-Based Optimization",
       "controls": [
         {
           "id": "AID-H-001",
           "rationale": null,
-          "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
+          "item_raw": "AML.T0043.000 Craft Adversarial Data: Gradient-Based Optimization"
         },
         {
           "id": "AID-H-014",
           "rationale": null,
-          "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
+          "item_raw": "AML.T0043.000 Craft Adversarial Data: Gradient-Based Optimization"
         },
         {
           "id": "AID-H-015",
           "rationale": null,
-          "item_raw": "AML.T0043.000 Craft Adversarial Data: White-Box Optimization"
+          "item_raw": "AML.T0043.000 Craft Adversarial Data: Gradient-Based Optimization"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0043.001",
-      "item_locator": "AML.T0043.001 Craft Adversarial Data: Black-Box Optimization",
-      "name": "Craft Adversarial Data: Black-Box Optimization",
+      "item_locator": "AML.T0043.001 Craft Adversarial Data: Query-Based Optimization",
+      "name": "Craft Adversarial Data: Query-Based Optimization",
       "controls": [
         {
           "id": "AID-H-001",
           "rationale": null,
-          "item_raw": "AML.T0043.001 Craft Adversarial Data: Black-Box Optimization"
+          "item_raw": "AML.T0043.001 Craft Adversarial Data: Query-Based Optimization"
         },
         {
           "id": "AID-H-014",
           "rationale": null,
-          "item_raw": "AML.T0043.001 Craft Adversarial Data: Black-Box Optimization"
+          "item_raw": "AML.T0043.001 Craft Adversarial Data: Query-Based Optimization"
         },
         {
           "id": "AID-H-015",
           "rationale": null,
-          "item_raw": "AML.T0043.001 Craft Adversarial Data: Black-Box Optimization"
+          "item_raw": "AML.T0043.001 Craft Adversarial Data: Query-Based Optimization"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0043.002",
-      "item_locator": "AML.T0043.002 Craft Adversarial Data: Black-Box Transfer",
-      "name": "Craft Adversarial Data: Black-Box Transfer",
+      "item_locator": "AML.T0043.002 Craft Adversarial Data: Transfer-Based Crafting",
+      "name": "Craft Adversarial Data: Transfer-Based Crafting",
       "controls": [
         {
           "id": "AID-H-001",
           "rationale": null,
-          "item_raw": "AML.T0043.002 Craft Adversarial Data: Black-Box Transfer"
+          "item_raw": "AML.T0043.002 Craft Adversarial Data: Transfer-Based Crafting"
         },
         {
           "id": "AID-H-014",
           "rationale": null,
-          "item_raw": "AML.T0043.002 Craft Adversarial Data: Black-Box Transfer"
+          "item_raw": "AML.T0043.002 Craft Adversarial Data: Transfer-Based Crafting"
         },
         {
           "id": "AID-H-015",
           "rationale": null,
-          "item_raw": "AML.T0043.002 Craft Adversarial Data: Black-Box Transfer"
+          "item_raw": "AML.T0043.002 Craft Adversarial Data: Transfer-Based Crafting"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0043.003",
-      "item_locator": "AML.T0043.003 Craft Adversarial Data: Manual Modification",
-      "name": "Craft Adversarial Data: Manual Modification",
+      "item_locator": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification",
+      "name": "Craft Adversarial Data: Heuristic-Based Modification",
       "controls": [
         {
           "id": "AID-H-001",
           "rationale": null,
-          "item_raw": "AML.T0043.003 Craft Adversarial Data: Manual Modification"
+          "item_raw": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification"
         },
         {
           "id": "AID-H-014",
           "rationale": null,
-          "item_raw": "AML.T0043.003 Craft Adversarial Data: Manual Modification"
+          "item_raw": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification"
         },
         {
           "id": "AID-H-015",
           "rationale": null,
-          "item_raw": "AML.T0043.003 Craft Adversarial Data: Manual Modification"
+          "item_raw": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification"
         },
         {
           "id": "AID-D-001.002",
           "rationale": null,
-          "item_raw": "AML.T0043.003 Craft Adversarial Data: Manual Modification"
+          "item_raw": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification"
         },
         {
           "id": "AID-D-007.001",
           "rationale": null,
-          "item_raw": "AML.T0043.003 Craft Adversarial Data: Manual Modification"
+          "item_raw": "AML.T0043.003 Craft Adversarial Data: Heuristic-Based Modification"
         }
       ]
     },
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0043.004",
-      "item_locator": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger",
-      "name": "Craft Adversarial Data: Insert Backdoor Trigger",
+      "item_locator": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs",
+      "name": "Craft Adversarial Data: Craft Backdoor-Trigger Inputs",
       "controls": [
         {
           "id": "AID-D-002.003",
           "rationale": null,
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs"
         },
         {
           "id": "AID-D-012.001",
           "rationale": null,
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs"
         },
         {
           "id": "AID-D-012.002",
           "rationale": null,
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs"
         },
         {
           "id": "AID-D-012.003",
           "rationale": null,
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs"
         },
         {
           "id": "AID-E-003.001",
           "rationale": "quarantine makes the exact confirmed backdoored model unavailable to the trigger",
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger (quarantine makes the exact confirmed backdoored model unavailable to the trigger)"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs (quarantine makes the exact confirmed backdoored model unavailable to the trigger)"
         },
         {
           "id": "AID-R-001.002",
           "rationale": "clean retraining removes the compromised model association so the registered trigger no longer activates the incident behavior",
-          "item_raw": "AML.T0043.004 Craft Adversarial Data: Insert Backdoor Trigger (clean retraining removes the compromised model association so the registered trigger no longer activates the incident behavior)"
+          "item_raw": "AML.T0043.004 Craft Adversarial Data: Craft Backdoor-Trigger Inputs (clean retraining removes the compromised model association so the registered trigger no longer activates the incident behavior)"
         }
       ]
     },
@@ -3311,6 +3321,11 @@
           "item_raw": "AML.T0051.001 LLM Prompt Injection: Indirect (stale or unapproved context is rejected before assembly)"
         },
         {
+          "id": "AID-H-034.005",
+          "rationale": "tool output is filtered and labeled as untrusted before it reaches the model",
+          "item_raw": "AML.T0051.001 LLM Prompt Injection: Indirect (tool output is filtered and labeled as untrusted before it reaches the model)"
+        },
+        {
           "id": "AID-D-001.001",
           "rationale": null,
           "item_raw": "AML.T0051.001 LLM Prompt Injection: Indirect"
@@ -3389,69 +3404,11 @@
           "id": "AID-DV-005",
           "rationale": "indirect-injection canary documents reveal when untrusted content redirects the agent",
           "item_raw": "AML.T0051.001 LLM Prompt Injection: Indirect (indirect-injection canary documents reveal when untrusted content redirects the agent)"
-        }
-      ]
-    },
-    {
-      "framework_key": "mitre-atlas",
-      "external_id": "AML.T0051.002",
-      "item_locator": "AML.T0051.002 LLM Prompt Injection: Triggered",
-      "name": "LLM Prompt Injection: Triggered",
-      "controls": [
-        {
-          "id": "AID-H-002.002",
-          "rationale": "input validation blocks triggered prompt injection",
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered (input validation blocks triggered prompt injection)"
         },
         {
-          "id": "AID-H-016.001",
-          "rationale": "system prompt hardening prevents time/event-triggered payload execution",
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered (system prompt hardening prevents time/event-triggered payload execution)"
-        },
-        {
-          "id": "AID-H-017.003",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-H-017.007",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-001.001",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-001.004",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-001.005",
-          "rationale": "recall scanning helps catch dormant trigger-based payloads before re-execution",
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered (recall scanning helps catch dormant trigger-based payloads before re-execution)"
-        },
-        {
-          "id": "AID-D-001.006",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-003.003",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-003.004",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
-        },
-        {
-          "id": "AID-D-003.005",
-          "rationale": null,
-          "item_raw": "AML.T0051.002 LLM Prompt Injection: Triggered"
+          "id": "AID-R-005",
+          "rationale": "rollback and quarantine stop poisoned passages from being retrieved into the model context",
+          "item_raw": "AML.T0051.001 LLM Prompt Injection: Indirect (rollback and quarantine stop poisoned passages from being retrieved into the model context)"
         }
       ]
     },
@@ -3534,6 +3491,11 @@
           "id": "AID-M-008",
           "rationale": "by benchmarking unauthorized tool execution via ToolEmu scenarios",
           "item_raw": "AML.T0053 AI Agent Tool Invocation (by benchmarking unauthorized tool execution via ToolEmu scenarios)"
+        },
+        {
+          "id": "AID-H-004.009",
+          "rationale": "connector tools that change data stay blocked until their use is approved",
+          "item_raw": "AML.T0053 AI Agent Tool Invocation (connector tools that change data stay blocked until their use is approved)"
         },
         {
           "id": "AID-H-017.001",
@@ -3724,7 +3686,17 @@
           "item_raw": "AML.T0054 LLM Jailbreak"
         },
         {
+          "id": "AID-H-003.007",
+          "rationale": null,
+          "item_raw": "AML.T0054 LLM Jailbreak"
+        },
+        {
           "id": "AID-H-007.005",
+          "rationale": null,
+          "item_raw": "AML.T0054 LLM Jailbreak"
+        },
+        {
+          "id": "AID-H-007.006",
           "rationale": null,
           "item_raw": "AML.T0054 LLM Jailbreak"
         },
@@ -3817,6 +3789,97 @@
     },
     {
       "framework_key": "mitre-atlas",
+      "external_id": "AML.T0054.000",
+      "item_locator": "AML.T0054.000 LLM Jailbreak: Prompting",
+      "name": "LLM Jailbreak: Prompting",
+      "controls": [
+        {
+          "id": "AID-M-008",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-002.002",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-016.001",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-016.002",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-026.001",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-026.003",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-028.008",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-H-036",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-D-001.001",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-D-001.006",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-D-003.005",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        },
+        {
+          "id": "AID-DV-001",
+          "rationale": null,
+          "item_raw": "AML.T0054.000 LLM Jailbreak: Prompting"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0054.001",
+      "item_locator": "AML.T0054.001 LLM Jailbreak: Model Modification",
+      "name": "LLM Jailbreak: Model Modification",
+      "controls": [
+        {
+          "id": "AID-H-003.007",
+          "rationale": "provenance checks and safety canaries reject an adapter that removes refusals",
+          "item_raw": "AML.T0054.001 LLM Jailbreak: Model Modification (provenance checks and safety canaries reject an adapter that removes refusals)"
+        },
+        {
+          "id": "AID-H-007.005",
+          "rationale": null,
+          "item_raw": "AML.T0054.001 LLM Jailbreak: Model Modification"
+        },
+        {
+          "id": "AID-H-007.006",
+          "rationale": "signed lineage and the pre/post regression reject a derived model whose refusals were weakened",
+          "item_raw": "AML.T0054.001 LLM Jailbreak: Model Modification (signed lineage and the pre/post regression reject a derived model whose refusals were weakened)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
       "external_id": "AML.T0055",
       "item_locator": "AML.T0055 Unsecured Credentials",
       "name": "Unsecured Credentials",
@@ -3840,6 +3903,11 @@
           "id": "AID-H-023",
           "rationale": "OIDC tokens eliminate long-lived credentials",
           "item_raw": "AML.T0055 Unsecured Credentials (OIDC tokens eliminate long-lived credentials)"
+        },
+        {
+          "id": "AID-H-028.002",
+          "rationale": "client-held credentials are kept in the platform keychain or an encrypted secret store, not in readable files",
+          "item_raw": "AML.T0055 Unsecured Credentials (client-held credentials are kept in the platform keychain or an encrypted secret store, not in readable files)"
         },
         {
           "id": "AID-DV-002",
@@ -4168,13 +4236,13 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0067.002",
-      "item_locator": "AML.T0067.002 LLM Response Components Manipulation: Action Summaries",
-      "name": "LLM Response Components Manipulation: Action Summaries",
+      "item_locator": "AML.T0067.002 LLM Response Components Manipulation: Action Reporting",
+      "name": "LLM Response Components Manipulation: Action Reporting",
       "controls": [
         {
           "id": "AID-D-009.001",
           "rationale": "For consequential tool actions, compare the assistant summary with the independently observed action history for the same run. Destination records distinguish a completed effect from a request and can reveal an omitted or falsely reported action.",
-          "item_raw": "AML.T0067.002 LLM Response Components Manipulation: Action Summaries (For consequential tool actions, compare the assistant summary with the independently observed action history for the same run. Destination records distinguish a completed effect from a request and can reveal an omitted or falsely reported action.)"
+          "item_raw": "AML.T0067.002 LLM Response Components Manipulation: Action Reporting (For consequential tool actions, compare the assistant summary with the independently observed action history for the same run. Destination records distinguish a completed effect from a request and can reveal an omitted or falsely reported action.)"
         }
       ]
     },
@@ -5375,6 +5443,11 @@
           "item_raw": "AML.T0085 Data from AI Services"
         },
         {
+          "id": "AID-H-004.009",
+          "rationale": null,
+          "item_raw": "AML.T0085 Data from AI Services"
+        },
+        {
           "id": "AID-H-005.005",
           "rationale": null,
           "item_raw": "AML.T0085 Data from AI Services"
@@ -5496,6 +5569,11 @@
       "name": "Data from AI Services: AI Agent Tools",
       "controls": [
         {
+          "id": "AID-H-004.009",
+          "rationale": "approved scopes limit what the connector tools of an assistant can read",
+          "item_raw": "AML.T0085.001 Data from AI Services: AI Agent Tools (approved scopes limit what the connector tools of an assistant can read)"
+        },
+        {
           "id": "AID-H-018.004",
           "rationale": "per-request scoping limits which agent tools can retrieve data",
           "item_raw": "AML.T0085.001 Data from AI Services: AI Agent Tools (per-request scoping limits which agent tools can retrieve data)"
@@ -5534,6 +5612,11 @@
       "name": "Data from AI Services: Conversation Context and Memory",
       "controls": [
         {
+          "id": "AID-H-004.001",
+          "rationale": "tenant and object grants refuse reads of another customer's conversations through the product's own interface",
+          "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (tenant and object grants refuse reads of another customer's conversations through the product's own interface)"
+        },
+        {
           "id": "AID-H-004.008",
           "rationale": "direct reads of another agent's stored memory are refused by the memory service",
           "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (direct reads of another agent's stored memory are refused by the memory service)"
@@ -5542,6 +5625,11 @@
           "id": "AID-H-006.002",
           "rationale": "the release gate redacts protected conversation content before delivery",
           "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (the release gate redacts protected conversation content before delivery)"
+        },
+        {
+          "id": "AID-H-021.001",
+          "rationale": "managed browser policy stops extensions from reading conversations on the listed AI sites",
+          "item_raw": "AML.T0085.002 Data from AI Services: Conversation Context and Memory (managed browser policy stops extensions from reading conversations on the listed AI sites)"
         },
         {
           "id": "AID-H-027",
@@ -5599,6 +5687,11 @@
       "item_locator": "AML.T0086 Exfiltration via AI Agent Tool Invocation",
       "name": "Exfiltration via AI Agent Tool Invocation",
       "controls": [
+        {
+          "id": "AID-H-004.009",
+          "rationale": "an assistant that follows injected instructions has no permission to send or write unless it was approved",
+          "item_raw": "AML.T0086 Exfiltration via AI Agent Tool Invocation (an assistant that follows injected instructions has no permission to send or write unless it was approved)"
+        },
         {
           "id": "AID-H-017.002",
           "rationale": "least-privilege tools limit data exfiltration surface",
@@ -5797,6 +5890,11 @@
           "item_raw": "AML.T0091 Use Alternate Authentication Material"
         },
         {
+          "id": "AID-H-004.009",
+          "rationale": null,
+          "item_raw": "AML.T0091 Use Alternate Authentication Material"
+        },
+        {
           "id": "AID-D-011.004",
           "rationale": "Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.",
           "item_raw": "AML.T0091 Use Alternate Authentication Material (Correlating token lifecycle and downstream resource activity can detect anomalous use of a valid stolen delegated application token.)"
@@ -5828,6 +5926,11 @@
           "id": "AID-H-004.008",
           "rationale": "a stolen role session or API token cannot act outside the scope granted to that agent",
           "item_raw": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token (a stolen role session or API token cannot act outside the scope granted to that agent)"
+        },
+        {
+          "id": "AID-H-004.009",
+          "rationale": "a stolen token of a connected assistant reaches only the approved scopes, and unapproved grants are removed",
+          "item_raw": "AML.T0091.000 Use Alternate Authentication Material: Application Access Token (a stolen token of a connected assistant reaches only the approved scopes, and unapproved grants are removed)"
         },
         {
           "id": "AID-H-017.008",
@@ -6287,6 +6390,16 @@
       "name": "Escape to Host",
       "controls": [
         {
+          "id": "AID-H-021.001",
+          "rationale": "managed settings keep the sandbox on, refuse commands outside it, and ignore hooks from a repository",
+          "item_raw": "AML.T0105 Escape to Host (managed settings keep the sandbox on, refuse commands outside it, and ignore hooks from a repository)"
+        },
+        {
+          "id": "AID-H-021.004",
+          "rationale": "the agent runtime cannot loosen its own sandbox settings to reach the host",
+          "item_raw": "AML.T0105 Escape to Host (the agent runtime cannot loosen its own sandbox settings to reach the host)"
+        },
+        {
           "id": "AID-H-025.001",
           "rationale": "blocks recognized host-escape primitives before execution",
           "item_raw": "AML.T0105 Escape to Host (blocks recognized host-escape primitives before execution)"
@@ -6295,11 +6408,6 @@
           "id": "AID-H-025.002",
           "rationale": "restricted interpreters prevent filesystem/network access needed for host escape",
           "item_raw": "AML.T0105 Escape to Host (restricted interpreters prevent filesystem/network access needed for host escape)"
-        },
-        {
-          "id": "AID-H-028.004",
-          "rationale": "unsafe client handling allows escape to host context",
-          "item_raw": "AML.T0105 Escape to Host (unsafe client handling allows escape to host context)"
         },
         {
           "id": "AID-H-034.001",
@@ -6349,18 +6457,28 @@
     {
       "framework_key": "mitre-atlas",
       "external_id": "AML.T0107",
-      "item_locator": "AML.T0107 Exploitation for Defense Evasion",
-      "name": "Exploitation for Defense Evasion",
+      "item_locator": "AML.T0107 Exploitation for Stealth",
+      "name": "Exploitation for Stealth",
       "controls": [
         {
+          "id": "AID-H-003.009",
+          "rationale": "a file that the loader reads but the scanner skipped blocks the release",
+          "item_raw": "AML.T0107 Exploitation for Stealth (a file that the loader reads but the scanner skipped blocks the release)"
+        },
+        {
+          "id": "AID-H-003.010",
+          "rationale": "patching removes a known flaw that lets content pass a guardrail or content filter unseen",
+          "item_raw": "AML.T0107 Exploitation for Stealth (patching removes a known flaw that lets content pass a guardrail or content filter unseen)"
+        },
+        {
           "id": "AID-D-004.008",
-          "rationale": null,
-          "item_raw": "AML.T0107 Exploitation for Defense Evasion"
+          "rationale": "a file-backed module missing from the signed manifest is still reported after its payload slipped past a scanner",
+          "item_raw": "AML.T0107 Exploitation for Stealth (a file-backed module missing from the signed manifest is still reported after its payload slipped past a scanner)"
         },
         {
           "id": "AID-E-004",
-          "rationale": "effective control readback and bypass replay prove the defense-evasion vulnerability is closed",
-          "item_raw": "AML.T0107 Exploitation for Defense Evasion (effective control readback and bypass replay prove the defense-evasion vulnerability is closed)"
+          "rationale": "the exact evasion sample is replayed to prove the fixed scanner now reports it",
+          "item_raw": "AML.T0107 Exploitation for Stealth (the exact evasion sample is replayed to prove the fixed scanner now reports it)"
         }
       ]
     },
@@ -6839,6 +6957,11 @@
           "id": "AID-H-019.003",
           "rationale": null,
           "item_raw": "AML.T0113 Steal Web Session Cookie"
+        },
+        {
+          "id": "AID-H-021.001",
+          "rationale": "managed browser policy stops extensions from reading the cookies of the listed AI sites",
+          "item_raw": "AML.T0113 Steal Web Session Cookie (managed browser policy stops extensions from reading the cookies of the listed AI sites)"
         },
         {
           "id": "AID-H-028.004",
@@ -8127,14 +8250,19 @@
           "item_raw": "AML.T0138 Indicator Removal (agent identities cannot alter their own audit or oversight surfaces)"
         },
         {
+          "id": "AID-H-035",
+          "rationale": "decision and execution records go to append-only storage that the defensive agent cannot overwrite",
+          "item_raw": "AML.T0138 Indicator Removal (decision and execution records go to append-only storage that the defensive agent cannot overwrite)"
+        },
+        {
           "id": "AID-D-005.001",
           "rationale": "separate retention-locked log versions prevent silent deletion of collected security evidence",
           "item_raw": "AML.T0138 Indicator Removal (separate retention-locked log versions prevent silent deletion of collected security evidence)"
         },
         {
-          "id": "AID-D-005.010",
-          "rationale": "Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.",
-          "item_raw": "AML.T0138 Indicator Removal (Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.)"
+          "id": "AID-D-005.004",
+          "rationale": "a deleted or altered log entry no longer matches the record of the service that carried out the action",
+          "item_raw": "AML.T0138 Indicator Removal (a deleted or altered log entry no longer matches the record of the service that carried out the action)"
         }
       ]
     },
@@ -8887,6 +9015,95 @@
       ]
     },
     {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0154",
+      "item_locator": "AML.T0154 Tamper with AI Agent Monitoring",
+      "name": "Tamper with AI Agent Monitoring",
+      "controls": [
+        {
+          "id": "AID-M-006.003",
+          "rationale": "independent lifecycle reconciliation reveals omitted or altered approval events",
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring (independent lifecycle reconciliation reveals omitted or altered approval events)"
+        },
+        {
+          "id": "AID-H-007.007",
+          "rationale": "the evaluated workload cannot change the harness or the evidence writer",
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring (the evaluated workload cannot change the harness or the evidence writer)"
+        },
+        {
+          "id": "AID-H-021.004",
+          "rationale": null,
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring"
+        },
+        {
+          "id": "AID-D-004.003",
+          "rationale": "an unapproved change that switches off the provider's model invocation logging is reported as drift",
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring (an unapproved change that switches off the provider's model invocation logging is reported as drift)"
+        },
+        {
+          "id": "AID-D-005.004",
+          "rationale": "comparison with the record of the service that carried out the action finds high-risk actions that the agent's log omits or changes",
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring (comparison with the record of the service that carried out the action finds high-risk actions that the agent's log omits or changes)"
+        },
+        {
+          "id": "AID-D-005.010",
+          "rationale": "Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.",
+          "item_raw": "AML.T0154 Tamper with AI Agent Monitoring (Independently observed loss of an expected AI security sensor or end-to-end probe, or unauthorized sampling drift, raises a visibility finding when evidence collection is suppressed. The signal covers the enrolled path and does not identify the cause or detect every deletion of archived records.)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0155",
+      "item_locator": "AML.T0155 Exploitation for Defense Impairment",
+      "name": "Exploitation for Defense Impairment",
+      "controls": [
+        {
+          "id": "AID-H-003.010",
+          "rationale": "patching removes the flaw that lets an attacker switch a safeguard off",
+          "item_raw": "AML.T0155 Exploitation for Defense Impairment (patching removes the flaw that lets an attacker switch a safeguard off)"
+        },
+        {
+          "id": "AID-H-021.004",
+          "rationale": "the control-plane API refuses the agent's own identity, so a hijacked agent cannot use it to switch off its safeguards",
+          "item_raw": "AML.T0155 Exploitation for Defense Impairment (the control-plane API refuses the agent's own identity, so a hijacked agent cannot use it to switch off its safeguards)"
+        },
+        {
+          "id": "AID-E-004",
+          "rationale": "effective control readback and bypass replay prove the exploited safeguard flaw is closed",
+          "item_raw": "AML.T0155 Exploitation for Defense Impairment (effective control readback and bypass replay prove the exploited safeguard flaw is closed)"
+        }
+      ]
+    },
+    {
+      "framework_key": "mitre-atlas",
+      "external_id": "AML.T0157",
+      "item_locator": "AML.T0157 AI Agent Activation",
+      "name": "AI Agent Activation",
+      "controls": [
+        {
+          "id": "AID-H-002.002",
+          "rationale": "event content is screened before the model reads it, and a prefilled link cannot start a run without a user action",
+          "item_raw": "AML.T0157 AI Agent Activation (event content is screened before the model reads it, and a prefilled link cannot start a run without a user action)"
+        },
+        {
+          "id": "AID-H-004.006",
+          "rationale": "trigger and connector identities are checked before a hosted agent is exposed to its audience",
+          "item_raw": "AML.T0157 AI Agent Activation (trigger and connector identities are checked before a hosted agent is exposed to its audience)"
+        },
+        {
+          "id": "AID-H-004.007",
+          "rationale": null,
+          "item_raw": "AML.T0157 AI Agent Activation"
+        },
+        {
+          "id": "AID-H-018.004",
+          "rationale": "a run that an outside event started keeps that origin, and the event alone grants no private reads, exports, or extra tools",
+          "item_raw": "AML.T0157 AI Agent Activation (a run that an outside event started keeps that origin, and the event alone grants no private reads, exports, or extra tools)"
+        }
+      ]
+    },
+    {
       "framework_key": "owasp-llm-top-10-2026",
       "external_id": "LLM01:2026",
       "item_locator": "LLM01:2026 Prompt Injection",
@@ -9301,6 +9518,11 @@
           "item_raw": "LLM02:2026 Sensitive Information Disclosure (when a bounded dataset response is exposed through an LLM-integrated pipeline)"
         },
         {
+          "id": "AID-H-004.009",
+          "rationale": "an assistant that is not approved gets no read access to mail, files, or customer records",
+          "item_raw": "LLM02:2026 Sensitive Information Disclosure (an assistant that is not approved gets no read access to mail, files, or customer records)"
+        },
+        {
           "id": "AID-H-005.001",
           "rationale": null,
           "item_raw": "LLM02:2026 Sensitive Information Disclosure"
@@ -9687,6 +9909,11 @@
           "id": "AID-H-004.008",
           "rationale": "each agent identity holds only the downstream permissions its workflow uses",
           "item_raw": "LLM03:2026 Excessive Agency (each agent identity holds only the downstream permissions its workflow uses)"
+        },
+        {
+          "id": "AID-H-004.009",
+          "rationale": "each connected assistant holds only its approved permissions and actions",
+          "item_raw": "LLM03:2026 Excessive Agency (each connected assistant holds only its approved permissions and actions)"
         },
         {
           "id": "AID-H-007.005",
@@ -10298,6 +10525,11 @@
           "id": "AID-H-003.007",
           "rationale": null,
           "item_raw": "LLM05:2026 Data and Model Poisoning"
+        },
+        {
+          "id": "AID-H-003.009",
+          "rationale": "a changed chat template is found before release",
+          "item_raw": "LLM05:2026 Data and Model Poisoning (a changed chat template is found before release)"
         },
         {
           "id": "AID-H-007.001",
@@ -10913,6 +11145,11 @@
           "id": "AID-H-006.004",
           "rationale": null,
           "item_raw": "LLM10:2026 Improper Output Handling"
+        },
+        {
+          "id": "AID-H-017.002",
+          "rationale": "SQL that the model writes runs only inside one bounded query under a login that can read approved views",
+          "item_raw": "LLM10:2026 Improper Output Handling (SQL that the model writes runs only inside one bounded query under a login that can read approved views)"
         },
         {
           "id": "AID-H-017.003",
@@ -12321,6 +12558,11 @@
           "item_raw": "ASI02:2026 Tool Misuse and Exploitation"
         },
         {
+          "id": "AID-H-004.009",
+          "rationale": "connector tools that send or write stay blocked until their use is approved",
+          "item_raw": "ASI02:2026 Tool Misuse and Exploitation (connector tools that send or write stay blocked until their use is approved)"
+        },
+        {
           "id": "AID-H-017.001",
           "rationale": null,
           "item_raw": "ASI02:2026 Tool Misuse and Exploitation"
@@ -12670,6 +12912,11 @@
         },
         {
           "id": "AID-H-004.008",
+          "rationale": null,
+          "item_raw": "ASI03:2026 Identity and Privilege Abuse"
+        },
+        {
+          "id": "AID-H-004.009",
           "rationale": null,
           "item_raw": "ASI03:2026 Identity and Privilege Abuse"
         },
@@ -13025,6 +13272,11 @@
           "id": "AID-H-004.004",
           "rationale": "verified discovery prevents supply chain agent compromise",
           "item_raw": "ASI04:2026 Agentic Supply Chain Vulnerabilities (verified discovery prevents supply chain agent compromise)"
+        },
+        {
+          "id": "AID-H-004.009",
+          "rationale": "an outside agent that is not approved gets no grant, and a compromised approved one is limited to its scopes",
+          "item_raw": "ASI04:2026 Agentic Supply Chain Vulnerabilities (an outside agent that is not approved gets no grant, and a compromised approved one is limited to its scopes)"
         },
         {
           "id": "AID-H-007.006",

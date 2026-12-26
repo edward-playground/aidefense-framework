@@ -14,7 +14,7 @@ This includes:
 - `scripts/`
 - `index.html`, `kids.html`, `main.js`, and `webmcp-tools.js`, excluding embedded framework content, third-party material, and AIDEFEND marks
 
-Copyright 2025-2026 Edward Lee.
+Copyright 2025-2027 Edward Lee.
 
 ## Framework content and data: CC BY 4.0
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "aidefend_version": "1.20261201",
+  "aidefend_version": "1.20270101",
   "framework_key": "owasp-llm-top-10-2026",
   "source_framework_label": "OWASP LLM Top 10 2026",
   "display_name": "OWASP LLM Top 10 2026",
@@ -34,7 +34,7 @@
       "rank": 2,
       "name": "Sensitive Information Disclosure",
       "referenced": true,
-      "control_count": 76
+      "control_count": 77
     },
     {
       "item_locator": "LLM03:2026 Excessive Agency",
@@ -42,7 +42,7 @@
       "rank": 3,
       "name": "Excessive Agency",
       "referenced": true,
-      "control_count": 67
+      "control_count": 68
     },
     {
       "item_locator": "LLM04:2026 Supply Chain",
@@ -58,7 +58,7 @@
       "rank": 5,
       "name": "Data and Model Poisoning",
       "referenced": true,
-      "control_count": 60
+      "control_count": 61
     },
     {
       "item_locator": "LLM06:2026 Unbounded Consumption",
@@ -98,7 +98,7 @@
       "rank": 10,
       "name": "Improper Output Handling",
       "referenced": true,
-      "control_count": 27
+      "control_count": 28
     }
   ]
 }

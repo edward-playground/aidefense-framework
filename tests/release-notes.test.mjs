@@ -25,7 +25,7 @@ const previousDataset = dataset('2026.09.07', [
   family('AID-H-001', 'Family One', [leaf('AID-H-001.001', 'Leaf One'), leaf('AID-H-001.002', 'Leaf Two')]),
   leaf('AID-H-002', 'Standalone Two'),
   leaf('AID-H-003', 'Old Standalone Three'),
-  leaf('AID-H-004', 'Unchanged Four'),
+  leaf('AID-H-004', 'Standalone Four'),
 ]);
 const currentDataset = dataset('2026.09.08', [
   family('AID-H-001', 'Family One', [
@@ -35,7 +35,7 @@ const currentDataset = dataset('2026.09.08', [
   ]),
   family('AID-H-002', 'Standalone Two', [leaf('AID-H-002.001', 'Promoted Child')]),
   leaf('AID-H-005', 'Old Standalone Three'),
-  leaf('AID-H-004', 'Unchanged Four'),
+  leaf('AID-H-004', 'Standalone Four'),
   leaf('AID-H-006', 'Brand New Six', { toolsOpenSource: [] }),
 ]);
 
@@ -69,6 +69,34 @@ test('a content hash change with no tracked field difference is still reported',
   const before = flattenRecords(dataset('a', [leaf('AID-H-009', 'Nine')]));
   const after = flattenRecords(dataset('b', [leaf('AID-H-009', 'Nine', { contentHash: 'different' })]));
   assert.deepEqual(diffDatasets(before, after).modified[0].facets, ['other']);
+});
+
+test('updated example code is listed without calling the content unchanged', () => {
+  const atlas = items => [{ framework: 'MITRE ATLAS', items }];
+  const before = dataset('a', ['1', '2', '3', '4', '5', '6', '7'].map(n => leaf(`AID-H-10${n}`, `Control ${n}`)));
+  const after = structuredClone(before);
+  const [, both, mappingOnly, described, , warned] = after.tactics[0].techniques;
+  for (const record of [both, mappingOnly]) record.defendsAgainst = atlas(['AML.T0054 LLM Jailbreak']);
+  described.description = 'Rewritten';
+  const sources = changed => new Map(before.tactics[0].techniques.map(({ id }) => [id, {
+    howTo: [changed.includes(id) ? 'new code' : 'old code'], warning: changed.length && id === warned.id ? 'Adds latency' : null,
+  }]));
+  const diff = diffDatasets(flattenRecords(before, sources([])), flattenRecords(after, sources(['AID-H-101', both.id, described.id, 'AID-H-105'])));
+  assert.deepEqual(diff.modified.map(record => [record.id, record.facets]), [
+    ['AID-H-101', ['exampleCode']], ['AID-H-102', ['exampleCode', 'mappings']], ['AID-H-103', ['mappings']],
+    ['AID-H-104', ['description', 'exampleCode']], ['AID-H-105', ['exampleCode']], ['AID-H-106', ['warning']],
+  ]);
+  const notes = renderReleaseNotes({ tag: 'v1.20260908', previousTag: 'v1.20260907', dataVersion: 'b', diff, editions: [], manifest: null, assets: [] });
+  const section = heading => notes.split(`### ${heading}\n`)[1].split('\n### ')[0].split('\n').filter(line => line.startsWith('- '));
+  assert.deepEqual(section('Example code updated'), ['- `AID-H-101` Control 1', '- `AID-H-102` Control 2 (threat mappings changed too)', '- `AID-H-105` Control 5']);
+  assert.deepEqual(section('Threat mappings changed (content unchanged)'), ['- `AID-H-103` Control 3: MITRE ATLAS']);
+  assert.deepEqual(section('Description, scope or applicability changed'), ['- `AID-H-104` Control 4: description changed, example code updated', '- `AID-H-106` Control 6: warning changed']);
+  assert.ok(notes.includes('6 changed in place (1 of them threat-mapping only)'));
+
+  assert.throws(() => flattenRecords(before, new Map()), /not in tactics/);
+  const short = sources([]);
+  short.get('AID-H-101').howTo = [];
+  assert.throws(() => flattenRecords(before, short), /different number of guidance entries/);
 });
 
 test('framework edition changes merge the migration registry with the integration catalogs', () => {
@@ -130,13 +158,19 @@ function fixture(t) {
   const repo = path.join(temporary, 'repo');
   fs.mkdirSync(path.join(repo, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(repo, 'data'));
+  fs.mkdirSync(path.join(repo, 'tactics'));
   const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git('init', '-b', 'main');
   git('config', 'user.name', 'Release notes test');
   git('config', 'user.email', 'release-notes-test@example.invalid');
   fs.copyFileSync(path.join(root, 'scripts/release-notes.mjs'), path.join(repo, 'scripts/release-notes.mjs'));
+  const authored = (record, code) => ({ id: record.id, implementationGuidance: record.subTechniques ? undefined
+    : record.implementationGuidance.map(implementation => ({ implementation, howTo: record.id === 'AID-H-004' ? code : 'same code' })),
+    subTechniques: record.subTechniques?.map(sub => authored(sub, code)) });
   const release = (tag, data, migrations) => {
     fs.writeFileSync(path.join(repo, 'data/data.json'), JSON.stringify(data));
+    const tactic = { techniques: data.tactics[0].techniques.map(record => authored(record, `code of ${tag}`)) };
+    fs.writeFileSync(path.join(repo, 'tactics/harden.js'), `export const hardenTactic = ${JSON.stringify(tactic)};\n`);
     if (migrations) fs.writeFileSync(path.join(repo, 'data/framework-migrations.json'), JSON.stringify(migrations));
     git('add', '.'); git('commit', '-m', `release ${tag}`); git('tag', '-a', tag, '-m', tag);
   };
@@ -159,10 +193,11 @@ test('CLI reads both tags from git, detects the previous release and hashes the 
   const summary = JSON.parse(result.stdout);
   assert.equal(summary.previousTag, 'v1.20260907');
   assert.deepEqual(summary.assets, ['data.json', 'release-changes.json']);
-  assert.deepEqual([summary.added, summary.retired, summary.moved, summary.modified], [3, 0, 1, 4]);
+  assert.deepEqual([summary.added, summary.retired, summary.moved, summary.modified], [3, 0, 1, 5]);
   const notes = fs.readFileSync(path.join(outDir, 'release-notes.md'), 'utf8');
   assert.ok(notes.includes('MITRE ATLAS: edition 2026.08 → 2026.09'));
   assert.ok(notes.includes('`AID-H-003` → `AID-H-005`'));
+  assert.match(notes, /### Example code updated\n\n[^\n]*may include bug fixes[^\n]*\n\n- `AID-H-004` Standalone Four\n/);
   const sums = fs.readFileSync(path.join(outDir, 'SHA256SUMS.txt'), 'utf8');
   assert.match(sums, /^[0-9a-f]{64}  data\.json\n[0-9a-f]{64}  release-changes\.json\n$/);
   const changes = JSON.parse(fs.readFileSync(path.join(outDir, 'release-changes.json'), 'utf8'));
